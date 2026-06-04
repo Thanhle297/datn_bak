@@ -1,0 +1,1089 @@
+﻿@page
+@model FashionShop.Pages.DatHang.IndexModel
+@{
+    ViewData["Title"] = "Thanh toán";
+}
+
+<section class="checkout-page">
+    <!-- BREADCRUMB -->
+    <div class="checkout-breadcrumb">
+        <div class="checkout-container">
+            <a href="/">Trang chủ</a>
+            <span>/</span>
+            <a href="/GioHang">Giỏ hàng</a>
+            <span>/</span>
+            <span class="current">Thanh toán</span>
+        </div>
+    </div>
+
+    <div class="checkout-container">
+        <div class="checkout-header">
+            <span class="meta-label">— ĐẶT HÀNG</span>
+            <h1 class="checkout-title">THANH <span class="text-accent">TOÁN</span></h1>
+        </div>
+
+        @if (!Model.Items.Any())
+        {
+            <div class="checkout-empty">
+                <i class="fas fa-cart-shopping"></i>
+                <h3>KHÔNG CÓ SẢN PHẨM ĐỂ THANH TOÁN</h3>
+                <p>Vui lòng quay lại cửa hàng và chọn sản phẩm</p>
+                <a href="/SanPham" class="btn-back-shop">QUAY VỀ CỬA HÀNG <i class="fas fa-arrow-right"></i></a>
+            </div>
+        }
+        else
+        {
+            <form method="post" class="checkout-form" id="checkoutForm">
+    @if (!string.IsNullOrEmpty(Model.StockErrorMessage))
+    {
+        <div class="stock-error-banner">
+            <i class="fas fa-triangle-exclamation"></i>
+            <div>
+                <strong>KHÔNG THỂ ĐẶT HÀNG</strong>
+                <p>@Model.StockErrorMessage</p>
+                <a href="/GioHang" class="btn-fix">Quay lại giỏ hàng để chỉnh số lượng</a>
+            </div>
+        </div>
+    }
+    <div class="checkout-grid">
+                    <!-- LEFT: FORM -->
+                    <div class="checkout-left">
+                        <!-- THÔNG TIN KHÁCH HÀNG -->
+                        <div class="checkout-section">
+                            <h3 class="section-title">
+                                <span class="section-num">01</span> THÔNG TIN GIAO HÀNG
+                            </h3>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Họ và tên <span class="req">*</span></label>
+                                    <input asp-for="Input.HoTen" required placeholder="Nguyễn Văn A" />
+                                </div>
+                                <div class="form-group">
+                                    <label>Số điện thoại <span class="req">*</span></label>
+                                    <input asp-for="Input.SoDienThoai" required placeholder="0912 345 678" />
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input asp-for="Input.Email" type="email" placeholder="email@example.com" />
+                            </div>
+
+                            @* ✨ 3 DROPDOWN ĐỊA CHỈ ✨ *@
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Tỉnh/Thành phố <span class="req">*</span></label>
+                                    <select id="ddlTinh" required>
+                                        <option value="">— Chọn tỉnh/thành —</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Quận/Huyện <span class="req">*</span></label>
+                                    <select id="ddlHuyen" required disabled>
+                                        <option value="">— Chọn quận/huyện —</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Phường/Xã <span class="req">*</span></label>
+                                    <select id="ddlXa" required disabled>
+                                        <option value="">— Chọn phường/xã —</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Số nhà, tên đường <span class="req">*</span></label>
+                                    <input id="txtDiaChiCuThe" placeholder="Vd: Số 51 Cảm Hội" required />
+                                </div>
+                            </div>
+
+                            @* Hidden inputs để post lên server *@
+                            <input type="hidden" asp-for="Input.DiaChi" id="hdnDiaChiFull" />
+                            <input type="hidden" asp-for="Input.TinhThanh" id="hdnTinhThanh" />
+                            <input type="hidden" asp-for="Input.TinhThanhCode" id="hdnTinhCode" />
+                            <input type="hidden" asp-for="Input.QuanHuyen" id="hdnQuanHuyen" />
+                            <input type="hidden" asp-for="Input.QuanHuyenCode" id="hdnHuyenCode" />
+                            <input type="hidden" asp-for="Input.PhuongXa" id="hdnPhuongXa" />
+                            <input type="hidden" asp-for="Input.PhuongXaCode" id="hdnXaCode" />
+                            <input type="hidden" asp-for="Input.DiaChiCuThe" id="hdnDiaChiCuThe" />
+
+                            <div class="form-group">
+                                <label>Ghi chú đơn hàng</label>
+                                <textarea asp-for="Input.GhiChu" rows="3" placeholder="Ghi chú thêm cho người bán (tùy chọn)"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- PHƯƠNG THỨC THANH TOÁN -->
+                        <div class="checkout-section">
+                            <h3 class="section-title">
+                                <span class="section-num">02</span> PHƯƠNG THỨC THANH TOÁN
+                            </h3>
+
+                            <div class="payment-options">
+                                <label class="payment-option">
+                                    <input type="radio" name="Input.PhuongThucThanhToan" value="COD" checked
+                                           onchange="togglePaymentMethod()" />
+                                    <div class="payment-card">
+                                        <i class="fas fa-money-bill-wave"></i>
+                                        <div class="payment-info">
+                                            <strong>Thanh toán khi nhận hàng (COD)</strong>
+                                            <small>Trả tiền mặt cho shipper khi nhận hàng</small>
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <label class="payment-option">
+                                    <input type="radio" name="Input.PhuongThucThanhToan" value="ChuyenKhoan"
+                                           onchange="togglePaymentMethod()" />
+                                    <div class="payment-card">
+                                        <i class="fas fa-qrcode"></i>
+                                        <div class="payment-info">
+                                            <strong>Chuyển khoản ngân hàng</strong>
+                                            <small>Quét mã QR để chuyển khoản qua app ngân hàng</small>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <!-- QR CODE - ẨN MẶC ĐỊNH -->
+                            <div id="qrSection" class="qr-section" style="display:none">
+                                <div class="qr-header">
+                                    <i class="fas fa-circle-info"></i>
+                                    <span>Quét mã QR bên dưới bằng app ngân hàng để chuyển khoản</span>
+                                </div>
+
+                                <div class="qr-content">
+                                    <div class="qr-image">
+                                        <img id="qrImage" src="" alt="QR Code" />
+                                    </div>
+                                    <div class="qr-info">
+                                        <div class="qr-info-row">
+                                            <span>Ngân hàng:</span>
+                                            <strong>@Model.BankName</strong>
+                                        </div>
+                                        <div class="qr-info-row">
+                                            <span>Số tài khoản:</span>
+                                            <strong class="copy-text" onclick="copyText('@Model.AccountNumber', this)">@Model.AccountNumber <i class="fas fa-copy"></i></strong>
+                                        </div>
+                                        <div class="qr-info-row">
+                                            <span>Chủ tài khoản:</span>
+                                            <strong>@Model.AccountName</strong>
+                                        </div>
+                                        <div class="qr-info-row">
+                                            <span>Số tiền:</span>
+                                            <strong class="qr-amount" id="qrAmount">@Model.TongCong.ToString("N0")₫</strong>
+                                        </div>
+                                        <div class="qr-info-row">
+                                            <span>Nội dung CK:</span>
+                                            <strong class="copy-text" onclick="copyText(document.getElementById('orderCode').textContent, this)">
+                                                <span id="orderCode">FS@(DateTime.Now.Ticks % 1000000)</span> <i class="fas fa-copy"></i>
+                                            </strong>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="qr-warning">
+                                    <i class="fas fa-triangle-exclamation"></i>
+                                    <span>Vui lòng <strong>nhập đúng nội dung chuyển khoản</strong> để đơn hàng được xác nhận nhanh chóng!</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: ORDER SUMMARY -->
+                    <div class="checkout-right">
+                        <div class="summary-box">
+                            <h3 class="summary-title">ĐƠN HÀNG CỦA BẠN</h3>
+
+                            <div class="summary-items">
+                                @foreach (var item in Model.Items)
+                                {
+                                    <div class="summary-item">
+                                        <div class="summary-item-img">
+                                            @if (!string.IsNullOrEmpty(item.HinhAnh))
+                                            {
+                                                <img src="@item.HinhAnh" alt="@item.TenSanPham" />
+                                            }
+                                            <span class="summary-qty">@item.SoLuong</span>
+                                        </div>
+                                        <div class="summary-item-info">
+                                            <h4>@item.TenSanPham</h4>
+                                            <div class="summary-item-meta">Size: @item.Size</div>
+                                        </div>
+                                        <div class="summary-item-price">
+                                            @item.ThanhTien.ToString("N0")₫
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+
+                            <!-- MÃ GIẢM GIÁ -->
+                            <div class="discount-section">
+                                <label>Mã giảm giá</label>
+
+                                @if (Model.AvailableDiscounts.Any())
+                                {
+                                    <div class="discount-list-header">
+                                        <i class="fas fa-tag"></i> Có <strong>@Model.AvailableDiscounts.Count</strong> mã đang hoạt động
+                                    </div>
+                                    <div class="discount-list">
+                                        @foreach (var ma in Model.AvailableDiscounts)
+                                        {
+                                            var remaining = ma.SoLuong - ma.DaSuDung;
+                                            <div class="discount-card" onclick="applyCode('@ma.Code', this)">
+                                                <div class="discount-card-left">
+                                                    <div class="discount-pct">−@ma.PhanTramGiam.ToString("0.#")%</div>
+                                                    @if (ma.SoTienGiamToiDa.HasValue && ma.SoTienGiamToiDa > 0)
+                                                    {
+                                                        <small>Tối đa @ma.SoTienGiamToiDa.Value.ToString("N0")₫</small>
+                                                    }
+                                                </div>
+                                                <div class="discount-card-right">
+                                                    <div class="discount-code-name">@ma.Code</div>
+                                                    @if (!string.IsNullOrEmpty(ma.MoTa))
+                                                    {
+                                                        <small class="discount-desc">@ma.MoTa</small>
+                                                    }
+                                                    <small>Đơn từ @ma.DonHangToiThieu.ToString("N0")₫</small>
+                                                    <div class="discount-remain">
+                                                        <i class="fas fa-fire"></i> Còn @remaining lượt
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="no-discount">
+                                        <i class="fas fa-circle-info"></i> Hiện không có mã giảm giá nào
+                                    </div>
+                                }
+
+                                <div class="discount-input">
+                                    <input asp-for="Input.MaGiamGia" placeholder="Mã giảm giá đã chọn..." id="discountInput" readonly />
+                                    <button type="button" onclick="clearDiscount()">XOÁ</button>
+                                </div>
+                                <small id="discountMessage" class="discount-msg"></small>
+                            </div>
+
+                            <!-- TỔNG TIỀN -->
+                            <div class="summary-totals">
+                                <div class="summary-row">
+                                    <span>
+                                        Phí vận chuyển
+                                        <small id="shippingAreaLabel" class="ship-area-label">@Model.ShippingAreaName</small>
+                                    </span>
+                                    <span id="shippingFeeDisplay" class="@(Model.PhiShip == 0 ? "free-ship" : "")">
+                                        @(Model.PhiShip == 0 ? "Miễn phí" : Model.PhiShip.ToString("N0") + "₫")
+                                    </span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Phí vận chuyển</span>
+                                    <span>@(Model.PhiShip == 0 ? "Miễn phí" : Model.PhiShip.ToString("N0") + "₫")</span>
+                                </div>
+                                <div class="summary-row" id="discountRow" style="display:none">
+                                    <span>Giảm giá</span>
+                                    <span class="text-accent" id="discountAmount">−0₫</span>
+                                </div>
+                            </div>
+
+                            <div class="summary-total-final">
+                                <span>TỔNG CỘNG</span>
+                                <span class="final-price" id="finalPrice">@Model.TongCong.ToString("N0")₫</span>
+                            </div>
+
+                            <button type="submit" class="btn-place-order" id="btnPlaceOrder">
+                                <span id="btnPlaceOrderText">ĐẶT HÀNG NGAY</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+
+                            <div class="summary-perks">
+                                <div class="perk-item">
+                                    <i class="fas fa-shield-halved"></i>
+                                    <span>Thanh toán bảo mật</span>
+                                </div>
+                                <div class="perk-item">
+                                    <i class="fas fa-rotate-left"></i>
+                                    <span>Đổi trả trong 7 ngày</span>
+                                </div>
+                                <div class="perk-item">
+                                    <i class="fas fa-headset"></i>
+                                    <span>Hỗ trợ 24/7</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        }
+    </div>
+</section>
+
+<style>
+    .checkout-page { background: var(--bg); padding-bottom: 100px; }
+    .stock-error-banner {
+    background: #fff0f0;
+    border-left: 4px solid #d63b1a;
+    padding: 18px 24px;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    animation: shake 0.4s;
+}
+
+.stock-error-banner i {
+    font-size: 28px;
+    color: #d63b1a;
+    margin-top: 2px;
+}
+
+.stock-error-banner strong {
+    display: block;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 900;
+    font-size: 15px;
+    color: #d63b1a;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+}
+
+.stock-error-banner p {
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0 0 10px;
+}
+
+.btn-fix {
+    display: inline-block;
+    padding: 8px 18px;
+    background: var(--ink);
+    color: white !important;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.btn-fix:hover { background: var(--accent); }
+
+@@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+}
+    .checkout-container { max-width: 1400px; margin: 0 auto; padding: 0 40px; }
+
+    .checkout-breadcrumb {
+        padding: 25px 0;
+        background: var(--gray-light);
+        margin-bottom: 50px;
+        font-size: 13px;
+    }
+    .checkout-breadcrumb a { color: var(--gray); text-decoration: none; }
+    .checkout-breadcrumb a:hover { color: var(--accent); }
+    .checkout-breadcrumb span { margin: 0 10px; color: var(--gray-mid); }
+    .checkout-breadcrumb .current { color: var(--ink); font-weight: 600; margin-left: 0; }
+
+    .checkout-header { margin-bottom: 50px; }
+    .checkout-title {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-size: clamp(40px, 6vw, 72px);
+        line-height: 1;
+        letter-spacing: -2px;
+        text-transform: uppercase;
+        margin-top: 12px;
+    }
+
+    .checkout-empty { text-align: center; padding: 80px 20px; background: var(--gray-light); }
+    .checkout-empty i { font-size: 80px; color: var(--gray-mid); margin-bottom: 25px; }
+    .checkout-empty h3 {
+        font-family: 'Archivo', sans-serif; font-weight: 900; font-size: 26px;
+        margin-bottom: 12px; text-transform: uppercase;
+    }
+    .checkout-empty p { color: var(--gray); margin-bottom: 30px; }
+
+    .btn-back-shop {
+        display: inline-flex; align-items: center; gap: 12px;
+        padding: 16px 36px; background: var(--ink); color: white !important;
+        font-family: 'Archivo', sans-serif; font-weight: 800;
+        letter-spacing: 2px; text-decoration: none; transition: all 0.3s;
+    }
+    .btn-back-shop:hover { background: var(--accent); gap: 18px; }
+
+    .checkout-grid { display: grid; grid-template-columns: 1fr 420px; gap: 40px; }
+
+    .checkout-section {
+        background: white; padding: 35px; margin-bottom: 25px;
+        border: 1px solid var(--gray-mid);
+    }
+
+    .section-title {
+        display: flex; align-items: center; gap: 14px;
+        font-family: 'Archivo', sans-serif; font-weight: 900;
+        font-size: 18px; letter-spacing: 1px;
+        margin-bottom: 25px; text-transform: uppercase;
+    }
+
+    .section-num {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 36px; height: 36px; background: var(--ink); color: white;
+        font-family: 'Archivo', sans-serif; font-weight: 900;
+        font-style: italic; font-size: 16px;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+        display: block;
+        font-family: 'Archivo', sans-serif; font-weight: 700;
+        font-size: 12px; letter-spacing: 1.5px;
+        text-transform: uppercase; margin-bottom: 8px;
+    }
+    .req { color: #d63b1a; }
+    .form-group input, .form-group textarea {
+        width: 100%; padding: 14px 16px;
+        border: 2px solid var(--gray-mid); background: white;
+        font-family: 'Inter', sans-serif; font-size: 14px;
+        outline: none; transition: border-color 0.2s; resize: vertical;
+    }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--ink); }
+
+    /* PAYMENT */
+    .payment-options { display: flex; flex-direction: column; gap: 12px; }
+    .payment-option { cursor: pointer; }
+    .payment-option input { display: none; }
+    .payment-card {
+        display: flex; align-items: center; gap: 16px;
+        padding: 18px 20px; border: 2px solid var(--gray-mid);
+        transition: all 0.2s; background: white;
+    }
+    .payment-option input:checked + .payment-card {
+        border-color: var(--accent); background: #fff5f0;
+    }
+    .payment-card i { font-size: 28px; color: var(--gray); width: 40px; text-align: center; }
+    .payment-option input:checked + .payment-card i { color: var(--accent); }
+    .payment-info strong {
+        display: block; font-family: 'Archivo', sans-serif;
+        font-weight: 800; font-size: 14px; margin-bottom: 2px;
+        text-transform: uppercase;
+    }
+    .payment-info small { font-size: 12px; color: var(--gray); }
+
+    /* QR */
+    .qr-section {
+        margin-top: 25px; padding: 25px;
+        background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+        color: white; animation: slideDown 0.3s;
+    }
+    @@keyframes slideDown {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .qr-header {
+        display: flex; align-items: center; gap: 10px;
+        margin-bottom: 20px; padding-bottom: 18px;
+        border-bottom: 1px solid rgba(255,255,255,0.15);
+        font-size: 13px; color: rgba(255,255,255,0.85);
+    }
+    .qr-header i { color: var(--accent); font-size: 16px; }
+    .qr-content {
+        display: grid; grid-template-columns: 200px 1fr;
+        gap: 25px; align-items: start;
+    }
+    .qr-image { background: white; padding: 12px; border-radius: 8px; }
+    .qr-image img { width: 100%; height: auto; display: block; }
+    .qr-info-row {
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1);
+        font-size: 13px;
+    }
+    .qr-info-row:last-child { border-bottom: none; }
+    .qr-info-row > span:first-child { color: rgba(255,255,255,0.7); }
+    .qr-info-row strong { color: white; }
+    .qr-amount {
+        color: var(--accent) !important;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900; font-style: italic; font-size: 18px;
+    }
+    .copy-text { cursor: pointer; transition: opacity 0.2s; }
+    .copy-text:hover { opacity: 0.7; }
+    .copy-text i { margin-left: 6px; font-size: 11px; color: rgba(255,255,255,0.5); }
+    .qr-warning {
+        margin-top: 18px; padding: 12px 14px;
+        background: rgba(255,77,0,0.15);
+        border-left: 3px solid var(--accent);
+        font-size: 12px; line-height: 1.5;
+        display: flex; gap: 10px; align-items: flex-start;
+    }
+    .qr-warning i { color: var(--accent); margin-top: 2px; }
+
+    /* SUMMARY */
+    .checkout-right { position: sticky; top: 130px; height: fit-content; }
+    .summary-box {
+        background: white; padding: 35px 30px;
+        border: 1px solid var(--gray-mid);
+    }
+    .summary-title {
+        font-family: 'Archivo', sans-serif; font-weight: 900;
+        font-size: 18px; letter-spacing: 2px;
+        margin-bottom: 25px; padding-bottom: 18px;
+        border-bottom: 2px solid var(--ink); text-transform: uppercase;
+    }
+    .summary-items { margin-bottom: 20px; }
+    .summary-item {
+        display: flex; align-items: center; gap: 12px;
+        padding: 12px 0; border-bottom: 1px solid var(--gray-mid);
+    }
+    .summary-item-img { position: relative; width: 60px; height: 75px; background: var(--gray-light); flex-shrink: 0; }
+    .summary-item-img img { width: 100%; height: 100%; object-fit: cover; }
+    .summary-qty {
+        position: absolute; top: -8px; right: -8px;
+        background: var(--ink); color: white;
+        width: 22px; height: 22px; border-radius: 50%;
+        font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 11px;
+        display: flex; align-items: center; justify-content: center;
+    }
+    .summary-item-info { flex: 1; min-width: 0; }
+    .summary-item-info h4 {
+        font-family: 'Archivo', sans-serif; font-weight: 800;
+        font-size: 13px; margin: 0 0 4px;
+        text-transform: uppercase;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .summary-item-meta { font-size: 11px; color: var(--gray); }
+    .summary-item-price { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 13px; }
+
+    /* DISCOUNT */
+    .discount-section { margin: 20px 0; }
+    .discount-section label {
+        display: block; font-family: 'Archivo', sans-serif;
+        font-weight: 700; font-size: 12px;
+        letter-spacing: 1.5px; text-transform: uppercase;
+        margin-bottom: 10px;
+    }
+
+    .discount-list-header {
+        font-size: 12px; color: var(--gray); margin-bottom: 10px;
+        display: flex; align-items: center; gap: 6px;
+    }
+    .discount-list-header i, .discount-list-header strong { color: var(--accent); }
+
+    .discount-list {
+        display: flex; flex-direction: column; gap: 8px;
+        max-height: 280px; overflow-y: auto;
+        margin-bottom: 14px; padding-right: 4px;
+    }
+    .discount-list::-webkit-scrollbar { width: 6px; }
+    .discount-list::-webkit-scrollbar-track { background: var(--gray-light); }
+    .discount-list::-webkit-scrollbar-thumb { background: var(--gray-mid); }
+
+    .discount-card {
+        display: flex; align-items: stretch; gap: 14px;
+        padding: 12px 14px; background: var(--gray-light);
+        border-left: 3px solid var(--accent);
+        cursor: pointer; transition: all 0.2s; position: relative;
+    }
+    .discount-card:hover { background: #fff5f0; transform: translateX(3px); }
+
+    .discount-card.selected { background: #fff5f0; border-left-color: var(--ink); }
+    .discount-card.selected::after {
+        content: '✓';
+        position: absolute; top: 8px; right: 10px;
+        width: 22px; height: 22px; background: var(--accent);
+        color: white; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 13px; font-weight: 700;
+    }
+
+    .discount-card-left {
+        text-align: center; flex-shrink: 0;
+        padding-right: 14px; border-right: 1px dashed var(--gray-mid);
+        display: flex; flex-direction: column;
+        justify-content: center; min-width: 80px;
+    }
+    .discount-pct {
+        font-family: 'Archivo', sans-serif; font-weight: 900;
+        font-style: italic; font-size: 22px;
+        color: var(--accent); line-height: 1; margin-bottom: 2px;
+    }
+    .discount-card-left small {
+        font-size: 9px; color: var(--gray);
+        text-transform: uppercase; letter-spacing: 0.3px; line-height: 1.3;
+    }
+
+    .discount-card-right {
+        flex: 1; min-width: 0;
+        display: flex; flex-direction: column; justify-content: center;
+    }
+    .discount-code-name {
+        font-family: 'Archivo', sans-serif; font-weight: 800;
+        font-size: 14px; text-transform: uppercase;
+        color: var(--ink); margin-bottom: 2px; letter-spacing: 1px;
+    }
+    .discount-desc {
+        font-size: 11px; color: var(--gray);
+        line-height: 1.3; margin-bottom: 2px; display: block;
+    }
+    .discount-card-right small { font-size: 11px; color: var(--gray); }
+    .discount-remain {
+        font-size: 11px; color: var(--accent);
+        font-weight: 700; margin-top: 3px;
+        display: flex; align-items: center; gap: 4px;
+    }
+
+    .no-discount {
+        padding: 14px; background: var(--gray-light);
+        color: var(--gray); font-size: 13px;
+        text-align: center; margin-bottom: 14px;
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+
+    .discount-input { display: flex; gap: 8px; }
+    .discount-input input {
+        flex: 1; padding: 12px 14px;
+        border: 2px solid var(--gray-mid);
+        font-family: 'Inter', sans-serif; font-size: 13px;
+        outline: none; background: var(--gray-light);
+    }
+    .discount-input button {
+        padding: 0 18px; background: var(--ink); color: white;
+        border: 2px solid var(--ink);
+        font-family: 'Archivo', sans-serif; font-weight: 800;
+        font-size: 12px; letter-spacing: 1px;
+        cursor: pointer; transition: all 0.2s;
+    }
+    .discount-input button:hover { background: var(--accent); border-color: var(--accent); }
+
+    .discount-msg { display: block; margin-top: 8px; font-size: 12px; font-weight: 600; }
+    .discount-msg.success { color: #2e7d32; }
+    .discount-msg.error { color: #d63b1a; }
+
+    .summary-totals { margin: 20px 0; padding-top: 18px; border-top: 1px solid var(--gray-mid); }
+    .summary-row {
+        display: flex; justify-content: space-between;
+        margin-bottom: 12px; font-size: 14px; color: var(--gray);
+    }
+    .summary-row span:last-child { color: var(--ink); font-weight: 600; }
+
+    .summary-total-final {
+        display: flex; justify-content: space-between; align-items: baseline;
+        padding: 18px 0;
+        border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink);
+        margin-bottom: 22px;
+    }
+    .summary-total-final > span:first-child {
+        font-family: 'Archivo', sans-serif; font-weight: 800;
+        font-size: 14px; letter-spacing: 2px;
+    }
+    .final-price {
+        font-family: 'Archivo', sans-serif; font-weight: 900;
+        font-style: italic; font-size: 28px; color: var(--accent);
+    }
+
+    .btn-place-order {
+        width: 100%; padding: 18px;
+        background: var(--accent); color: white;
+        border: 2px solid var(--accent);
+        font-family: 'Archivo', sans-serif; font-weight: 900;
+        font-size: 14px; letter-spacing: 2px;
+        cursor: pointer; transition: all 0.3s;
+        display: flex; align-items: center; justify-content: center; gap: 12px;
+        text-transform: uppercase; margin-bottom: 22px;
+    }
+    .btn-place-order:hover { background: var(--ink); border-color: var(--ink); gap: 18px; }
+
+    .summary-perks {
+        padding-top: 18px; border-top: 1px solid var(--gray-mid);
+        display: flex; flex-direction: column; gap: 10px;
+    }
+    .perk-item { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--gray); }
+    .perk-item i { color: var(--accent); width: 18px; }
+
+    @@media (max-width: 992px) {
+        .checkout-grid { grid-template-columns: 1fr; }
+        .checkout-right { position: static; }
+        .form-row { grid-template-columns: 1fr; }
+        .qr-content { grid-template-columns: 1fr; }
+    }
+    /* ═══ DROPDOWN ĐỊA CHỈ ═══ */
+    .form-group select {
+        width: 100%;
+        padding: 14px 16px;
+        border: 2px solid var(--gray-mid);
+        background: white;
+        font-family: 'Inter', sans-serif;
+        font-size: 14px;
+        outline: none;
+        transition: border-color 0.2s;
+        appearance: none;
+        -webkit-appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23767676' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 16px center;
+        background-size: 14px;
+        padding-right: 40px;
+        cursor: pointer;
+    }
+
+        .form-group select:focus {
+            border-color: var(--ink);
+        }
+
+        .form-group select:disabled {
+            background-color: var(--gray-light);
+            cursor: not-allowed;
+            color: var(--gray);
+        }
+
+        .form-group select.loading {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' stroke='%23ff4d00' stroke-width='3' fill='none' stroke-linecap='round' stroke-dasharray='31.4' stroke-dashoffset='0'%3E%3CanimateTransform attributeName='transform' type='rotate' from='0 12 12' to='360 12 12' dur='1s' repeatCount='indefinite'/%3E%3C/circle%3E%3C/svg%3E");
+            background-size: 18px;
+        }
+    /* ═══ SHIPPING AREA INFO ═══ */
+    .ship-area-label {
+        display: block;
+        font-size: 11px;
+        color: var(--accent);
+        font-weight: 600;
+        margin-top: 2px;
+        letter-spacing: 0.3px;
+    }
+
+    #shippingFeeDisplay.free-ship {
+        color: #2e7d32 !important;
+        font-weight: 800 !important;
+    }
+
+        #shippingFeeDisplay.free-ship::before {
+            content: '🎉 ';
+        }
+</style>
+
+@section Scripts {
+
+    <script>
+        // ═══ Thông tin ngân hàng ═══
+        const BANK_CODE = '@Model.BankCode';
+        const ACCOUNT_NUMBER = '@Model.AccountNumber';
+        const ACCOUNT_NAME = '@Model.AccountName';
+
+        // ═══ Tổng tiền gốc ═══
+        const TAM_TINH = @Model.TamTinh;
+        let PHI_SHIP = @Model.PhiShip;  
+
+        // ═══ Danh sách mã giảm giá ═══
+        const DISCOUNTS = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+            Model.AvailableDiscounts.Select(m => new {
+                code = m.Code,
+                phanTram = (double)m.PhanTramGiam,
+                soTienToiDa = (double)(m.SoTienGiamToiDa ?? 0),
+                donToiThieu = (double)m.DonHangToiThieu
+            })
+        ));
+
+        let currentDiscount = 0;
+        const ORDER_CODE = document.getElementById('orderCode').textContent;
+
+        function formatVND(amount) {
+            return new Intl.NumberFormat('vi-VN').format(Math.round(amount)) + '₫';
+        }
+
+        function getTotalAmount() {
+            return TAM_TINH + PHI_SHIP - currentDiscount;
+        }
+
+        function applyCode(code, cardEl) {
+            const ma = DISCOUNTS.find(m => m.code === code);
+            if (!ma) {
+                showCodeMessage('Mã không hợp lệ', 'error');
+                return;
+            }
+
+            if (TAM_TINH < ma.donToiThieu) {
+                showCodeMessage('⚠️ Đơn tối thiểu ' + formatVND(ma.donToiThieu) + ' để dùng mã này', 'error');
+                return;
+            }
+
+            currentDiscount = (TAM_TINH * ma.phanTram) / 100;
+            if (ma.soTienToiDa > 0 && currentDiscount > ma.soTienToiDa) {
+                currentDiscount = ma.soTienToiDa;
+            }
+
+            document.getElementById('discountInput').value = code;
+
+            document.querySelectorAll('.discount-card').forEach(c => c.classList.remove('selected'));
+            if (cardEl) cardEl.classList.add('selected');
+
+            showCodeMessage('✓ Áp dụng mã ' + code + ' — Giảm ' + formatVND(currentDiscount), 'success');
+            updateTotals();
+        }
+
+        function clearDiscount() {
+            currentDiscount = 0;
+            document.getElementById('discountInput').value = '';
+            document.querySelectorAll('.discount-card').forEach(c => c.classList.remove('selected'));
+            showCodeMessage('', '');
+            updateTotals();
+        }
+
+        function showCodeMessage(msg, type) {
+            const el = document.getElementById('discountMessage');
+            el.textContent = msg;
+            el.className = 'discount-msg ' + type;
+        }
+
+        function updateTotals() {
+            const total = getTotalAmount();
+            document.getElementById('finalPrice').textContent = formatVND(total);
+
+            const discountRow = document.getElementById('discountRow');
+            const discountAmount = document.getElementById('discountAmount');
+
+            if (currentDiscount > 0) {
+                discountRow.style.display = 'flex';
+                discountAmount.textContent = '−' + formatVND(currentDiscount);
+            } else {
+                discountRow.style.display = 'none';
+            }
+
+            const isBank = document.querySelector('input[name="Input.PhuongThucThanhToan"]:checked')?.value === 'ChuyenKhoan';
+            if (isBank) updateQRCode();
+        }
+
+        function updateQRCode() {
+            const total = getTotalAmount();
+            const qrUrl = `https://img.vietqr.io/image/${BANK_CODE}-${ACCOUNT_NUMBER}-compact2.png?amount=${total}&addInfo=${ORDER_CODE}&accountName=${encodeURIComponent(ACCOUNT_NAME)}`;
+            document.getElementById('qrImage').src = qrUrl;
+            document.getElementById('qrAmount').textContent = formatVND(total);
+        }
+
+        function togglePaymentMethod() {
+            const isBank = document.querySelector('input[name="Input.PhuongThucThanhToan"]:checked').value === 'ChuyenKhoan';
+            const qrSection = document.getElementById('qrSection');
+            const btnText = document.getElementById('btnPlaceOrderText');
+
+            if (isBank) {
+                updateQRCode();
+                qrSection.style.display = 'block';
+                btnText.textContent = 'TÔI ĐÃ CHUYỂN KHOẢN';
+            } else {
+                qrSection.style.display = 'none';
+                btnText.textContent = 'ĐẶT HÀNG NGAY';
+            }
+        }
+
+        function copyText(text, el) {
+            navigator.clipboard.writeText(text).then(() => {
+                const icon = el.querySelector('i');
+                icon.classList.remove('fa-copy');
+                icon.classList.add('fa-check');
+                setTimeout(() => {
+                    icon.classList.remove('fa-check');
+                    icon.classList.add('fa-copy');
+                }, 1500);
+            });
+        }
+                // ═══════════════════════════════════════════
+        // ✨ B1: LOAD TỈNH/HUYỆN/XÃ TỪ API
+        // ═══════════════════════════════════════════
+        const PROVINCES_API = 'https://provinces.open-api.vn/api';
+
+        const ddlTinh = document.getElementById('ddlTinh');
+        const ddlHuyen = document.getElementById('ddlHuyen');
+        const ddlXa = document.getElementById('ddlXa');
+        const txtDiaChiCuThe = document.getElementById('txtDiaChiCuThe');
+
+        const hdnDiaChiFull = document.getElementById('hdnDiaChiFull');
+        const hdnTinhThanh = document.getElementById('hdnTinhThanh');
+        const hdnTinhCode = document.getElementById('hdnTinhCode');
+        const hdnQuanHuyen = document.getElementById('hdnQuanHuyen');
+        const hdnHuyenCode = document.getElementById('hdnHuyenCode');
+        const hdnPhuongXa = document.getElementById('hdnPhuongXa');
+        const hdnXaCode = document.getElementById('hdnXaCode');
+        const hdnDiaChiCuThe = document.getElementById('hdnDiaChiCuThe');
+
+        // Load danh sách tỉnh
+        async function loadTinhThanh() {
+            try {
+                ddlTinh.classList.add('loading');
+                const res = await fetch(`${PROVINCES_API}/p/`);
+                const data = await res.json();
+
+                ddlTinh.innerHTML = '<option value="">— Chọn tỉnh/thành —</option>';
+                data.forEach(t => {
+                    const opt = document.createElement('option');
+                    opt.value = t.code;
+                    opt.textContent = t.name;
+                    opt.dataset.name = t.name;
+                    ddlTinh.appendChild(opt);
+                });
+            } catch (err) {
+                console.error('Lỗi load tỉnh:', err);
+                if (typeof toastError === 'function') {
+                    toastError('Không tải được danh sách tỉnh thành');
+                }
+            } finally {
+                ddlTinh.classList.remove('loading');
+            }
+        }
+
+        // Load quận/huyện khi chọn tỉnh
+        async function loadQuanHuyen(tinhCode) {
+            ddlHuyen.disabled = true;
+            ddlXa.disabled = true;
+            ddlHuyen.innerHTML = '<option value="">— Chọn quận/huyện —</option>';
+            ddlXa.innerHTML = '<option value="">— Chọn phường/xã —</option>';
+
+            if (!tinhCode) return;
+
+            try {
+                ddlHuyen.classList.add('loading');
+                const res = await fetch(`${PROVINCES_API}/p/${tinhCode}?depth=2`);
+                const data = await res.json();
+
+                data.districts.forEach(h => {
+                    const opt = document.createElement('option');
+                    opt.value = h.code;
+                    opt.textContent = h.name;
+                    opt.dataset.name = h.name;
+                    ddlHuyen.appendChild(opt);
+                });
+
+                ddlHuyen.disabled = false;
+            } catch (err) {
+                console.error('Lỗi load huyện:', err);
+            } finally {
+                ddlHuyen.classList.remove('loading');
+            }
+        }
+
+        // Load phường/xã khi chọn huyện
+        async function loadPhuongXa(huyenCode) {
+            ddlXa.disabled = true;
+            ddlXa.innerHTML = '<option value="">— Chọn phường/xã —</option>';
+
+            if (!huyenCode) return;
+
+            try {
+                ddlXa.classList.add('loading');
+                const res = await fetch(`${PROVINCES_API}/d/${huyenCode}?depth=2`);
+                const data = await res.json();
+
+                data.wards.forEach(x => {
+                    const opt = document.createElement('option');
+                    opt.value = x.code;
+                    opt.textContent = x.name;
+                    opt.dataset.name = x.name;
+                    ddlXa.appendChild(opt);
+                });
+
+                ddlXa.disabled = false;
+            } catch (err) {
+                console.error('Lỗi load xã:', err);
+            } finally {
+                ddlXa.classList.remove('loading');
+            }
+        }
+
+        // Cập nhật hidden inputs khi user chọn
+        function updateAddressHiddenInputs() {
+            const tinhOpt = ddlTinh.options[ddlTinh.selectedIndex];
+            const huyenOpt = ddlHuyen.options[ddlHuyen.selectedIndex];
+            const xaOpt = ddlXa.options[ddlXa.selectedIndex];
+
+            const tinhName = tinhOpt?.dataset.name || '';
+            const huyenName = huyenOpt?.dataset.name || '';
+            const xaName = xaOpt?.dataset.name || '';
+            const diaChiCuThe = txtDiaChiCuThe.value.trim();
+
+            hdnTinhCode.value = ddlTinh.value;
+            hdnTinhThanh.value = tinhName;
+            hdnHuyenCode.value = ddlHuyen.value;
+            hdnQuanHuyen.value = huyenName;
+            hdnXaCode.value = ddlXa.value;
+            hdnPhuongXa.value = xaName;
+            hdnDiaChiCuThe.value = diaChiCuThe;
+
+            // Ghép địa chỉ đầy đủ
+            const parts = [diaChiCuThe, xaName, huyenName, tinhName].filter(Boolean);
+            hdnDiaChiFull.value = parts.join(', ');
+        }
+
+        // Event listeners
+        ddlTinh.addEventListener('change', () => {
+            loadQuanHuyen(ddlTinh.value);
+            updateAddressHiddenInputs();
+            calculateShippingFee();  // ✨ Tính phí ship mới
+        });
+
+        ddlHuyen.addEventListener('change', () => {
+            loadPhuongXa(ddlHuyen.value);
+            updateAddressHiddenInputs();
+            calculateShippingFee();  // ✨ Tính phí ship mới
+        });
+
+        ddlXa.addEventListener('change', updateAddressHiddenInputs);
+        txtDiaChiCuThe.addEventListener('input', updateAddressHiddenInputs);
+
+        // Init
+        loadTinhThanh();
+
+                // ═══════════════════════════════════════════
+        // ✨ B2: TÍNH PHÍ SHIP THEO KHU VỰC (AJAX)
+        // ═══════════════════════════════════════════
+                async function calculateShippingFee() {
+            // ✨ Lấy TÊN từ option đang chọn
+            const tinhOpt = ddlTinh.options[ddlTinh.selectedIndex];
+            const huyenOpt = ddlHuyen.options[ddlHuyen.selectedIndex];
+
+            const tinhName = tinhOpt?.dataset.name || '';
+            const huyenName = huyenOpt?.dataset.name || '';
+
+            try {
+                const url = `?handler=CalculateShipping&tinhName=${encodeURIComponent(tinhName)}&huyenName=${encodeURIComponent(huyenName)}`;
+                const res = await fetch(url);
+                const data = await res.json();
+
+                // Update phí ship trong JS
+                PHI_SHIP = data.fee;
+
+                // Update hiển thị
+                const feeEl = document.getElementById('shippingFeeDisplay');
+                const labelEl = document.getElementById('shippingAreaLabel');
+
+                if (feeEl) {
+                    feeEl.textContent = data.feeFormatted;
+                    feeEl.classList.toggle('free-ship', data.fee === 0 && data.areaType !== 'unknown');
+                }
+
+                if (labelEl) {
+                    labelEl.textContent = data.areaName;
+                }
+
+                // Update tổng tiền
+                updateTotals();
+
+                // Hiện toast thông báo
+                if (typeof toastSuccess === 'function') {
+                    if (data.areaType === 'hanoi_inner') {
+                        toastSuccess('🎉 Bạn được MIỄN PHÍ SHIP (nội thành Hà Nội)!');
+                    } else if (data.areaType === 'hanoi_outer' && huyenName) {
+                        toastInfo('Phí ship ngoại thành Hà Nội: 30.000₫');
+                    } else if (data.areaType === 'other_province') {
+                        toastInfo('Phí ship tỉnh khác: 50.000₫');
+                    }
+                }
+            } catch (err) {
+                console.error('Lỗi tính phí ship:', err);
+            }
+        }
+    </script>
+}

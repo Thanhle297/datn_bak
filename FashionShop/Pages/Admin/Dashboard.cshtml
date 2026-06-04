@@ -1,0 +1,601 @@
+﻿@page
+@model FashionShop.Pages.Admin.DashboardModel
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "/Pages/Admin/_AdminLayout.cshtml";
+}
+
+<div class="row g-4 mb-4">
+    <div class="col-xl-3 col-md-6">
+        <div class="card border-0 shadow-sm" style="border-left: 4px solid #e94560 !important;">
+            <div class="card-body d-flex align-items-center">
+                <div class="flex-grow-1">
+                    <div class="text-muted small">Tổng doanh thu</div>
+                    <div class="fw-bold fs-4">@Model.TongDoanhThu.ToString("N0") đ</div>
+                </div>
+                <div class="fs-1 text-danger opacity-25"><i class="fas fa-dollar-sign"></i></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="card border-0 shadow-sm" style="border-left: 4px solid #0f3460 !important;">
+            <div class="card-body d-flex align-items-center">
+                <div class="flex-grow-1">
+                    <div class="text-muted small">Tổng đơn hàng</div>
+                    <div class="fw-bold fs-4">@Model.TongDonHang</div>
+                </div>
+                <div class="fs-1 opacity-25" style="color:#0f3460">
+                    <i class="fas fa-shopping-bag"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="card border-0 shadow-sm" style="border-left: 4px solid #f5a623 !important;">
+            <div class="card-body d-flex align-items-center">
+                <div class="flex-grow-1">
+                    <div class="text-muted small">Tổng sản phẩm</div>
+                    <div class="fw-bold fs-4">@Model.TongSanPham</div>
+                </div>
+                <div class="fs-1 text-warning opacity-25">
+                    <i class="fas fa-box"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="card border-0 shadow-sm" style="border-left: 4px solid #28a745 !important;">
+            <div class="card-body d-flex align-items-center">
+                <div class="flex-grow-1">
+                    <div class="text-muted small">Tổng khách hàng</div>
+                    <div class="fw-bold fs-4">@Model.TongKhachHang</div>
+                </div>
+                <div class="fs-1 text-success opacity-25">
+                    <i class="fas fa-users"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white fw-bold">
+                <i class="fas fa-shopping-bag text-danger me-2"></i>
+                Đơn hàng mới nhất
+            </div>
+
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Mã đơn</th>
+                            <th>Khách hàng</th>
+                            <th>Tổng tiền</th>
+                            <th>Trạng thái</th>
+                            <th>Ngày đặt</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var dh in Model.DonHangMoiNhat)
+                        {
+                            <tr>
+                                <td>#@dh.Id</td>
+                                <td>@dh.HoTen</td>
+                                <td>@dh.TongTien.ToString("N0")đ</td>
+
+                                <td>
+                                    <span class="badge @(dh.TrangThai == "Đã giao" ? "bg-success" :
+                                                                                  dh.TrangThai == "Đang giao" ? "bg-info" :
+                                                                                  dh.TrangThai == "Huỷ" ? "bg-danger" : "bg-warning")">
+
+                                        @dh.TrangThai
+                                    </span>
+                                </td>
+
+                                <td>@dh.NgayDat.ToString("dd/MM/yyyy")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white fw-bold">
+                <i class="fas fa-box text-warning me-2"></i>
+                Sản phẩm sắp hết hàng
+            </div>
+
+            <div class="card-body p-0">
+                <ul class="list-group list-group-flush">
+
+                    @foreach (var sp in Model.SanPhamSapHet)
+                    {
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>@sp.TenSanPham</span>
+                            <span class="badge bg-danger">
+                                Còn @sp.SoLuongTon
+                            </span>
+                        </li>
+                    }
+
+                </ul>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@* ═══ BIỂU ĐỒ DOANH THU 30 NGÀY ═══ *@
+<div class="card border-0 shadow-sm mt-4">
+    <div class="card-header bg-white fw-bold d-flex justify-content-between align-items-center">
+        <div>
+            <i class="fas fa-chart-line text-success me-2"></i>
+            BIỂU ĐỒ DOANH THU 30 NGÀY GẦN NHẤT
+        </div>
+
+        <small class="text-muted">
+            Đơn hàng "Đã giao" và "Hoàn thành"
+        </small>
+    </div>
+
+    <div class="card-body">
+        <div style="height:400px;">
+            <canvas id="revenueChart"></canvas>
+        </div>
+    </div>
+</div>
+
+@* ═══ TOP SẢN PHẨM + TOP KHÁCH HÀNG ═══ *@
+<div class="row g-4 mt-1">
+
+    @* TOP PRODUCTS *@
+    <div class="col-lg-6">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-header bg-white fw-bold">
+                <i class="fas fa-trophy text-warning me-2"></i>
+                TOP 5 SẢN PHẨM BÁN CHẠY
+            </div>
+
+            <div class="card-body">
+
+                @if (!Model.TopProducts.Any())
+                {
+                    <div class="text-center py-5 text-muted">
+                        <i class="fas fa-box-open fs-1 mb-3"></i>
+                        <p>Chưa có dữ liệu</p>
+                    </div>
+                }
+                else
+                {
+                    int rank = 0;
+
+                    @foreach (var p in Model.TopProducts)
+                    {
+                        rank++;
+
+                        <div class="d-flex align-items-center justify-content-between border-bottom py-3">
+
+                            <div class="d-flex align-items-center gap-3">
+
+                                <div class="rounded-circle bg-warning text-dark fw-bold d-flex align-items-center justify-content-center"
+                                     style="width:40px;height:40px;">
+                                    @rank
+                                </div>
+
+                                @if (!string.IsNullOrEmpty(p.Image))
+                                {
+                                    <img src="@p.Image"
+                                         alt="@p.Name"
+                                         style="width:55px;height:55px;object-fit:cover;border-radius:10px;" />
+                                }
+
+                                <div>
+                                    <div class="fw-semibold">@p.Name</div>
+                                    <small class="text-muted">
+                                        @p.TotalSold lượt bán
+                                    </small>
+                                </div>
+
+                            </div>
+
+                            <div class="fw-bold text-danger">
+                                @p.TotalRevenue.ToString("N0")đ
+                            </div>
+
+                        </div>
+                    }
+                }
+
+            </div>
+        </div>
+    </div>
+
+    @* TOP CUSTOMERS *@
+    <div class="col-lg-6">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-header bg-white fw-bold">
+                <i class="fas fa-crown text-warning me-2"></i>
+                TOP 5 KHÁCH HÀNG VIP
+            </div>
+
+            <div class="card-body">
+
+                @if (!Model.TopCustomers.Any())
+                {
+                    <div class="text-center py-5 text-muted">
+                        <i class="fas fa-users-slash fs-1 mb-3"></i>
+                        <p>Chưa có khách hàng</p>
+                    </div>
+                }
+                else
+                {
+                    int rankC = 0;
+
+                    @foreach (var c in Model.TopCustomers)
+                    {
+                        rankC++;
+
+                        <div class="d-flex align-items-center justify-content-between border-bottom py-3">
+
+                            <div class="d-flex align-items-center gap-3">
+
+                                <div class="rounded-circle bg-warning text-dark fw-bold d-flex align-items-center justify-content-center"
+                                     style="width:40px;height:40px;">
+                                    @rankC
+                                </div>
+
+                                <div class="rounded-circle bg-primary text-white fw-bold d-flex align-items-center justify-content-center"
+                                     style="width:50px;height:50px;font-size:18px;">
+                                    @c.Name.Substring(0, 1).ToUpper()
+                                </div>
+
+                                <div>
+                                    <div class="fw-semibold">@c.Name</div>
+
+                                    <small class="text-muted">
+                                        @c.Email · @c.OrderCount đơn
+                                    </small>
+                                </div>
+                            </div>
+
+                            <div class="fw-bold text-success">
+                                @c.TotalSpent.ToString("N0")đ
+                            </div>
+
+                        </div>
+                    }
+                }
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@* ═══ TỶ LỆ TRẠNG THÁI ═══ *@
+<div class="card border-0 shadow-sm mt-4">
+
+    <div class="card-header bg-white fw-bold">
+        <i class="fas fa-chart-pie text-primary me-2"></i>
+        TỶ LỆ TRẠNG THÁI ĐƠN HÀNG
+    </div>
+
+    <div class="card-body">
+        <div style="height:350px;">
+            <canvas id="statusChart"></canvas>
+        </div>
+    </div>
+
+</div>
+<style>
+    /* ═══ DASHBOARD SECTIONS ═══ */
+    .dashboard-section {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        margin-bottom: 24px;
+    }
+
+    .dashboard-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        margin-bottom: 24px;
+    }
+
+    .section-head {
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #f0f0f0;
+    }
+
+        .section-head h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+            .section-head h3 i {
+                color: #e94560;
+                font-size: 18px;
+            }
+
+        .section-head small {
+            color: #888;
+            font-size: 12px;
+            margin-top: 4px;
+            display: block;
+        }
+
+    /* CHART */
+    .chart-container {
+        position: relative;
+        height: 320px;
+    }
+
+    .chart-pie {
+        height: 280px;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    /* TOP LIST */
+    .top-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .top-item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px;
+        background: #f8f9fa;
+        border-radius: 10px;
+        transition: all 0.2s;
+    }
+
+        .top-item:hover {
+            background: #fff5f0;
+            transform: translateX(4px);
+        }
+
+    .top-rank {
+        width: 36px;
+        height: 36px;
+        background: linear-gradient(135deg, #e94560 0%, #ff4d00 100%);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 14px;
+        flex-shrink: 0;
+    }
+
+    .top-item:first-child .top-rank {
+        background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+        box-shadow: 0 4px 12px rgba(251, 191, 36, 0.4);
+    }
+
+    .top-img {
+        width: 44px;
+        height: 56px;
+        background: white;
+        overflow: hidden;
+        flex-shrink: 0;
+        border-radius: 6px;
+    }
+
+        .top-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .customer-avatar {
+        width: 44px;
+        height: 44px;
+        background: linear-gradient(135deg, #1a1a2e 0%, #e94560 100%);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+
+    .top-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+        .top-info h4 {
+            font-size: 14px;
+            font-weight: 700;
+            margin: 0 0 3px;
+            color: #1a1a2e;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .top-info small {
+            color: #888;
+            font-size: 12px;
+        }
+
+    .top-value {
+        font-weight: 800;
+        color: #e94560;
+        font-size: 14px;
+        flex-shrink: 0;
+    }
+
+    .dashboard-empty {
+        text-align: center;
+        padding: 40px 20px;
+        color: #999;
+    }
+
+        .dashboard-empty i {
+            font-size: 48px;
+            color: #ccc;
+            margin-bottom: 12px;
+        }
+
+    @@media (max-width: 992px) {
+        .dashboard-row {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+@section Scripts {
+    @* Chart.js từ CDN *@
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <script>
+        // ═══ BIỂU ĐỒ DOANH THU 30 NGÀY ═══
+        const revenueData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+                Model.Last30DaysRevenue.Select(r => new
+                {
+                    date = r.Date.ToString("dd/MM"),
+                    revenue = (double)r.Revenue,
+                    count = r.OrderCount
+                })
+            ));
+
+        new Chart(document.getElementById('revenueChart'), {
+        type: 'line',
+        data: {
+        labels: revenueData.map(d => d.date),
+        datasets: [{
+        label: 'Doanh thu (đ)',
+        data: revenueData.map(d => d.revenue),
+        borderColor: '#e94560',
+        backgroundColor: 'rgba(233, 69, 96, 0.1)',
+        borderWidth: 3,
+        tension: 0.4,
+        fill: true,
+        pointBackgroundColor: '#e94560',
+        pointBorderColor: 'white',
+        pointBorderWidth: 2,
+        pointRadius: 4,
+        pointHoverRadius: 7
+        }]
+        },
+        options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+        legend: { display: false },
+        tooltip: {
+        backgroundColor: '#1a1a2e',
+        padding: 12,
+        titleFont: { size: 14, weight: 'bold' },
+        bodyFont: { size: 13 },
+        callbacks: {
+        label: function(ctx) {
+        const idx = ctx.dataIndex;
+        const data = revenueData[idx];
+        return [
+        `💰 Doanh thu: ${data.revenue.toLocaleString('vi-VN')}đ`,
+        `📦 Số đơn: ${data.count}`
+        ];
+        }
+        }
+        }
+        },
+        scales: {
+        y: {
+        beginAtZero: true,
+        ticks: {
+        callback: v => (v / 1000000).toFixed(1) + 'M'
+        },
+        grid: { color: '#f0f0f0' }
+        },
+        x: {
+        grid: { display: false }
+        }
+        }
+        }
+        });
+
+        // ═══ BIỂU ĐỒ TRẠNG THÁI ĐƠN (PIE) ═══
+        const statusData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.OrderStatusBreakdown));
+        const statusColors = {
+        'Hoàn thành': '#1b5e20',
+        'Đã giao': '#2e7d32',
+        'Đang giao': '#6a1b9a',
+        'Hủy': '#c62828',
+        'Đã hoàn tiền': '#00695c',
+        'Khiếu nại': '#d84315'
+        };
+
+        const statusLabels = Object.keys(statusData);
+        const statusValues = Object.values(statusData);
+        const statusBgColors = statusLabels.map(s => statusColors[s] || '#888');
+
+        new Chart(document.getElementById('statusChart'), {
+        type: 'doughnut',
+        data: {
+        labels: statusLabels,
+        datasets: [{
+        data: statusValues,
+        backgroundColor: statusBgColors,
+        borderWidth: 3,
+        borderColor: 'white'
+        }]
+        },
+        options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+        legend: {
+        position: 'right',
+        labels: {
+        padding: 14,
+        font: { size: 12, weight: '600' },
+        usePointStyle: true,
+        pointStyle: 'circle'
+        }
+        },
+        tooltip: {
+        backgroundColor: '#1a1a2e',
+        padding: 12,
+        callbacks: {
+        label: function(ctx) {
+        const total = statusValues.reduce((a,b) => a + b, 0);
+        const percent = ((ctx.parsed / total) * 100).toFixed(1);
+        return `${ctx.label}: ${ctx.parsed} đơn (${percent}%)`;
+        }
+        }
+        }
+        }
+        }
+        });
+    </script>
+}

@@ -1,0 +1,238 @@
+﻿@page "{id:int}"
+@model FashionShop.Pages.Admin.KhieuNai.ChiTietModel
+@{
+    ViewData["Title"] = $"Khiếu nại #KN{Model.KhieuNai.Id:D5}";
+    Layout = "_AdminLayout";
+    var imgs = string.IsNullOrEmpty(Model.KhieuNai.HinhAnh) ? new string[0] : Model.KhieuNai.HinhAnh.Split(';', StringSplitOptions.RemoveEmptyEntries);
+    var color = Model.KhieuNai.TrangThai switch
+    {
+        "Chờ xử lý" => "warning",
+        "Đã giải quyết" => "success",
+        "Đã hoàn tiền" => "info",
+        _ => "secondary"
+    };
+    var isPending = Model.KhieuNai.TrangThai == "Chờ xử lý";
+}
+
+<div class="container-fluid p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <a href="/Admin/KhieuNai" class="text-muted text-decoration-none mb-2 d-inline-block">
+                <i class="fas fa-arrow-left"></i> Quay lại danh sách
+            </a>
+            <h2 class="mb-0">Khiếu nại #KN@(Model.KhieuNai.Id.ToString("D5"))</h2>
+            <small class="text-muted">
+                <i class="far fa-clock"></i> @Model.KhieuNai.NgayTao.ToString("dd/MM/yyyy HH:mm")
+            </small>
+        </div>
+        <span class="badge bg-@color fs-6 px-3 py-2">@Model.KhieuNai.TrangThai</span>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            <i class="fas fa-circle-check"></i> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            <i class="fas fa-circle-exclamation"></i> @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row">
+        <!-- LEFT: NỘI DUNG KHIẾU NẠI -->
+        <div class="col-lg-8">
+            <!-- ACTIONS (chỉ khi Chờ xử lý) -->
+            @if (isPending)
+            {
+                <div class="card border-warning shadow-sm mb-3">
+                    <div class="card-body">
+                        <h5 class="mb-3"><i class="fas fa-bolt text-warning"></i> Hành động xử lý</h5>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalGiaiQuyet">
+                                <i class="fas fa-circle-check"></i> Đã liên hệ + giải quyết
+                            </button>
+                            <button type="button" class="btn btn-info text-white" data-bs-toggle="modal" data-bs-target="#modalHoanTien">
+                                <i class="fas fa-money-bill-transfer"></i> Đồng ý hoàn tiền
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <!-- VẤN ĐỀ -->
+            <div class="card border-0 shadow-sm mb-3">
+                <div class="card-body">
+                    <h5 class="mb-3"><i class="fas fa-circle-exclamation text-danger"></i> Vấn đề của khách</h5>
+
+                    <div class="alert alert-warning">
+                        <strong>@Model.KhieuNai.LyDoChinh</strong>
+                    </div>
+
+                    <h6 class="mb-2 text-muted">Mô tả chi tiết:</h6>
+                    <div class="p-3 bg-light rounded mb-3" style="white-space: pre-wrap; font-style: italic">
+                        "@Model.KhieuNai.MoTaChiTiet"
+                    </div>
+
+                    @if (imgs.Any())
+                    {
+                        <h6 class="mb-2 text-muted">Ảnh minh chứng (@imgs.Length):</h6>
+                        <div class="d-flex gap-2 flex-wrap">
+                            @foreach (var img in imgs)
+                            {
+                                <a href="@img" target="_blank">
+                                    <img src="@img" style="width:130px; height:130px; object-fit:cover; border:1px solid #ddd" />
+                                </a>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- PHẢN HỒI ADMIN -->
+            @if (!string.IsNullOrEmpty(Model.KhieuNai.PhanHoiAdmin))
+            {
+                <div class="card border-success shadow-sm mb-3">
+                    <div class="card-body">
+                        <h5 class="mb-3"><i class="fas fa-reply text-success"></i> Phản hồi của shop</h5>
+                        <div class="p-3 bg-light rounded" style="white-space: pre-wrap">
+                            @Model.KhieuNai.PhanHoiAdmin
+                        </div>
+                        @if (Model.KhieuNai.NgayXuLy.HasValue)
+                        {
+                            <small class="text-muted">
+                                <i class="far fa-clock"></i> Xử lý lúc: @Model.KhieuNai.NgayXuLy.Value.ToString("dd/MM/yyyy HH:mm")
+                            </small>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- RIGHT: THÔNG TIN ĐƠN + KHÁCH -->
+        <div class="col-lg-4">
+            @if (Model.KhieuNai.DonHang != null)
+            {
+                var dh = Model.KhieuNai.DonHang;
+                <div class="card border-0 shadow-sm mb-3">
+                    <div class="card-body">
+                        <h5 class="mb-3"><i class="fas fa-box text-primary"></i> Đơn hàng</h5>
+                        <div class="mb-3">
+                            <a href="/Admin/DonHang/ChiTiet/@dh.Id" class="text-decoration-none fw-bold fs-5">
+                                #FS@(dh.Id.ToString("D6")) <i class="fas fa-external-link-alt small"></i>
+                            </a>
+                        </div>
+                        <p class="mb-1 small"><strong>Ngày đặt:</strong> @dh.NgayDat.ToString("dd/MM/yyyy HH:mm")</p>
+                        <p class="mb-1 small"><strong>Trạng thái:</strong> <span class="badge bg-secondary">@dh.TrangThai</span></p>
+                        <p class="mb-1 small"><strong>Thanh toán:</strong> @dh.PhuongThucThanhToan</p>
+                        <p class="mb-0"><strong>Tổng tiền:</strong> <span class="text-warning fw-bold fs-5">@dh.TongTien.ToString("N0")₫</span></p>
+
+                        <hr>
+
+                        <h6 class="text-muted mb-2">Sản phẩm:</h6>
+                        @foreach (var ct in dh.ChiTietDonHangs)
+                        {
+                            <div class="d-flex gap-2 mb-2 align-items-center">
+                                @if (ct.SanPham?.HinhAnh != null)
+                                {
+                                    <img src="@ct.SanPham.HinhAnh" style="width:40px; height:48px; object-fit:cover" />
+                                }
+                                <div class="flex-grow-1 small">
+                                    <div>@(ct.SanPham?.TenSanPham)</div>
+                                    <div class="text-muted">SL: @ct.SoLuong × @ct.DonGia.ToString("N0")₫</div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="mb-3"><i class="fas fa-user text-info"></i> Khách hàng</h5>
+                        <p class="mb-2"><strong>@dh.HoTen</strong></p>
+                        <p class="mb-2 small"><i class="fas fa-phone"></i> @Model.KhieuNai.SoDienThoai <small class="text-muted">(SĐT khiếu nại)</small></p>
+                        @if (!string.IsNullOrEmpty(dh.Email))
+                        {
+                            <p class="mb-2 small"><i class="fas fa-envelope"></i> @dh.Email</p>
+                        }
+                        <p class="mb-0 small"><i class="fas fa-location-dot"></i> @dh.DiaChi</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Modal Đã giải quyết -->
+<div class="modal fade" id="modalGiaiQuyet" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <form method="post" asp-page-handler="GiaiQuyet" asp-route-id="@Model.KhieuNai.Id">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title"><i class="fas fa-circle-check"></i> Đã liên hệ và giải quyết</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i>
+                        Đơn hàng sẽ chuyển sang <strong>"Hoàn thành"</strong> và khách có thể đánh giá sản phẩm
+                    </div>
+
+                    <label class="form-label fw-bold">Phản hồi gửi khách <span class="text-danger">*</span></label>
+                    <textarea name="phanHoi" class="form-control" rows="5" required
+                              placeholder="Vd: Shop đã liên hệ với shipper và xác nhận giao thành công vào 18h cùng ngày. Cảm ơn bạn đã thông báo cho shop biết..."></textarea>
+                    <small class="text-muted">Nội dung này sẽ hiển thị cho khách trong trang khiếu nại</small>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-success"><i class="fas fa-check"></i> Xác nhận đã giải quyết</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Hoàn tiền -->
+<div class="modal fade" id="modalHoanTien" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <form method="post" asp-page-handler="HoanTien" asp-route-id="@Model.KhieuNai.Id">
+            <div class="modal-content">
+                <div class="modal-header bg-info text-white">
+                    <h5 class="modal-title"><i class="fas fa-money-bill-transfer"></i> Đồng ý hoàn tiền</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-warning">
+                        <i class="fas fa-triangle-exclamation"></i>
+                        <strong>Cảnh báo:</strong> Sau khi xác nhận:
+                        <ul class="mb-0 mt-2">
+                            <li>Tồn kho sản phẩm sẽ được hoàn lại</li>
+                            <li>Đơn hàng chuyển sang "Đã hoàn tiền"</li>
+                            <li>Khách nhận thông báo</li>
+                        </ul>
+                    </div>
+
+                    @if (Model.KhieuNai.DonHang != null)
+                    {
+                        <div class="alert alert-light border">
+                            <strong>Số tiền cần hoàn:</strong>
+                            <span class="text-warning fw-bold fs-4 ms-2">@Model.KhieuNai.DonHang.TongTien.ToString("N0")₫</span>
+                        </div>
+                    }
+
+                    <label class="form-label fw-bold">Ghi chú hoàn tiền <span class="text-danger">*</span></label>
+                    <textarea name="phanHoi" class="form-control" rows="4" required
+                              placeholder="Vd: Đã chuyển khoản 1,380,000đ qua MB Bank số 2040705020704 vào 14:30 ngày 22/05. Mã giao dịch: ..."></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-info text-white"><i class="fas fa-money-bill-transfer"></i> Xác nhận đã hoàn tiền</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

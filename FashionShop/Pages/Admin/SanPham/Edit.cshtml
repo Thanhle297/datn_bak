@@ -1,0 +1,175 @@
+﻿@page "{id:int}"
+@model FashionShop.Pages.Admin.SanPham.EditModel
+@{
+    ViewData["Title"] = "Sửa sản phẩm";
+    Layout = "/Pages/Admin/_AdminLayout.cshtml";
+}
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white">
+        <h5 class="mb-0 fw-bold"><i class="fas fa-edit text-warning me-2"></i>Sửa sản phẩm</h5>
+    </div>
+    <div class="card-body">
+        <form method="post" enctype="multipart/form-data">
+            <input type="hidden" asp-for="SanPham.Id" />
+            <input type="hidden" asp-for="SanPham.HinhAnh" />
+            <input type="hidden" asp-for="SanPham.NgayTao" />
+
+            <div class="row g-3">
+                <div class="col-md-8">
+                    <label class="form-label fw-bold">Tên sản phẩm <span class="text-danger">*</span></label>
+                    <input asp-for="SanPham.TenSanPham" class="form-control" required />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Danh mục <span class="text-danger">*</span></label>
+                    <select asp-for="SanPham.DanhMucId" class="form-select" required>
+                        @foreach (var dm in Model.DanhMucs)
+                        {
+                            <option value="@dm.Id">@dm.TenDanhMuc</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Giá gốc (VNĐ) <span class="text-danger">*</span></label>
+                    <input asp-for="SanPham.Gia" type="number" step="1000" class="form-control" required />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Giá khuyến mãi (VNĐ)</label>
+                    <input asp-for="SanPham.GiaKhuyenMai" type="number" step="1000" class="form-control" />
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Màu sắc</label>
+                    <input asp-for="SanPham.MauSac" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Giới tính <span class="text-danger">*</span></label>
+                    <select asp-for="SanPham.GioiTinh" class="form-select" required>
+                        <option value="Nam">👨 Nam</option>
+                        <option value="Nữ">👩 Nữ</option>
+                        <option value="Unisex">👫 Unisex</option>
+                    </select>
+                </div>
+
+                <!-- BIẾN THỂ SIZE + SỐ LƯỢNG -->
+                <div class="col-12">
+                    <label class="form-label fw-bold">
+                        Biến thể (Size + Số lượng tồn) <span class="text-danger">*</span>
+                    </label>
+                    <div class="border rounded p-3 bg-light">
+                        <div id="bienTheList">
+                            @if (Model.BienThes.Any())
+                            {
+                                @for (int i = 0; i < Model.BienThes.Count; i++)
+                                {
+                                    var bt = Model.BienThes[i];
+                                    <div class="bienthe-row d-flex gap-2 mb-2 align-items-center">
+                                        <span class="badge bg-secondary" style="width:30px">@(i + 1)</span>
+                                        <input type="text" name="SizeList" class="form-control" value="@bt.Size" style="flex:1" required />
+                                        <input type="number" name="SoLuongList" class="form-control" value="@bt.SoLuongTon" min="0" style="width: 180px" required />
+                                        <button type="button" class="btn btn-outline-danger btn-sm" onclick="xoaBienThe(this)">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                }
+                            }
+                            else
+                            {
+                                <div class="bienthe-row d-flex gap-2 mb-2 align-items-center">
+                                    <span class="badge bg-secondary" style="width:30px">1</span>
+                                    <input type="text" name="SizeList" class="form-control" placeholder="Size" style="flex:1" required />
+                                    <input type="number" name="SoLuongList" class="form-control" placeholder="Số lượng tồn" min="0" value="0" style="width: 180px" required />
+                                    <button type="button" class="btn btn-outline-danger btn-sm" onclick="xoaBienThe(this)">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            }
+                        </div>
+                        <button type="button" class="btn btn-outline-dark btn-sm mt-2" onclick="themBienThe()">
+                            <i class="fas fa-plus me-1"></i>Thêm size
+                        </button>
+                        <small class="d-block text-muted mt-2">
+                            💡 Tổng số lượng tồn sẽ được tính tự động từ các size
+                        </small>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label fw-bold">Hình ảnh hiện tại</label>
+                    <div>
+                        @if (!string.IsNullOrEmpty(Model.SanPham.HinhAnh))
+                        {
+                            <img src="@Model.SanPham.HinhAnh" style="width:150px;height:150px;object-fit:cover;border-radius:8px;border:1px solid #ddd" />
+                        }
+                        else
+                        {
+                            <div class="text-muted">Chưa có ảnh</div>
+                        }
+                    </div>
+                    <label class="form-label fw-bold mt-2">Chọn ảnh mới (nếu muốn thay)</label>
+                    <input type="file" name="HinhAnhFile" class="form-control" accept="image/*" />
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label fw-bold">Mô tả</label>
+                    <textarea asp-for="SanPham.MoTa" class="form-control" rows="4"></textarea>
+                </div>
+
+                <div class="col-12">
+                    <div class="form-check">
+                        <input asp-for="SanPham.IsActive" class="form-check-input" type="checkbox" />
+                        <label class="form-check-label fw-bold">Hiển thị sản phẩm trên web</label>
+                    </div>
+                </div>
+
+                <div class="col-12 d-flex gap-2">
+                    <button type="submit" class="btn btn-warning px-4">
+                        <i class="fas fa-save me-1"></i>Lưu thay đổi
+                    </button>
+                    <a asp-page="Index" class="btn btn-secondary px-4">
+                        <i class="fas fa-times me-1"></i>Hủy
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        let bienTheCount = @Model.BienThes.Count;
+        if (bienTheCount === 0) bienTheCount = 1;
+
+        function themBienThe() {
+            bienTheCount++;
+            const list = document.getElementById('bienTheList');
+            const row = document.createElement('div');
+            row.className = 'bienthe-row d-flex gap-2 mb-2 align-items-center';
+            row.innerHTML = `
+                <span class="badge bg-secondary" style="width:30px">${bienTheCount}</span>
+                <input type="text" name="SizeList" class="form-control" placeholder="Size (VD: S, M, L, XL, 39, 40...)" style="flex:1" required />
+                <input type="number" name="SoLuongList" class="form-control" placeholder="Số lượng tồn" min="0" value="0" style="width: 180px" required />
+                <button type="button" class="btn btn-outline-danger btn-sm" onclick="xoaBienThe(this)">
+                    <i class="fas fa-trash"></i>
+                </button>
+            `;
+            list.appendChild(row);
+            updateNumbers();
+        }
+
+        function xoaBienThe(btn) {
+            const list = document.getElementById('bienTheList');
+            if (list.children.length <= 1) {
+                alert('Phải có ít nhất 1 size!');
+                return;
+            }
+            btn.closest('.bienthe-row').remove();
+            updateNumbers();
+        }
+
+        function updateNumbers() {
+            const rows = document.querySelectorAll('.bienthe-row .badge');
+            rows.forEach((badge, i) => badge.textContent = i + 1);
+        }
+    </script>
+}

@@ -1,0 +1,212 @@
+﻿@page
+@model FashionShop.Pages.Admin.KhieuNai.IndexModel
+@{
+    ViewData["Title"] = "Xử lý khiếu nại";
+    Layout = "_AdminLayout";
+}
+
+<div class="container-fluid p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="mb-1"><i class="fas fa-circle-exclamation text-warning"></i> Xử lý khiếu nại</h2>
+            <small class="text-muted">Tất cả khiếu nại của khách hàng về đơn hàng</small>
+        </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body d-flex align-items-center">
+                    <div class="stat-icon" style="background:#fff8e1; color:#f9a825">
+                        <i class="fas fa-hourglass-half"></i>
+                    </div>
+                    <div class="ms-3">
+                        <div class="text-muted small">CHỜ XỬ LÝ</div>
+                        <h3 class="mb-0 fw-bold">@Model.CountChoXuLy</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body d-flex align-items-center">
+                    <div class="stat-icon" style="background:#e8f5e9; color:#2e7d32">
+                        <i class="fas fa-circle-check"></i>
+                    </div>
+                    <div class="ms-3">
+                        <div class="text-muted small">ĐÃ GIẢI QUYẾT</div>
+                        <h3 class="mb-0 fw-bold">@Model.CountDaGiaiQuyet</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body d-flex align-items-center">
+                    <div class="stat-icon" style="background:#e0f2f1; color:#00695c">
+                        <i class="fas fa-money-bill-transfer"></i>
+                    </div>
+                    <div class="ms-3">
+                        <div class="text-muted small">ĐÃ HOÀN TIỀN</div>
+                        <h3 class="mb-0 fw-bold">@Model.CountDaHoanTien</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FILTER -->
+    <ul class="nav nav-pills filter-pills mb-3">
+        <li class="nav-item">
+            <a class="nav-link @(Model.CurrentFilter == "All" ? "active" : "")" asp-route-filter="All">
+                Tất cả <span class="filter-count">@(Model.CountChoXuLy + Model.CountDaGiaiQuyet + Model.CountDaHoanTien)</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link @(Model.CurrentFilter == "ChoXuLy" ? "active" : "")" asp-route-filter="ChoXuLy">
+                Chờ xử lý <span class="filter-count">@Model.CountChoXuLy</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link @(Model.CurrentFilter == "DaGiaiQuyet" ? "active" : "")" asp-route-filter="DaGiaiQuyet">
+                Đã giải quyết <span class="filter-count">@Model.CountDaGiaiQuyet</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link @(Model.CurrentFilter == "DaHoanTien" ? "active" : "")" asp-route-filter="DaHoanTien">
+                Đã hoàn tiền <span class="filter-count">@Model.CountDaHoanTien</span>
+            </a>
+        </li>
+    </ul>
+
+    <!-- LIST -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-0">
+            @if (!Model.KhieuNais.Any())
+            {
+                <div class="text-center py-5">
+                    <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                    <p class="text-muted">Không có khiếu nại nào trong danh mục này</p>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Mã KN</th>
+                                <th>Đơn hàng</th>
+                                <th>Khách hàng</th>
+                                <th>Vấn đề</th>
+                                <th>Ngày tạo</th>
+                                <th>Trạng thái</th>
+                                <th class="text-end">Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var kn in Model.KhieuNais)
+                            {
+                                var color = kn.TrangThai switch
+                                {
+                                    "Chờ xử lý" => "warning",
+                                    "Đã giải quyết" => "success",
+                                    "Đã hoàn tiền" => "info",
+                                    _ => "secondary"
+                                };
+                                <tr>
+                                    <td><strong>#KN@(kn.Id.ToString("D5"))</strong></td>
+                                    <td>
+                                        @if (kn.DonHang != null)
+                                        {
+                                            <a href="/Admin/DonHang/ChiTiet/@kn.DonHang.Id">#FS@(kn.DonHang.Id.ToString("D6"))</a>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (kn.DonHang != null)
+                                        {
+                                            <div>@kn.DonHang.HoTen</div>
+                                            <small class="text-muted">@kn.SoDienThoai</small>
+                                        }
+                                    </td>
+                                    <td><small>@kn.LyDoChinh</small></td>
+                                    <td><small>@kn.NgayTao.ToString("dd/MM HH:mm")</small></td>
+                                    <td><span class="badge bg-@color">@kn.TrangThai</span></td>
+                                    <td class="text-end">
+                                        <a href="/Admin/KhieuNai/ChiTiet/@kn.Id" class="btn btn-sm btn-primary">
+                                            <i class="fas fa-eye"></i> Xử lý
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    .stat-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+    }
+
+    /* ═══ FILTER PILLS - BLACK THEME ═══ */
+    .filter-pills .nav-link {
+        color: #555 !important;
+        background: transparent !important;
+        border: 1.5px solid #e0e0e0;
+        margin-right: 6px;
+        padding: 8px 18px;
+        font-weight: 600;
+        font-size: 13px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s;
+        border-radius: 6px;
+    }
+
+        .filter-pills .nav-link:hover {
+            background: #f5f5f5 !important;
+            border-color: #999;
+            color: #000 !important;
+        }
+
+        .filter-pills .nav-link.active {
+            background: #000 !important;
+            color: white !important;
+            border-color: #000 !important;
+        }
+
+    .filter-count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 22px;
+        height: 22px;
+        padding: 0 7px;
+        background: #f0f0f0;
+        color: #555;
+        border-radius: 11px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .filter-pills .nav-link.active .filter-count {
+        background: rgba(255, 255, 255, 0.25);
+        color: white;
+    }
+
+    .filter-pills .nav-link:hover .filter-count {
+        background: #e0e0e0;
+    }
+</style>

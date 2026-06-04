@@ -1,0 +1,493 @@
+﻿@page
+@model FashionShop.Pages.Admin.DonHang.IndexModel
+@{
+    ViewData["Title"] = "Quản lý đơn hàng";
+    Layout = "/Pages/Admin/_AdminLayout.cshtml";
+}
+
+<div class="card border-0 shadow-sm mb-3">
+    <div class="card-body">
+        <form method="get" class="row g-2">
+            <div class="col-md-5">
+                <input type="text" name="search" value="@Model.Search" class="form-control" placeholder="🔍 Tìm theo tên hoặc số điện thoại..." />
+            </div>
+            <div class="col-md-4">
+                <select name="trangThai" class="form-select">
+                    <option value="">-- Tất cả trạng thái --</option>
+                    <option value="Chờ xác nhận" selected="@(Model.TrangThai == "Chờ xác nhận")">Chờ xác nhận</option>
+                    <option value="Đã xác nhận" selected="@(Model.TrangThai == "Đã xác nhận")">Đã xác nhận</option>
+                    <option value="Đang giao" selected="@(Model.TrangThai == "Đang giao")">Đang giao</option>
+                    <option value="Đã giao" selected="@(Model.TrangThai == "Đã giao")">Đã giao</option>
+                    <option value="Huỷ" selected="@(Model.TrangThai == "Huỷ")">Huỷ</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-dark w-100"><i class="fas fa-filter me-1"></i>Lọc</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white">
+        <h5 class="mb-0 fw-bold"><i class="fas fa-shopping-bag text-danger me-2"></i>Danh sách đơn hàng</h5>
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0 align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th style="width:40px;">
+                        <input type="checkbox" id="checkAll" class="form-check-input"
+                               title="Chọn tất cả" />
+                    </th>
+                    <th>Mã đơn</th>
+                    <th>Khách hàng</th>
+                    <th>SĐT</th>
+                    <th>Tổng tiền</th>
+                    <th>Thanh toán</th>
+                    <th>Trạng thái</th>
+                    <th>Ngày đặt</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var dh in Model.DonHangs)
+                {
+                    <tr>
+                        <td>
+                            <input type="checkbox" class="form-check-input order-check"
+                                   value="@dh.Id" />
+                        </td>
+                        <td class="fw-bold">#@dh.Id</td>
+                        <td>@dh.HoTen</td>
+                        <td>@dh.SoDienThoai</td>
+                        <td class="fw-bold text-danger">@dh.TongTien.ToString("N0")đ</td>
+                        <td>@dh.PhuongThucThanhToan</td>
+                        <td>
+                            <span class="badge @(dh.TrangThai == "Đã giao" ? "bg-success" :
+                                                                                                  dh.TrangThai == "Đang giao" ? "bg-info" :
+                                                                                                  dh.TrangThai == "Đã xác nhận" ? "bg-primary" :
+                                                                                                  dh.TrangThai == "Huỷ" ? "bg-danger" : "bg-warning")">
+                                @dh.TrangThai
+                            </span>
+                        </td>
+                        <td>@dh.NgayDat.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>
+                            <a asp-page="ChiTiet" asp-route-id="@dh.Id"
+                               class="btn btn-info btn-sm text-white"
+                               title="Xem chi tiết">
+                                <i class="fas fa-eye"></i>
+                            </a>
+
+                            @* ✨ NÚT IN VẬN ĐƠN *@
+                            <a href="/Admin/DonHang/InVanDon/@dh.Id"
+                               target="_blank"
+                               class="btn btn-primary btn-sm"
+                               title="In vận đơn A6">
+                                <i class="fas fa-print"></i>
+                            </a>
+
+                            <form method="post" asp-page-handler="Xoa" asp-route-id="@dh.Id" class="d-inline"
+                                  onsubmit="return confirm('Xác nhận xóa đơn hàng này?')">
+                                <button type="submit" class="btn btn-danger btn-sm" title="Xoá đơn">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.DonHangs.Any())
+                {
+                    <tr><td colspan="9" class="text-center text-muted py-4">Chưa có đơn hàng nào</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    @* ═══ NÚT FLOATING IN HÀNG LOẠT ═══ *@
+    @* ═══ FLOATING BAR ═══ *@
+    <div id="bulkPrintBar" class="bulk-print-bar">
+        <div class="bulk-info">
+            <i class="fas fa-check-circle"></i>
+            Đã chọn <strong id="selectedCount">0</strong> đơn hàng
+        </div>
+        <div class="bulk-actions">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="clearSelection()">
+                <i class="fas fa-xmark"></i> Bỏ chọn
+            </button>
+            <button type="button" class="btn btn-primary btn-sm fw-bold" onclick="printBulk()">
+                <i class="fas fa-print"></i> IN HÀNG LOẠT
+            </button>
+            @* ✨ NÚT XOÁ HÀNG LOẠT *@
+            <button type="button" class="btn btn-danger btn-sm fw-bold" onclick="openDeleteConfirm()">
+                <i class="fas fa-trash"></i> XOÁ HÀNG LOẠT
+            </button>
+        </div>
+    </div>
+
+    @* ═══ MODAL CONFIRM XOÁ ═══ *@
+    <div id="deleteConfirmModal" class="confirm-modal">
+        <div class="confirm-overlay" onclick="closeDeleteConfirm()"></div>
+        <div class="confirm-content">
+            <div class="confirm-icon">
+                <i class="fas fa-triangle-exclamation"></i>
+            </div>
+            <h3 class="confirm-title">XÁC NHẬN XOÁ HÀNG LOẠT</h3>
+            <p class="confirm-message">
+                Bạn có chắc chắn muốn xoá <strong id="confirmCount">0</strong> đơn hàng đã chọn không?
+            </p>
+            <div class="confirm-warning">
+                <i class="fas fa-circle-info"></i>
+                Hành động này <strong>KHÔNG THỂ HOÀN TÁC</strong>. Tất cả dữ liệu liên quan (chi tiết đơn, lịch sử) cũng sẽ bị xoá.
+            </div>
+
+            @* Form ẩn submit lên server *@
+            <form id="bulkDeleteForm" method="post" asp-page-handler="XoaHangLoat" style="display:none;">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="ids" id="bulkDeleteIds" />
+            </form>
+
+            <div class="confirm-actions">
+                <button type="button" class="btn-confirm-cancel" onclick="closeDeleteConfirm()">
+                    <i class="fas fa-xmark"></i> HUỶ
+                </button>
+                <button type="button" class="btn-confirm-delete" onclick="submitBulkDelete()">
+                    <i class="fas fa-trash"></i> XOÁ NGAY
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+            /* ═══ FLOATING BAR ═══ */
+            .bulk-print-bar {
+                position: fixed;
+                bottom: 30px;
+                left: 50%;
+                transform: translateX(-50%) translateY(120%);
+                background: #1a1a2e;
+                color: white;
+                padding: 16px 28px;
+                border-radius: 50px;
+                display: flex;
+                align-items: center;
+                gap: 30px;
+                box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+                z-index: 1000;
+                transition: transform 0.3s cubic-bezier(0.65, 0, 0.35, 1);
+            }
+
+                .bulk-print-bar.show {
+                    transform: translateX(-50%) translateY(0);
+                }
+
+            .bulk-info {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font-size: 14px;
+            }
+
+                .bulk-info i {
+                    color: #4ade80;
+                    font-size: 20px;
+                }
+
+                .bulk-info strong {
+                    color: #fbbf24;
+                    font-size: 16px;
+                    margin: 0 2px;
+                }
+
+            .bulk-actions {
+                display: flex;
+                gap: 8px;
+            }
+
+                .bulk-actions .btn {
+                    font-size: 13px;
+                    padding: 7px 16px;
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                }
+
+            /* Hover row khi tick */
+            tr:has(.order-check:checked) {
+                background-color: #fff5f0 !important;
+            }
+
+            /* ═══ CONFIRM MODAL ═══ */
+            .confirm-modal {
+                position: fixed;
+                inset: 0;
+                z-index: 9999;
+                display: none;
+                align-items: center;
+                justify-content: center;
+            }
+
+                .confirm-modal.active {
+                    display: flex;
+                    animation: fadeIn 0.2s;
+                }
+
+            @@keyframes fadeIn {
+                from {
+                    opacity: 0;
+                }
+
+                to {
+                    opacity: 1;
+                }
+            }
+
+            .confirm-overlay {
+                position: absolute;
+                inset: 0;
+                background: rgba(0,0,0,0.65);
+                backdrop-filter: blur(4px);
+            }
+
+            .confirm-content {
+                position: relative;
+                background: white;
+                width: 90%;
+                max-width: 480px;
+                padding: 35px 32px 28px;
+                border-radius: 12px;
+                box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+                animation: confirmSlideUp 0.3s cubic-bezier(0.65, 0, 0.35, 1);
+                text-align: center;
+            }
+
+            @@keyframes confirmSlideUp {
+                from {
+                    transform: translateY(30px);
+                    opacity: 0;
+                }
+
+                to {
+                    transform: translateY(0);
+                    opacity: 1;
+                }
+            }
+
+            .confirm-icon {
+                width: 72px;
+                height: 72px;
+                background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 auto 18px;
+                animation: pulseWarning 2s ease-in-out infinite;
+            }
+
+            @@keyframes pulseWarning {
+                0%, 100% {
+                    box-shadow: 0 0 0 0 rgba(214, 59, 26, 0.4);
+                }
+
+                50% {
+                    box-shadow: 0 0 0 15px rgba(214, 59, 26, 0);
+                }
+            }
+
+            .confirm-icon i {
+                font-size: 36px;
+                color: #d63b1a;
+            }
+
+            .confirm-title {
+                font-size: 20px;
+                font-weight: 800;
+                color: #1a1a2e;
+                margin: 0 0 12px;
+                letter-spacing: 0.5px;
+            }
+
+            .confirm-message {
+                font-size: 15px;
+                color: #555;
+                line-height: 1.6;
+                margin: 0 0 18px;
+            }
+
+                .confirm-message strong {
+                    color: #d63b1a;
+                    font-size: 18px;
+                    font-weight: 800;
+                }
+
+            .confirm-warning {
+                background: #fff8e1;
+                border-left: 4px solid #f9a825;
+                padding: 12px 16px;
+                text-align: left;
+                font-size: 13px;
+                color: #555;
+                line-height: 1.5;
+                margin-bottom: 24px;
+                display: flex;
+                gap: 10px;
+            }
+
+                .confirm-warning i {
+                    color: #f9a825;
+                    font-size: 18px;
+                    flex-shrink: 0;
+                    margin-top: 1px;
+                }
+
+                .confirm-warning strong {
+                    color: #d63b1a;
+                }
+
+            .confirm-actions {
+                display: flex;
+                gap: 12px;
+                justify-content: center;
+            }
+
+            .btn-confirm-cancel,
+            .btn-confirm-delete {
+                padding: 12px 28px;
+                font-size: 14px;
+                font-weight: 700;
+                letter-spacing: 1px;
+                border: 2px solid;
+                cursor: pointer;
+                transition: all 0.2s;
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                text-transform: uppercase;
+            }
+
+            .btn-confirm-cancel {
+                background: white;
+                color: #555;
+                border-color: #ccc;
+            }
+
+                .btn-confirm-cancel:hover {
+                    background: #f5f5f5;
+                    border-color: #888;
+                }
+
+            .btn-confirm-delete {
+                background: #d63b1a;
+                color: white;
+                border-color: #d63b1a;
+            }
+
+                .btn-confirm-delete:hover {
+                    background: #b32d10;
+                    border-color: #b32d10;
+                    transform: translateY(-1px);
+                    box-shadow: 0 6px 20px rgba(214, 59, 26, 0.4);
+                }
+    </style>
+
+    <script>
+            const checkAll = document.getElementById('checkAll');
+            const bulkBar = document.getElementById('bulkPrintBar');
+            const selectedCount = document.getElementById('selectedCount');
+            const deleteModal = document.getElementById('deleteConfirmModal');
+            const confirmCount = document.getElementById('confirmCount');
+            const bulkDeleteIds = document.getElementById('bulkDeleteIds');
+
+            function getCheckedIds() {
+                return Array.from(document.querySelectorAll('.order-check:checked'))
+                    .map(cb => cb.value);
+            }
+
+            function updateBulkBar() {
+                const ids = getCheckedIds();
+                const count = ids.length;
+                selectedCount.textContent = count;
+
+                if (count > 0) {
+                    bulkBar.classList.add('show');
+                } else {
+                    bulkBar.classList.remove('show');
+                }
+
+                // Sync checkAll
+                const allChecks = document.querySelectorAll('.order-check');
+                checkAll.checked = count > 0 && count === allChecks.length;
+                checkAll.indeterminate = count > 0 && count < allChecks.length;
+            }
+
+            function clearSelection() {
+                document.querySelectorAll('.order-check').forEach(cb => cb.checked = false);
+                checkAll.checked = false;
+                checkAll.indeterminate = false;
+                updateBulkBar();
+            }
+
+            function printBulk() {
+                const ids = getCheckedIds();
+                if (ids.length === 0) {
+                    if (typeof toastWarning === 'function') {
+                        toastWarning('Vui lòng chọn ít nhất 1 đơn hàng');
+                    } else {
+                        alert('Vui lòng chọn ít nhất 1 đơn hàng');
+                    }
+                    return;
+                }
+
+                const url = `/Admin/DonHang/InHangLoat?ids=${ids.join(',')}`;
+                window.open(url, '_blank');
+            }
+
+            // ═══ XOÁ HÀNG LOẠT ═══
+            function openDeleteConfirm() {
+                const ids = getCheckedIds();
+                if (ids.length === 0) {
+                    if (typeof toastWarning === 'function') {
+                        toastWarning('Vui lòng chọn ít nhất 1 đơn hàng để xoá');
+                    } else {
+                        alert('Vui lòng chọn ít nhất 1 đơn hàng');
+                    }
+                    return;
+                }
+
+                confirmCount.textContent = ids.length;
+                bulkDeleteIds.value = ids.join(',');
+                deleteModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeDeleteConfirm() {
+                deleteModal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            function submitBulkDelete() {
+                // Submit form xoá
+                document.getElementById('bulkDeleteForm').submit();
+            }
+
+            // Esc đóng modal
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && deleteModal.classList.contains('active')) {
+                    closeDeleteConfirm();
+                }
+            });
+
+            // Check all
+            checkAll.addEventListener('change', function() {
+                document.querySelectorAll('.order-check').forEach(cb => {
+                    cb.checked = this.checked;
+                });
+                updateBulkBar();
+            });
+
+            // Individual checks
+            document.querySelectorAll('.order-check').forEach(cb => {
+                cb.addEventListener('change', updateBulkBar);
+            });
+    </script>
+</div>

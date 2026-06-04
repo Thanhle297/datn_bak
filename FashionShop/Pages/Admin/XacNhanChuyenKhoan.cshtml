@@ -1,0 +1,163 @@
+﻿@page
+@model FashionShop.Pages.Admin.XacNhanChuyenKhoanModel
+@{
+    ViewData["Title"] = "Xác nhận thanh toán";
+    Layout = "_AdminLayout";
+}
+
+<div class="container-fluid p-4">
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="mb-1"><i class="fas fa-qrcode text-warning"></i> Xác nhận thanh toán chuyển khoản</h2>
+            <p class="text-muted mb-0">Kiểm tra các giao dịch đã chuyển khoản vào tài khoản ngân hàng</p>
+        </div>
+        <div class="badge bg-warning text-dark fs-5 px-3 py-2">
+            @Model.PendingOrders.Count đơn chờ xác nhận
+        </div>
+    </div>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- BANK INFO REMINDER -->
+    <div class="card border-0 shadow-sm mb-4" style="background: linear-gradient(135deg, #1a1a2e, #0f3460); color: white;">
+        <div class="card-body p-4">
+            <div class="row align-items-center">
+                <div class="col-md-1 text-center">
+                    <i class="fas fa-building-columns fa-3x text-warning"></i>
+                </div>
+                <div class="col-md-11">
+                    <h5 class="mb-2 text-warning">TÀI KHOẢN NHẬN TIỀN CỦA SHOP</h5>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <small class="text-white-50">Ngân hàng</small>
+                            <div class="fw-bold fs-5">@Model.BankName</div>
+                        </div>
+                        <div class="col-md-4">
+                            <small class="text-white-50">Số tài khoản</small>
+                            <div class="fw-bold fs-5">@Model.AccountNumber</div>
+                        </div>
+                        <div class="col-md-4">
+                            <small class="text-white-50">Chủ tài khoản</small>
+                            <div class="fw-bold fs-5">@Model.AccountName</div>
+                        </div>
+                    </div>
+                    <small class="text-white-50 d-block mt-2">
+                        <i class="fas fa-circle-info"></i> Mở app ngân hàng → kiểm tra giao dịch mới → đối chiếu số tiền với đơn hàng bên dưới
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PENDING ORDERS -->
+    @if (!Model.PendingOrders.Any())
+    {
+        <div class="card border-0 shadow-sm">
+            <div class="card-body text-center py-5">
+                <i class="fas fa-check-circle fa-4x text-success mb-3"></i>
+                <h4>Không có đơn nào chờ xác nhận</h4>
+                <p class="text-muted">Tất cả đơn chuyển khoản đã được xử lý ✓</p>
+            </div>
+        </div>
+    }
+    else
+    {
+        @foreach (var order in Model.PendingOrders)
+        {
+            var totalItems = order.ChiTietDonHangs.Sum(c => c.SoLuong);
+            var transferContent = $"FS{order.Id:D6}";
+
+            <div class="card border-0 shadow-sm mb-3 border-start border-warning border-4">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <!-- LEFT: ORDER INFO -->
+                        <div class="col-lg-3">
+                            <h4 class="fw-bold mb-1">#FS@(order.Id.ToString("D6"))</h4>
+                            <div class="text-muted small mb-2">
+                                <i class="far fa-clock"></i> @order.NgayDat.ToString("dd/MM/yyyy HH:mm")
+                            </div>
+                            <span class="badge bg-warning text-dark">
+                                <i class="fas fa-hourglass-half"></i> CHỜ XÁC NHẬN
+                            </span>
+                        </div>
+
+                        <!-- MIDDLE: CUSTOMER + PRODUCTS -->
+                        <div class="col-lg-5">
+                            <div class="mb-2">
+                                <strong><i class="fas fa-user text-primary"></i> @order.HoTen</strong>
+                            </div>
+                            <div class="text-muted small mb-1">
+                                <i class="fas fa-phone"></i> @order.SoDienThoai
+                            </div>
+                            <div class="text-muted small mb-2">
+                                <i class="fas fa-location-dot"></i> @order.DiaChi
+                            </div>
+                            <div class="d-flex gap-1 mt-2">
+                                @foreach (var ct in order.ChiTietDonHangs.Take(4))
+                                {
+                                    <div style="width:50px; height:50px; background:#f0f0f0; border:1px solid #ddd; overflow:hidden;">
+                                        @if (ct.SanPham != null && !string.IsNullOrEmpty(ct.SanPham.HinhAnh))
+                                        {
+                                            <img src="@ct.SanPham.HinhAnh" style="width:100%; height:100%; object-fit:cover;" />
+                                        }
+                                    </div>
+                                }
+                                @if (order.ChiTietDonHangs.Count > 4)
+                                {
+                                    <div style="width:50px; height:50px; background:#1a1a2e; color:white; display:flex; align-items:center; justify-content:center; font-weight:bold;">
+                                        +@(order.ChiTietDonHangs.Count - 4)
+                                    </div>
+                                }
+                            </div>
+                            <small class="text-muted d-block mt-1">@totalItems sản phẩm</small>
+                        </div>
+
+                        <!-- RIGHT: AMOUNT + ACTIONS -->
+                        <div class="col-lg-4 text-end">
+                            <div class="mb-1">
+                                <small class="text-muted">SỐ TIỀN CẦN NHẬN</small>
+                            </div>
+                            <h2 class="text-warning fw-bold fst-italic mb-2">
+                                @order.TongTien.ToString("N0")₫
+                            </h2>
+                            <div class="mb-3 small">
+                                <strong>Nội dung CK gợi ý:</strong>
+                                <code class="bg-light px-2 py-1">@transferContent</code>
+                            </div>
+
+                            <div class="d-flex gap-2 justify-content-end">
+                                <a href="/DatHang/ThanhCong/@order.Id" target="_blank"
+                                   class="btn btn-outline-secondary btn-sm">
+                                    <i class="fas fa-eye"></i> Chi tiết
+                                </a>
+
+                                <form method="post" asp-page-handler="Reject" asp-route-id="@order.Id"
+                                      onsubmit="return confirm('Hủy đơn #FS@(order.Id.ToString("D6"))? Tồn kho sẽ được hoàn lại.');"
+                                      class="d-inline">
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">
+                                        <i class="fas fa-xmark"></i> Hủy đơn
+                                    </button>
+                                </form>
+
+                                <form method="post" asp-page-handler="Confirm" asp-route-id="@order.Id"
+                                      onsubmit="return confirm('Xác nhận đã nhận tiền của đơn #FS@(order.Id.ToString("D6"))?');"
+                                      class="d-inline">
+                                    <button type="submit" class="btn btn-success btn-sm">
+                                        <i class="fas fa-check"></i> Đã nhận tiền
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>

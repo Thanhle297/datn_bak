@@ -1,0 +1,311 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - P&amp;B Store Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <style>
+            body { background: #f4f6f9; }
+            .sidebar {
+                min-height: 100vh;
+                background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+                width: 260px;
+                position: fixed;
+                top: 0; left: 0;
+                z-index: 100;
+                box-shadow: 4px 0 15px rgba(0,0,0,0.3);
+            }
+            .sidebar-brand {
+                padding: 20px;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+            .sidebar-brand h4 {
+                color: #e94560;
+                font-weight: 700;
+                margin: 0;
+            }
+            .sidebar-brand small { color: rgba(255,255,255,0.5); }
+            .nav-link {
+                color: rgba(255,255,255,0.7) !important;
+                padding: 12px 20px !important;
+                border-radius: 8px;
+                margin: 2px 10px;
+                transition: all 0.3s;
+            }
+            .nav-link:hover, .nav-link.active {
+                background: rgba(233,69,96,0.2) !important;
+                color: #e94560 !important;
+            }
+            .nav-link i { width: 20px; margin-right: 10px; }
+            .main-content {
+                margin-left: 260px;
+                min-height: 100vh;
+            }
+            .topbar {
+                background: white;
+                padding: 15px 25px;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            .topbar h5 { margin: 0; font-weight: 600; color: #333; }
+            .content-area { padding: 25px; }
+            /* ADMIN USER DROPDOWN */
+            .admin-user-dropdown {
+                position: relative;
+            }
+
+            .admin-user-btn {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 8px 16px 8px 8px;
+                background: white;
+                border: 1px solid #e9ecef;
+                border-radius: 12px;
+                cursor: pointer;
+                transition: all 0.2s;
+            }
+
+                .admin-user-btn:hover {
+                    background: #f8f9fa;
+                    border-color: #e94560;
+                }
+
+            .admin-user-avatar {
+                width: 38px;
+                height: 38px;
+                background: linear-gradient(135deg, #e94560 0%, #1a1a2e 100%);
+                border-radius: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-size: 16px;
+            }
+
+            .admin-user-info {
+                text-align: left;
+                line-height: 1.2;
+            }
+
+            .admin-user-name {
+                font-weight: 700;
+                color: #1a1a2e;
+                font-size: 14px;
+            }
+
+            .admin-user-role {
+                font-size: 11px;
+                color: #888;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+            .admin-user-arrow {
+                font-size: 11px;
+                color: #999;
+                transition: transform 0.2s;
+            }
+
+            .admin-user-dropdown.open .admin-user-arrow {
+                transform: rotate(180deg);
+            }
+
+            .admin-user-menu {
+                position: absolute;
+                top: calc(100% + 10px);
+                right: 0;
+                background: white;
+                min-width: 240px;
+                border-radius: 12px;
+                box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+                overflow: hidden;
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-10px);
+                transition: all 0.25s;
+                z-index: 1000;
+                border-top: 3px solid #e94560;
+            }
+
+            .admin-user-dropdown.open .admin-user-menu {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+
+            .admin-menu-item {
+                display: flex !important;
+                align-items: center;
+                gap: 12px;
+                padding: 12px 18px;
+                color: #333 !important;
+                text-decoration: none;
+                font-size: 14px;
+                font-weight: 500;
+                border: none;
+                background: transparent;
+                width: 100%;
+                text-align: left;
+                cursor: pointer;
+                transition: all 0.2s;
+            }
+
+                .admin-menu-item:hover {
+                    background: #f8f9fa;
+                    color: #e94560 !important;
+                    padding-left: 22px;
+                }
+
+                .admin-menu-item i {
+                    width: 18px;
+                    color: #888;
+                }
+
+                .admin-menu-item:hover i {
+                    color: #e94560;
+                }
+
+            .admin-menu-divider {
+                height: 1px;
+                background: #f0f0f0;
+                margin: 5px 0;
+            }
+
+            .admin-menu-logout {
+                color: #dc3545 !important;
+            }
+
+                .admin-menu-logout i {
+                    color: #dc3545 !important;
+                }
+
+                .admin-menu-logout:hover {
+                    background: #fff5f5 !important;
+                    color: #dc3545 !important;
+                }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-brand">
+            <h4><i class="fas fa-tshirt"></i> P&amp;B Store</h4>
+            <small>Trang quản trị</small>
+        </div>
+        <nav class="mt-3">
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link" asp-page="/Admin/Dashboard">
+                        <i class="fas fa-chart-line"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-page="/Admin/DanhMuc/Index">
+                        <i class="fas fa-tags"></i> Danh mục
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-page="/Admin/SanPham/Index">
+                        <i class="fas fa-box"></i> Sản phẩm
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-page="/Admin/DonHang/Index">
+                        <i class="fas fa-shopping-bag"></i> Đơn hàng
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-page="/Admin/XacNhanChuyenKhoan">
+                        <i class="fas fa-qrcode"></i> Xác nhận chuyển khoản
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-page="/Admin/TaiKhoan/Index">
+                        <i class="fas fa-users"></i> Tài khoản
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-page="/Admin/MaGiamGia/Index">
+                        <i class="fas fa-percent"></i> Mã giảm giá
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-page="/Admin/Banner/Index">
+                        <i class="fas fa-image"></i> Banner
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @(ViewContext.RouteData.Values["page"]?.ToString()?.Contains("/Admin/KhieuNai") == true ? "active" : "")" href="/Admin/KhieuNai">
+                        <i class="fas fa-circle-exclamation"></i> Khiếu nại
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @(ViewContext.RouteData.Values["page"]?.ToString()?.Contains("/Admin/HoanDon") == true ? "active" : "")" href="/Admin/HoanDon">
+                        <i class="fas fa-rotate-left"></i> Yêu cầu hoàn đơn
+                    </a>
+                </li>
+                <a class="nav-link" asp-page="/Admin/TaiKhoanCuaToi">
+                    <i class="fas fa-user-cog"></i> Tài khoản của tôi
+                </a>
+               
+            </ul>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="topbar">
+            <h5>@ViewData["Title"]</h5>
+            <div class="admin-user-dropdown">
+                <button class="admin-user-btn" onclick="toggleAdminMenu()">
+                    <div class="admin-user-avatar">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="admin-user-info">
+                        <div class="admin-user-name">Admin</div>
+                        <div class="admin-user-role">Quản trị viên</div>
+                    </div>
+                    <i class="fas fa-chevron-down admin-user-arrow"></i>
+                </button>
+
+                <div class="admin-user-menu" id="adminUserMenu">
+                    <a asp-page="/Admin/TaiKhoanCuaToi" class="admin-menu-item">
+                        <i class="fas fa-user-cog"></i> Tài khoản của tôi
+                    </a>
+                    <a asp-page="/Index" class="admin-menu-item">
+                        <i class="fas fa-store"></i> Xem trang web
+                    </a>
+                    <div class="admin-menu-divider"></div>
+                    <form method="post" asp-page="/Admin/DangXuat" style="margin:0">
+                        <button type="submit" class="admin-menu-item admin-menu-logout">
+                            <i class="fas fa-right-from-bracket"></i> Đăng xuất
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="content-area">
+            @RenderBody()
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+    <script>
+        function toggleAdminMenu() {
+        document.querySelector('.admin-user-dropdown').classList.toggle('open');
+        }
+
+        // Đóng dropdown khi click ra ngoài
+        document.addEventListener('click', function(e) {
+        const dropdown = document.querySelector('.admin-user-dropdown');
+        if (dropdown && !dropdown.contains(e.target)) { this.DOCUMENT_FRAGMENT_NODE
+        dropdown.classList.remove('open');
+        }
+        });
+    </script>
+</body>
+</html>

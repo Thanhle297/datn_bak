@@ -1,0 +1,1433 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<!-- ═══ HERO ═══ -->
+<section class="hero-sport">
+    <div class="hero-bg">
+        <div class="hero-grid-lines"></div>
+        <div class="hero-circle"></div>
+    </div>
+
+    <div class="hero-content">
+        <div class="hero-badge reveal">
+            <span class="badge-dot"></span>
+            BỘ SƯU TẬP MỚI · FW 2026
+        </div>
+
+        <h1 class="hero-title reveal" style="animation-delay: 0.15s">
+            BỨT PHÁ<br>
+            <span class="title-italic">GIỚI HẠN</span><br>
+            <span class="title-outline">CỦA BẠN.</span>
+        </h1>
+
+        <p class="hero-sub reveal" style="animation-delay: 0.3s">
+            Thời trang dành cho những người không bao giờ ngừng chuyển động.<br>
+            Chất lượng cao cấp. Hiệu suất tối đa.
+        </p>
+
+        <div class="hero-actions reveal" style="animation-delay: 0.45s">
+            <a href="/SanPham" class="btn-sport btn-primary">
+                MUA NGAY <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="/SanPham" class="btn-sport btn-ghost">
+                XEM BỘ SƯU TẬP
+            </a>
+        </div>
+
+        <div class="hero-stats reveal" style="animation-delay: 0.6s">
+            <div class="stat">
+                <div class="stat-num">@Model.SanPhamNoiBat.Count.ToString("00")+</div>
+                <div class="stat-label">Sản phẩm mới</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+                <div class="stat-num">10K+</div>
+                <div class="stat-label">Khách hàng</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+                <div class="stat-num">4.9★</div>
+                <div class="stat-label">Đánh giá</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-side-text">
+        <span>SCROLL</span>
+        <span class="arrow-side">↓</span>
+    </div>
+</section>
+
+<!-- ═══ MARQUEE ═══ -->
+<section class="marquee-band">
+    <div class="marquee-track">
+        <span>★ NEVER STOP</span>
+        <span>★ MOVE FAST</span>
+        <span>★ BREAK LIMITS</span>
+        <span>★ STAY BOLD</span>
+        <span>★ NEVER STOP</span>
+        <span>★ MOVE FAST</span>
+        <span>★ BREAK LIMITS</span>
+        <span>★ STAY BOLD</span>
+    </div>
+</section>
+<!-- ═══ BANNER SLIDER ═══ -->
+@if (Model.Banners.Any())
+{
+    <section class="banner-slider" id="bannerSlider">
+        <div class="banner-track" id="bannerTrack">
+            @foreach (var banner in Model.Banners)
+            {
+                <a href="@(banner.Link ?? "/SanPham")" class="banner-slide">
+                    <img src="@banner.HinhAnh" alt="@banner.TieuDe" />
+                    <div class="banner-overlay-fx"></div>
+                    <div class="banner-hover-cta">
+                        <span>KHÁM PHÁ <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </a>
+            }
+        </div>
+
+        @if (Model.Banners.Count > 1)
+        {
+            <button class="banner-nav banner-prev" type="button" aria-label="Trước">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <button class="banner-nav banner-next" type="button" aria-label="Sau">
+                <i class="fas fa-arrow-right"></i>
+            </button>
+
+            <div class="banner-dots">
+                @for (int i = 0; i < Model.Banners.Count; i++)
+                {
+                    <button class="banner-dot @(i == 0 ? "active" : "")" type="button" data-slide="@i" aria-label="Banner @(i + 1)"></button>
+                }
+            </div>
+        }
+    </section>
+}
+<!-- ═══ CATEGORIES ═══ -->
+<section class="categories-sport">
+    <div class="container-sport">
+        <div class="section-head-sport reveal">
+            <div>
+                <span class="section-tag">⚡ DANH MỤC</span>
+                <h2 class="section-title">
+                    MUA THEO<br>
+                    <span class="text-accent">PHONG CÁCH</span>
+                </h2>
+            </div>
+            <a href="/DanhSachDanhMuc" class="link-arrow-sport">
+                XEM TẤT CẢ <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="cat-section-wrap reveal">
+            <div class="cat-carousel" id="catCarousel">
+                @{
+                    var allCats = Model.DanhMucs.ToList();
+                    var pageSize = 4;
+                    var pageCount = (int)Math.Ceiling((double)allCats.Count / pageSize);
+                    if (pageCount == 0) pageCount = 1;
+                }
+                @for (int p = 0; p < pageCount; p++)
+                {
+                    var pageCats = allCats.Skip(p * pageSize).Take(pageSize).ToList();
+                    <div class="cat-page @(p == 0 ? "active" : "")" data-page="@p">
+                        <div class="cat-grid">
+                            @{ int cIdx = p * pageSize; }
+                            @foreach (var dm in pageCats)
+                            {
+                                cIdx++;
+                                <a href="/SanPham?danhMucId=@dm.Id" class="cat-card">
+                                    <div class="cat-img">
+                                        @if (!string.IsNullOrEmpty(dm.HinhAnh))
+                                        {
+                                            <img src="@dm.HinhAnh" alt="@dm.TenDanhMuc" class="cat-real-img" />
+                                        }
+                                        else
+                                        {
+                                            <div class="cat-shape"></div>
+                                            <i class="fas fa-tshirt cat-icon"></i>
+                                        }
+                                        <div class="cat-number">@cIdx.ToString("00")</div>
+                                    </div>
+                                    <div class="cat-info">
+                                        <h3>@dm.TenDanhMuc</h3>
+                                        <span class="cat-count">@dm.SanPhams.Count sản phẩm</span>
+                                        <span class="cat-arrow">
+                                            KHÁM PHÁ <i class="fas fa-arrow-right"></i>
+                                        </span>
+                                    </div>
+                                </a>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+
+            @if (pageCount > 1)
+            {
+                <div class="cat-indicators">
+                    @for (int p = 0; p < pageCount; p++)
+                    {
+                        <button type="button" class="cat-dot @(p == 0 ? "active" : "")" data-page="@p" aria-label="Trang @(p+1)"></button>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- ═══ PRODUCTS ═══ -->
+<section class="products-sport">
+    <div class="container-sport">
+        <div class="section-head-sport reveal">
+            <div>
+                <span class="section-tag">🔥 HOT NHẤT</span>
+                <h2 class="section-title">
+                    SẢN PHẨM<br>
+                    <span class="text-accent">NỔI BẬT</span>
+                </h2>
+            </div>
+            <a href="/SanPham" class="link-arrow-sport">
+                XEM TẤT CẢ <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="product-grid">
+            @{ int pIdx = 0; }
+            @foreach (var sp in Model.SanPhamNoiBat.Take(8))
+            {
+                pIdx++;
+                <a href="/SanPham/ChiTiet/@sp.Id" class="product-card-sport reveal" style="animation-delay: @(pIdx * 0.05)s">
+                    <div class="product-img">
+                        @if (!string.IsNullOrEmpty(sp.HinhAnh))
+                        {
+                            <img src="@sp.HinhAnh" alt="@sp.TenSanPham" />
+                        }
+                        else
+                        {
+                            <div class="product-placeholder">
+                                <i class="fas fa-image"></i>
+                            </div>
+                        }
+                        @if (sp.GiaKhuyenMai.HasValue)
+                        {
+                            <div class="product-badge">
+                                -@(((sp.Gia - sp.GiaKhuyenMai.Value) / sp.Gia * 100).ToString("0"))%
+                            </div>
+                        }
+                        <div class="product-quick">
+                            <span><i class="fas fa-bag-shopping"></i> XEM NHANH</span>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-cat">@sp.DanhMuc?.TenDanhMuc</div>
+                        <h4 class="product-name">@sp.TenSanPham</h4>
+                        <div class="product-price">
+                            @if (sp.GiaKhuyenMai.HasValue)
+                            {
+                                <span class="price-current">@sp.GiaKhuyenMai.Value.ToString("N0")₫</span>
+                                <span class="price-old">@sp.Gia.ToString("N0")₫</span>
+                            }
+                            else
+                            {
+                                <span class="price-current">@sp.Gia.ToString("N0")₫</span>
+                            }
+                        </div>
+                    </div>
+                </a>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- ═══ MANIFESTO ═══ -->
+<section class="manifesto-sport">
+    <div class="container-sport">
+        <div class="manifesto-content reveal">
+            <span class="section-tag" style="color: var(--accent)">⚡ TUYÊN NGÔN</span>
+            <h2 class="manifesto-text">
+                CHÚNG TÔI TIN VÀO<br>
+                <span class="text-accent">SỨC MẠNH</span> CỦA<br>
+                NHỮNG <span class="manifesto-italic">BƯỚC TIẾN</span><br>
+                KHÔNG NGỪNG.
+            </h2>
+            <a href="/SanPham" class="btn-sport btn-accent">
+                TÌM KIẾM PHONG CÁCH CỦA BẠN <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+        <div class="manifesto-deco">
+            <div class="deco-number">2026</div>
+            <div class="deco-text">EST.</div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ FEATURES ═══ -->
+<section class="features-sport">
+    <div class="container-sport">
+        <div class="features-grid">
+            <div class="feature-item reveal">
+                <div class="feature-icon-wrap">
+                    <i class="fas fa-truck-fast"></i>
+                </div>
+                <h4>VẬN CHUYỂN NHANH</h4>
+                <p>Miễn phí ship cho đơn từ 500.000₫. Giao hàng toàn quốc trong 2-3 ngày.</p>
+            </div>
+            <div class="feature-item reveal" style="animation-delay: 0.1s">
+                <div class="feature-icon-wrap">
+                    <i class="fas fa-rotate-left"></i>
+                </div>
+                <h4>ĐỔI TRẢ DỄ DÀNG</h4>
+                <p>Đổi trả miễn phí trong 7 ngày. Hoàn tiền 100% nếu không hài lòng.</p>
+            </div>
+            <div class="feature-item reveal" style="animation-delay: 0.2s">
+                <div class="feature-icon-wrap">
+                    <i class="fas fa-shield-halved"></i>
+                </div>
+                <h4>CHÍNH HÃNG 100%</h4>
+                <p>Cam kết tất cả sản phẩm đều chính hãng, chất lượng cao cấp.</p>
+            </div>
+            <div class="feature-item reveal" style="animation-delay: 0.3s">
+                <div class="feature-icon-wrap">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h4>HỖ TRỢ 24/7</h4>
+                <p>Đội ngũ tư vấn nhiệt tình, sẵn sàng hỗ trợ bạn mọi lúc.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* ═══ CONTAINER ═══ */
+    .container-sport {
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 0 40px;
+    }
+
+    /* ═══ HERO ═══ */
+    .hero-sport {
+        min-height: 88vh;
+        background: var(--ink);
+        color: var(--bg);
+        position: relative;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        padding: 80px 0;
+    }
+
+    .hero-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+    }
+
+    .hero-grid-lines {
+        position: absolute;
+        inset: 0;
+        background-image:
+            linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+        background-size: 60px 60px;
+    }
+
+    .hero-circle {
+        position: absolute;
+        top: 50%;
+        right: -200px;
+        transform: translateY(-50%);
+        width: 800px;
+        height: 800px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255,77,0,0.15) 0%, transparent 60%);
+        animation: pulse 6s ease-in-out infinite;
+    }
+
+    @@keyframes pulse {
+        0%, 100% { transform: translateY(-50%) scale(1); opacity: 0.6; }
+        50% { transform: translateY(-50%) scale(1.1); opacity: 1; }
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 0 40px;
+        width: 100%;
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 18px;
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.15);
+        border-radius: 50px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        margin-bottom: 35px;
+        backdrop-filter: blur(10px);
+    }
+
+    .badge-dot {
+        width: 8px;
+        height: 8px;
+        background: var(--accent);
+        border-radius: 50%;
+        animation: blink 1.5s ease-in-out infinite;
+    }
+
+    @@keyframes blink {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.5; transform: scale(0.85); }
+    }
+
+    .hero-title {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-size: clamp(60px, 11vw, 180px);
+        line-height: 0.88;
+        letter-spacing: -4px;
+        text-transform: uppercase;
+        margin-bottom: 40px;
+    }
+
+    .title-italic {
+        font-style: italic;
+        color: var(--accent);
+    }
+
+    .title-outline {
+        -webkit-text-stroke: 2px var(--bg);
+        color: transparent;
+        font-style: italic;
+    }
+
+    .hero-sub {
+        font-size: 17px;
+        color: rgba(255,255,255,0.65);
+        max-width: 560px;
+        line-height: 1.7;
+        margin-bottom: 45px;
+    }
+
+    .hero-actions {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 80px;
+        flex-wrap: wrap;
+    }
+
+    .btn-sport {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 18px 36px;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 800;
+        font-size: 13px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: all 0.3s cubic-bezier(0.65, 0, 0.35, 1);
+        border: 2px solid transparent;
+        cursor: pointer;
+    }
+
+    .btn-sport i {
+        transition: transform 0.3s;
+    }
+
+    .btn-sport:hover i {
+        transform: translateX(6px);
+    }
+
+    .btn-primary {
+        background: var(--accent);
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: white;
+        color: var(--ink);
+    }
+
+    .btn-ghost {
+        background: transparent;
+        color: white;
+        border-color: rgba(255,255,255,0.3);
+    }
+
+    .btn-ghost:hover {
+        background: white;
+        color: var(--ink);
+        border-color: white;
+    }
+
+    .btn-accent {
+        background: var(--accent);
+        color: white;
+        margin-top: 30px;
+    }
+
+    .btn-accent:hover {
+        background: var(--ink);
+        color: white;
+    }
+
+    .hero-stats {
+        display: flex;
+        align-items: center;
+        gap: 50px;
+        padding-top: 40px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .stat-num {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-style: italic;
+        font-size: 42px;
+        color: var(--accent);
+        line-height: 1;
+        margin-bottom: 6px;
+    }
+
+    .stat-label {
+        font-size: 11px;
+        letter-spacing: 2px;
+        color: rgba(255,255,255,0.5);
+        text-transform: uppercase;
+        font-weight: 500;
+    }
+
+    .stat-divider {
+        width: 1px;
+        height: 50px;
+        background: rgba(255,255,255,0.15);
+    }
+
+    .hero-side-text {
+        position: absolute;
+        right: 40px;
+        bottom: 40px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 11px;
+        letter-spacing: 3px;
+        color: rgba(255,255,255,0.5);
+        font-weight: 600;
+        z-index: 2;
+    }
+
+    .arrow-side {
+        animation: arrowBounce 1.8s ease-in-out infinite;
+        font-size: 16px;
+    }
+
+    @@keyframes arrowBounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(8px); }
+    }
+
+    /* ═══ BANNER SLIDER ═══ */
+    .banner-slider {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16/6;
+        max-height: 720px;
+        overflow: hidden;
+        background: var(--gray-light);
+    }
+
+    .banner-track {
+        display: flex;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.9s cubic-bezier(0.7, 0, 0.3, 1);
+    }
+
+    .banner-slide {
+        flex: 0 0 100%;
+        height: 100%;
+        position: relative;
+        text-decoration: none;
+        overflow: hidden;
+        display: block;
+    }
+
+        .banner-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 1s cubic-bezier(0.7, 0, 0.3, 1);
+        }
+
+        /* Hover: zoom nhẹ + overlay tối nhẹ */
+        .banner-slide:hover img {
+            transform: scale(1.04);
+        }
+
+    .banner-overlay-fx {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,0.25) 100%);
+        opacity: 0;
+        transition: opacity 0.5s;
+        pointer-events: none;
+    }
+
+    .banner-slide:hover .banner-overlay-fx {
+        opacity: 1;
+    }
+
+    /* CTA button */
+    .banner-hover-cta {
+        position: absolute;
+        bottom: 40px;
+        right: 40px;
+        background: var(--accent);
+        color: white;
+        padding: 16px 30px;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 800;
+        font-size: 13px;
+        letter-spacing: 2px;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.4s, transform 0.4s cubic-bezier(0.7, 0, 0.3, 1), background 0.3s;
+        z-index: 5;
+        text-transform: uppercase;
+    }
+
+    .banner-slide:hover .banner-hover-cta {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .banner-hover-cta span {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .banner-hover-cta i {
+        transition: transform 0.3s;
+    }
+
+    .banner-slide:hover .banner-hover-cta {
+        background: white;
+        color: var(--ink);
+    }
+
+        .banner-slide:hover .banner-hover-cta i {
+            transform: translateX(6px);
+        }
+
+    /* Nav arrows */
+    .banner-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 56px;
+        height: 56px;
+        background: rgba(255,255,255,0.9);
+        border: none;
+        color: var(--ink);
+        font-size: 15px;
+        cursor: pointer;
+        z-index: 10;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+
+        .banner-nav:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+    .banner-prev {
+        left: 30px;
+    }
+
+    .banner-next {
+        right: 30px;
+    }
+
+    /* Dots */
+    .banner-dots {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 10px;
+        z-index: 10;
+    }
+
+    .banner-dot {
+        width: 35px;
+        height: 3px;
+        background: rgba(255,255,255,0.5);
+        border: none;
+        cursor: pointer;
+        transition: background 0.4s, width 0.4s;
+        padding: 0;
+    }
+
+        .banner-dot:hover {
+            background: white;
+        }
+
+        .banner-dot.active {
+            background: var(--accent);
+            width: 60px;
+        }
+
+    @@media (max-width: 992px) {
+        .banner-slider {
+            aspect-ratio: 16/9;
+        }
+
+        .banner-nav {
+            width: 42px;
+            height: 42px;
+            font-size: 12px;
+        }
+
+        .banner-prev {
+            left: 12px;
+        }
+
+        .banner-next {
+            right: 12px;
+        }
+
+        .banner-hover-cta {
+            opacity: 1;
+            transform: translateY(0);
+            bottom: 20px;
+            right: 20px;
+            padding: 11px 20px;
+            font-size: 11px;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .banner-slider {
+            aspect-ratio: 4/3;
+        }
+    }
+
+    /* ═══ MARQUEE ═══ */
+    .marquee-band {
+        background: var(--accent);
+        color: white;
+        padding: 22px 0;
+        overflow: hidden;
+        border-top: 1px solid var(--ink);
+        border-bottom: 1px solid var(--ink);
+    }
+
+    .marquee-track {
+        display: flex;
+        gap: 60px;
+        animation: scrollMarquee 20s linear infinite;
+        white-space: nowrap;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-style: italic;
+        font-size: 24px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    @@keyframes scrollMarquee {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+    }
+
+    /* ═══ SECTION HEAD ═══ */
+    section { padding: 110px 0; }
+
+    .section-head-sport {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 70px;
+        gap: 30px;
+        flex-wrap: wrap;
+    }
+
+    .section-tag {
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--accent);
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 15px;
+    }
+
+    .section-title {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-size: clamp(40px, 6vw, 88px);
+        line-height: 0.9;
+        letter-spacing: -2px;
+        text-transform: uppercase;
+    }
+
+    .text-accent {
+        color: var(--accent);
+        font-style: italic;
+    }
+
+    .link-arrow-sport {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 800;
+        font-size: 13px;
+        letter-spacing: 2px;
+        color: var(--ink);
+        text-decoration: none;
+        padding: 14px 28px;
+        border: 2px solid var(--ink);
+        transition: all 0.3s;
+        text-transform: uppercase;
+    }
+
+    .link-arrow-sport:hover {
+        background: var(--ink);
+        color: white;
+    }
+
+    .link-arrow-sport i {
+        transition: transform 0.3s;
+    }
+
+    .link-arrow-sport:hover i {
+        transform: translateX(6px);
+    }
+
+    /* ═══ CATEGORY CAROUSEL ═══ */
+.cat-section-wrap {
+    position: relative;
+}
+
+.cat-carousel {
+    position: relative;
+    min-height: 600px;
+}
+
+.cat-page {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s cubic-bezier(0.65, 0, 0.35, 1), transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+    transform: translateY(20px);
+}
+
+.cat-page.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.cat-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 50px;
+}
+
+.cat-dot {
+    width: 40px;
+    height: 4px;
+    background: var(--gray-mid);
+    border: none;
+    cursor: pointer;
+    transition: background 0.4s, width 0.4s;
+    padding: 0;
+}
+
+.cat-dot:hover {
+    background: var(--gray);
+}
+
+.cat-dot.active {
+    background: var(--accent);
+    width: 70px;
+}
+
+@@media (max-width: 992px) {
+    .cat-carousel { min-height: 900px; }
+}
+
+@@media (max-width: 576px) {
+    .cat-carousel { min-height: 1700px; }
+}
+
+    /* ═══ CATEGORIES ═══ */
+    .cat-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+    }
+
+    .cat-card {
+        position: relative;
+        background: var(--gray-light);
+        text-decoration: none;
+        color: var(--ink);
+        overflow: hidden;
+        aspect-ratio: 4/5;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 30px;
+        transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    .cat-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: var(--ink);
+        transform: scaleY(0);
+        transform-origin: bottom;
+        transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+        z-index: 0;
+    }
+
+    .cat-card:hover::before {
+        transform: scaleY(1);
+    }
+
+    .cat-card:hover {
+        color: white;
+    }
+
+    .cat-card > * {
+        position: relative;
+        z-index: 1;
+    }
+
+    .cat-img {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+    }
+
+    .cat-shape {
+        position: absolute;
+        width: 180px;
+        height: 180px;
+        background: var(--accent);
+        border-radius: 50%;
+        opacity: 0.2;
+        transition: transform 0.5s, opacity 0.3s;
+    }
+
+    .cat-card:hover .cat-shape {
+        transform: scale(1.3);
+        opacity: 0.4;
+    }
+
+    .cat-real-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s, filter 0.4s;
+    z-index: 1;
+}
+
+.cat-card:hover .cat-real-img {
+    transform: scale(1.08);
+    filter: brightness(0.85);
+}
+
+.cat-img {
+    position: relative;
+    overflow: hidden;
+}
+
+    .cat-icon {
+        font-size: 90px;
+        color: var(--ink);
+        position: relative;
+        z-index: 2;
+        transition: color 0.3s, transform 0.5s;
+    }
+
+    .cat-card:hover .cat-icon {
+        color: white;
+        transform: scale(1.1) rotate(-10deg);
+    }
+
+    .cat-number {
+        position: absolute;
+        top: 0;
+        right: 0;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-style: italic;
+        font-size: 80px;
+        color: rgba(0,0,0,0.05);
+        line-height: 1;
+        transition: color 0.3s;
+    }
+
+    .cat-card:hover .cat-number {
+        color: rgba(255,77,0,0.3);
+    }
+
+   .cat-info {
+    position: relative;
+    z-index: 3;
+}
+
+.cat-info h3 {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 900;
+    font-style: italic;
+    font-size: 28px;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    margin-bottom: 5px;
+}
+
+/* Khi có ảnh thật thì cần overlay đen để chữ rõ */
+.cat-card:has(.cat-real-img) {
+    color: white;
+}
+
+.cat-card:has(.cat-real-img)::before {
+    content: '';
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 60%, transparent 100%);
+    transform: scaleY(1);
+    z-index: 2;
+}
+
+.cat-card:has(.cat-real-img):hover::before {
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(255,77,0,0.3) 50%, rgba(0,0,0,0.4) 100%);
+}
+
+.cat-card:has(.cat-real-img) .cat-number {
+    color: rgba(255,255,255,0.15);
+    z-index: 3;
+}
+
+.cat-card:has(.cat-real-img):hover .cat-number {
+    color: rgba(255,77,0,0.6);
+}
+
+    .cat-count {
+        display: block;
+        font-size: 12px;
+        letter-spacing: 1px;
+        opacity: 0.6;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+        font-weight: 500;
+    }
+
+    .cat-arrow {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        opacity: 0;
+        transform: translateX(-10px);
+        transition: opacity 0.4s, transform 0.4s;
+    }
+
+    .cat-card:hover .cat-arrow {
+        opacity: 1;
+        transform: translateX(0);
+        color: var(--accent);
+    }
+
+    /* ═══ PRODUCT GRID ═══ */
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 28px;
+    }
+
+    .product-card-sport {
+        text-decoration: none;
+        color: var(--ink);
+        display: block;
+        transition: transform 0.3s;
+    }
+
+    .product-img {
+    background: #f0f0f0;
+    aspect-ratio: 4/5;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+    .product-card-sport:hover .product-img img {
+        transform: scale(1.08);
+    }
+
+    .product-placeholder {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 60px;
+        color: rgba(0,0,0,0.15);
+    }
+
+    .product-badge {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        background: var(--accent);
+        color: white;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-style: italic;
+        font-size: 14px;
+        padding: 6px 12px;
+        letter-spacing: 1px;
+        z-index: 2;
+    }
+
+    .product-quick {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--ink);
+        color: white;
+        text-align: center;
+        padding: 14px;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 2px;
+        transform: translateY(100%);
+        transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    .product-card-sport:hover .product-quick {
+        transform: translateY(0);
+    }
+
+    .product-cat {
+        font-size: 11px;
+        letter-spacing: 2px;
+        color: var(--gray);
+        text-transform: uppercase;
+        margin-bottom: 6px;
+        font-weight: 600;
+    }
+
+    .product-name {
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        line-height: 1.3;
+        color: var(--ink);
+    }
+
+    .price-current {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 800;
+        font-size: 18px;
+        color: var(--ink);
+        margin-right: 10px;
+    }
+
+    .price-old {
+        font-size: 14px;
+        color: var(--gray);
+        text-decoration: line-through;
+    }
+
+    /* ═══ MANIFESTO ═══ */
+    .manifesto-sport {
+        background: var(--ink);
+        color: white;
+        padding: 130px 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .manifesto-content {
+        max-width: 1100px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .manifesto-text {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-size: clamp(40px, 6vw, 88px);
+        line-height: 0.95;
+        letter-spacing: -2px;
+        text-transform: uppercase;
+        margin: 20px 0 30px;
+    }
+
+    .manifesto-italic {
+        font-style: italic;
+        color: var(--accent);
+    }
+
+    .manifesto-deco {
+        position: absolute;
+        right: 40px;
+        top: 50%;
+        transform: translateY(-50%);
+        text-align: right;
+        z-index: 1;
+    }
+
+    .deco-number {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-style: italic;
+        font-size: clamp(140px, 22vw, 380px);
+        line-height: 0.85;
+        color: rgba(255,255,255,0.04);
+        letter-spacing: -10px;
+    }
+
+    .deco-text {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 800;
+        font-size: 20px;
+        letter-spacing: 4px;
+        color: rgba(255,255,255,0.2);
+        margin-right: 10px;
+    }
+
+    /* ═══ FEATURES ═══ */
+    .features-sport {
+        background: var(--gray-light);
+        padding: 90px 0;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+    }
+
+    .feature-item {
+        background: white;
+        padding: 35px 30px;
+        transition: transform 0.3s, box-shadow 0.3s;
+        border-bottom: 4px solid transparent;
+    }
+
+    .feature-item:hover {
+        transform: translateY(-6px);
+        border-bottom-color: var(--accent);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    }
+
+    .feature-icon-wrap {
+        width: 60px;
+        height: 60px;
+        background: var(--ink);
+        color: var(--accent);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        margin-bottom: 22px;
+        transition: background 0.3s;
+    }
+
+    .feature-item:hover .feature-icon-wrap {
+        background: var(--accent);
+        color: white;
+    }
+
+    .feature-item h4 {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-size: 18px;
+        letter-spacing: -0.3px;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+    }
+
+    .feature-item p {
+        color: var(--gray);
+        font-size: 14px;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    /* ═══ RESPONSIVE ═══ */
+    @@media (max-width: 992px) {
+        .container-sport { padding: 0 20px; }
+        .hero-content { padding: 0 20px; }
+        .hero-stats { flex-wrap: wrap; gap: 25px; }
+        .stat-divider { display: none; }
+        .cat-grid { grid-template-columns: repeat(2, 1fr); }
+        .product-grid { grid-template-columns: repeat(2, 1fr); }
+        .features-grid { grid-template-columns: repeat(2, 1fr); }
+        .manifesto-deco { display: none; }
+        section { padding: 70px 0; }
+        .marquee-track { font-size: 18px; }
+    }
+
+    @@media (max-width: 576px) {
+        .cat-grid, .product-grid, .features-grid { grid-template-columns: 1fr; }
+        .hero-actions { flex-direction: column; }
+        .btn-sport { width: 100%; justify-content: center; }
+    }
+</style>
+
+        @section Scripts {
+    <script>
+        (function() {
+            const pages = document.querySelectorAll('.cat-page');
+            const dots = document.querySelectorAll('.cat-dot');
+            if (pages.length <= 1) return;
+
+            let current = 0;
+            let timer;
+
+            function show(index) {
+                pages.forEach(p => p.classList.remove('active'));
+                dots.forEach(d => d.classList.remove('active'));
+                pages[index].classList.add('active');
+                if (dots[index]) dots[index].classList.add('active');
+                current = index;
+            }
+
+            function start() {
+                timer = setInterval(() => {
+                    show((current + 1) % pages.length);
+                }, 4000);
+            }
+
+            function stop() {
+                clearInterval(timer);
+            }
+
+            // Click vào dot để chuyển trang
+            dots.forEach((dot, i) => {
+                dot.addEventListener('click', () => {
+                    show(i);
+                    stop();
+                    start();
+                });
+            });
+
+            // Hover dừng auto, rời chuột chạy lại
+            const carousel = document.getElementById('catCarousel');
+            if (carousel) {
+                carousel.addEventListener('mouseenter', stop);
+                carousel.addEventListener('mouseleave', start);
+            }
+
+            start();
+        })();
+    </script>
+    <script>
+            (function() {
+            const slider = document.getElementById('bannerSlider');
+            if (!slider) return;
+
+            const track = document.getElementById('bannerTrack');
+            const slides = track.querySelectorAll('.banner-slide');
+            const dots = slider.querySelectorAll('.banner-dot');
+            const prevBtn = slider.querySelector('.banner-prev');
+            const nextBtn = slider.querySelector('.banner-next');
+
+            if (slides.length <= 1) return;
+
+            let current = 0;
+            let timer;
+            const DELAY = 5000;
+
+            function show(index) {
+                track.style.transform = `translateX(-${index * 100}%)`;
+                dots.forEach(d => d.classList.remove('active'));
+                if (dots[index]) dots[index].classList.add('active');
+                current = index;
+            }
+
+            function next() { show((current + 1) % slides.length); }
+            function prev() { show((current - 1 + slides.length) % slides.length); }
+
+            function start() {
+                stop();
+                timer = setInterval(next, DELAY);
+            }
+
+            function stop() {
+                clearInterval(timer);
+            }
+
+            // Dots
+            dots.forEach((dot, i) => {
+                dot.addEventListener('click', () => {
+                    show(i);
+                    start();
+                });
+            });
+
+            // Arrows
+            if (nextBtn) nextBtn.addEventListener('click', () => { next(); start(); });
+            if (prevBtn) prevBtn.addEventListener('click', () => { prev(); start(); });
+
+            // Hover pause
+            slider.addEventListener('mouseenter', stop);
+            slider.addEventListener('mouseleave', start);
+
+            start();
+        })();
+</script>
+
+}

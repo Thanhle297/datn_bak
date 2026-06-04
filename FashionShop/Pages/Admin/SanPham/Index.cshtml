@@ -1,0 +1,121 @@
+﻿@page
+@model FashionShop.Pages.Admin.SanPham.IndexModel
+@{
+    ViewData["Title"] = "Quản lý sản phẩm";
+    Layout = "/Pages/Admin/_AdminLayout.cshtml";
+}
+
+<div class="card border-0 shadow-sm mb-3">
+    <div class="card-body">
+        <form method="get" class="row g-2">
+            <div class="col-md-5">
+                <input type="text" name="search" value="@Model.Search" class="form-control" placeholder="🔍 Tìm theo tên sản phẩm..." />
+            </div>
+            <div class="col-md-4">
+                <select name="danhMucId" class="form-select">
+                    <option value="">-- Tất cả danh mục --</option>
+                    @foreach (var dm in Model.DanhMucs)
+                    {
+                        if (Model.DanhMucId == dm.Id)
+                        {
+                            <option value="@dm.Id" selected>@dm.TenDanhMuc</option>
+                        }
+                        else
+                        {
+                            <option value="@dm.Id">@dm.TenDanhMuc</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-dark w-100"><i class="fas fa-filter me-1"></i>Lọc</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0 fw-bold"><i class="fas fa-box text-danger me-2"></i>Danh sách sản phẩm</h5>
+        <a asp-page="Create" class="btn btn-danger btn-sm">
+            <i class="fas fa-plus me-1"></i>Thêm sản phẩm
+        </a>
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0 align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Ảnh</th>
+                    <th>Tên sản phẩm</th>
+                    <th>Danh mục</th>
+                    <th>Giá</th>
+                    <th>Tồn kho</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var sp in Model.SanPhams)
+                {
+                    <tr>
+                        <td>
+                            @if (!string.IsNullOrEmpty(sp.HinhAnh))
+                            {
+                                <img src="@sp.HinhAnh" style="width:60px;height:60px;object-fit:cover;border-radius:8px" />
+                            }
+                            else
+                            {
+                                <div style="width:60px;height:60px;background:#eee;border-radius:8px;display:flex;align-items:center;justify-content:center">
+                                    <i class="fas fa-image text-muted"></i>
+                                </div>
+                            }
+                        </td>
+                        <td class="fw-bold">@sp.TenSanPham</td>
+                        <td>@sp.DanhMuc?.TenDanhMuc</td>
+                        <td>
+                            @if (sp.GiaKhuyenMai.HasValue)
+                            {
+                                <div class="text-danger fw-bold">@sp.GiaKhuyenMai.Value.ToString("N0")đ</div>
+                                <small class="text-muted text-decoration-line-through">@sp.Gia.ToString("N0")đ</small>
+                            }
+                            else
+                            {
+                                <span class="fw-bold">@sp.Gia.ToString("N0")đ</span>
+                            }
+                        </td>
+                        <td>
+                            <span class="badge @(sp.SoLuongTon < 10 ? "bg-danger" : "bg-success")">
+                                @sp.SoLuongTon
+                            </span>
+                        </td>
+                        <td>
+                            @if (sp.IsActive)
+                            {
+                                <span class="badge bg-success">Hiển thị</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Ẩn</span>
+                            }
+                        </td>
+                        <td>
+                            <a asp-page="Edit" asp-route-id="@sp.Id" class="btn btn-warning btn-sm">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <form method="post" asp-page-handler="Xoa" asp-route-id="@sp.Id" class="d-inline"
+                                  onsubmit="return confirm('Xác nhận xóa sản phẩm này?')">
+                                <button type="submit" class="btn btn-danger btn-sm">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.SanPhams.Any())
+                {
+                    <tr><td colspan="7" class="text-center text-muted py-4">Chưa có sản phẩm nào</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

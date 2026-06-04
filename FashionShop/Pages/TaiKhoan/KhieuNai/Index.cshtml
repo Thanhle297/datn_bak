@@ -1,0 +1,372 @@
+﻿@page
+@model FashionShop.Pages.TaiKhoan.KhieuNai.IndexModel
+@{
+    ViewData["Title"] = "Khiếu nại của tôi";
+}
+
+<section class="mykn-page">
+    <div class="mykn-breadcrumb">
+        <div class="mykn-container">
+            <a href="/">Trang chủ</a> <span>/</span>
+            <a href="/TaiKhoan/DonHang">Tài khoản</a> <span>/</span>
+            <span class="current">Khiếu nại của tôi</span>
+        </div>
+    </div>
+
+    <div class="mykn-container">
+        <div class="mykn-header">
+            <span class="meta-label" style="color:#d84315">— TÀI KHOẢN</span>
+            <h1 class="mykn-title">KHIẾU <span class="text-accent">NẠI</span></h1>
+            <p class="mykn-subtitle">Danh sách các khiếu nại bạn đã gửi cho shop</p>
+        </div>
+
+        @if (!Model.KhieuNais.Any())
+        {
+            <div class="empty-state">
+                <i class="far fa-face-smile-beam"></i>
+                <h3>KHÔNG CÓ KHIẾU NẠI NÀO</h3>
+                <p>Tuyệt vời! Bạn chưa gặp vấn đề gì với đơn hàng nào cả</p>
+                <a href="/TaiKhoan/DonHang" class="btn-back">XEM ĐƠN HÀNG <i class="fas fa-arrow-right"></i></a>
+            </div>
+        }
+        else
+        {
+            <div class="mykn-list">
+                @foreach (var kn in Model.KhieuNais)
+                {
+                    var stColor = kn.TrangThai switch
+                    {
+                        "Chờ xử lý" => "#f9a825",
+                        "Đã giải quyết" => "#2e7d32",
+                        "Đã hoàn tiền" => "#00695c",
+                        _ => "#666"
+                    };
+                    var stIcon = kn.TrangThai switch
+                    {
+                        "Chờ xử lý" => "fa-hourglass-half",
+                        "Đã giải quyết" => "fa-circle-check",
+                        "Đã hoàn tiền" => "fa-money-bill-transfer",
+                        _ => "fa-circle"
+                    };
+                    var imgs = string.IsNullOrEmpty(kn.HinhAnh) ? new string[0] : kn.HinhAnh.Split(';', StringSplitOptions.RemoveEmptyEntries);
+
+                    <div class="mykn-card">
+                        <div class="mykn-card-head">
+                            <div>
+                                <div class="mykn-code">Khiếu nại #KN@(kn.Id.ToString("D5"))</div>
+                                <div class="mykn-meta">
+                                    <i class="far fa-clock"></i> @kn.NgayTao.ToString("dd/MM/yyyy HH:mm")
+                                    @if (kn.DonHang != null)
+                                    {
+                                        <span> · <a href="/DatHang/ThanhCong/@kn.DonHang.Id" style="color:var(--accent); font-weight:700">Đơn #FS@(kn.DonHang.Id.ToString("D6"))</a></span>
+                                    }
+                                </div>
+                            </div>
+                            <span class="mykn-badge" style="background:@stColor@(stColor.Length == 7 ? "20" : ""); color:@stColor; border-color:@stColor">
+                                <i class="fas @stIcon"></i> @kn.TrangThai
+                            </span>
+                        </div>
+
+                        <div class="mykn-card-body">
+                            <div class="mykn-reason">
+                                <strong>Vấn đề:</strong> @kn.LyDoChinh
+                            </div>
+                            <div class="mykn-desc">
+                                <i class="fas fa-quote-left"></i> @kn.MoTaChiTiet
+                            </div>
+
+                            @if (imgs.Any())
+                            {
+                                <div class="mykn-images">
+                                    @foreach (var img in imgs)
+                                    {
+                                        <a href="@img" target="_blank"><img src="@img" /></a>
+                                    }
+                                </div>
+                            }
+
+                            @if (!string.IsNullOrEmpty(kn.PhanHoiAdmin))
+                            {
+                                <div class="mykn-response">
+                                    <div class="mykn-response-head">
+                                        <i class="fas fa-shop"></i>
+                                        <strong>PHẢN HỒI TỪ SHOP</strong>
+                                        @if (kn.NgayXuLy.HasValue)
+                                        {
+                                            <small>· @kn.NgayXuLy.Value.ToString("dd/MM/yyyy HH:mm")</small>
+                                        }
+                                    </div>
+                                    <p>@kn.PhanHoiAdmin</p>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>
+
+<style>
+    .mykn-page {
+        background: var(--bg);
+        padding-bottom: 100px;
+        min-height: 80vh;
+    }
+
+    .mykn-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 40px;
+    }
+
+    .mykn-breadcrumb {
+        padding: 25px 0;
+        background: var(--gray-light);
+        margin-bottom: 50px;
+        font-size: 13px;
+    }
+
+        .mykn-breadcrumb a {
+            color: var(--gray);
+            text-decoration: none;
+        }
+
+            .mykn-breadcrumb a:hover {
+                color: var(--accent);
+            }
+
+        .mykn-breadcrumb span {
+            margin: 0 10px;
+            color: var(--gray-mid);
+        }
+
+        .mykn-breadcrumb .current {
+            color: var(--ink);
+            font-weight: 600;
+            margin-left: 0;
+        }
+
+    .mykn-header {
+        margin-bottom: 30px;
+    }
+
+    .mykn-title {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-size: clamp(40px, 6vw, 64px);
+        line-height: 1;
+        letter-spacing: -1.5px;
+        text-transform: uppercase;
+        margin: 12px 0 12px;
+    }
+
+    .mykn-subtitle {
+        color: var(--gray);
+        font-size: 15px;
+        margin: 0;
+    }
+
+    .mykn-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .mykn-card {
+        background: white;
+        border: 1px solid var(--gray-mid);
+        overflow: hidden;
+        transition: all 0.2s;
+    }
+
+        .mykn-card:hover {
+            border-color: var(--ink);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+        }
+
+    .mykn-card-head {
+        padding: 18px 24px;
+        background: var(--gray-light);
+        border-bottom: 1px solid var(--gray-mid);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .mykn-code {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-size: 18px;
+        text-transform: uppercase;
+    }
+
+    .mykn-meta {
+        font-size: 12px;
+        color: var(--gray);
+        margin-top: 4px;
+    }
+
+        .mykn-meta i {
+            color: var(--accent);
+            margin-right: 4px;
+        }
+
+    .mykn-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 800;
+        font-size: 12px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        border: 1px solid;
+    }
+
+    .mykn-card-body {
+        padding: 22px 24px;
+    }
+
+    .mykn-reason {
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+        .mykn-reason strong {
+            font-family: 'Archivo', sans-serif;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: var(--gray);
+            margin-right: 8px;
+        }
+
+    .mykn-desc {
+        padding: 14px 18px;
+        background: var(--gray-light);
+        border-left: 3px solid var(--accent);
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: 16px;
+        font-style: italic;
+    }
+
+        .mykn-desc i {
+            color: var(--accent);
+            margin-right: 8px;
+            font-size: 11px;
+        }
+
+    .mykn-images {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+    }
+
+        .mykn-images a {
+            width: 100px;
+            height: 100px;
+        }
+
+        .mykn-images img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border: 1px solid var(--gray-mid);
+            cursor: zoom-in;
+        }
+
+    .mykn-response {
+        background: #e8f5e9;
+        border-left: 4px solid #2e7d32;
+        padding: 18px 22px;
+        margin-top: 16px;
+    }
+
+    .mykn-response-head {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+    }
+
+        .mykn-response-head i {
+            color: #2e7d32;
+        }
+
+        .mykn-response-head strong {
+            font-family: 'Archivo', sans-serif;
+            font-weight: 900;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            color: #2e7d32;
+        }
+
+        .mykn-response-head small {
+            color: #555;
+            font-size: 11px;
+        }
+
+    .mykn-response p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 100px 20px;
+        background: var(--gray-light);
+    }
+
+        .empty-state i {
+            font-size: 70px;
+            color: #2e7d32;
+            margin-bottom: 25px;
+        }
+
+        .empty-state h3 {
+            font-family: 'Archivo', sans-serif;
+            font-weight: 900;
+            font-size: 26px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .empty-state p {
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+
+    .btn-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 36px;
+        background: var(--ink);
+        color: white !important;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-decoration: none;
+        transition: all 0.3s;
+        text-transform: uppercase;
+    }
+
+        .btn-back:hover {
+            background: var(--accent);
+            gap: 18px;
+        }
+
+    @@media (max-width: 768px) {
+        .mykn-container {
+            padding: 0 20px;
+        }
+    }
+</style>

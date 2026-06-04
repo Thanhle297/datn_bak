@@ -1,0 +1,215 @@
+is_global = true
+build_property.TargetFramework = net10.0
+build_property.TargetFramework = net10.0
+build_property.TargetPlatformMinVersion = 
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v10.0
+build_property.RootNamespace = FashionShop
+build_property.RootNamespace = FashionShop
+build_property.ProjectDir = D:\FashionShop\FashionShop\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 9.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = D:\FashionShop\FashionShop
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 10.0
+build_property.EnableCodeStyleSeverity = 
+
+[D:/FashionShop/FashionShop/Areas/Identity/Pages/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/Admin/Banner/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cQmFubmVyXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/Admin/DangNhap.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cRGFuZ05oYXAuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/Admin/DangXuat.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cRGFuZ1h1YXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/Admin/DanhMuc/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cRGFuaE11Y1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/Admin/Dashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cRGFzaGJvYXJkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/Admin/DonHang/ChiTiet.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cRG9uSGFuZ1xDaGlUaWV0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/Admin/DonHang/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cRG9uSGFuZ1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/Admin/DonHang/InHangLoat.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cRG9uSGFuZ1xJbkhhbmdMb2F0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/Admin/DonHang/InVanDon.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cRG9uSGFuZ1xJblZhbkRvbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/Admin/HoanDon/ChiTiet.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cSG9hbkRvblxDaGlUaWV0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/Admin/HoanDon/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cSG9hbkRvblxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/Admin/KhieuNai/ChiTiet.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cS2hpZXVOYWlcQ2hpVGlldC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/Admin/KhieuNai/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cS2hpZXVOYWlcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/Admin/MaGiamGia/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cTWFHaWFtR2lhXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/Admin/SanPham/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cU2FuUGhhbVxDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/Admin/SanPham/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cU2FuUGhhbVxFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/Admin/SanPham/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cU2FuUGhhbVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/Admin/TaiKhoanCuaToi.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cVGFpS2hvYW5DdWFUb2kuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/Admin/TaiKhoan/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cVGFpS2hvYW5cSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/Admin/XacNhanChuyenKhoan.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cWGFjTmhhbkNodXllbktob2FuLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/Admin/_AdminLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cX0FkbWluTGF5b3V0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/DatHang/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRGF0SGFuZ1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/DatHang/ThanhCong.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRGF0SGFuZ1xUaGFuaENvbmcuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRXJyb3IuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/GioHang/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcR2lvSGFuZ1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJpdmFjeS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/SanPham/ChiTiet.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2FuUGhhbVxDaGlUaWV0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/SanPham/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2FuUGhhbVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/Shared/_LoginPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9Mb2dpblBhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/TaiKhoan/DangKy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVGFpS2hvYW5cRGFuZ0t5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/TaiKhoan/DangNhap.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVGFpS2hvYW5cRGFuZ05oYXAuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/TaiKhoan/DangXuat.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVGFpS2hvYW5cRGFuZ1h1YXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/TaiKhoan/DonHang.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVGFpS2hvYW5cRG9uSGFuZy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/TaiKhoan/HoanDon/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVGFpS2hvYW5cSG9hbkRvblxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/TaiKhoan/HoanDon/Tao.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVGFpS2hvYW5cSG9hbkRvblxUYW8uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/TaiKhoan/KhieuNai/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVGFpS2hvYW5cS2hpZXVOYWlcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/TaiKhoan/KhieuNai/Tao.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVGFpS2hvYW5cS2hpZXVOYWlcVGFvLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/TaiKhoan/QuenMatKhau.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVGFpS2hvYW5cUXVlbk1hdEtoYXUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/TaiKhoan/ThongBao.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVGFpS2hvYW5cVGhvbmdCYW8uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/TaiKhoan/ThongTin.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVGFpS2hvYW5cVGhvbmdUaW4uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/FashionShop/FashionShop/Pages/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-gwt27n6ptp

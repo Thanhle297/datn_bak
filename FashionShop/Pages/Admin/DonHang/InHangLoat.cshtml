@@ -1,0 +1,489 @@
+﻿@page
+@model FashionShop.Pages.Admin.DonHang.InHangLoatModel
+@{
+    Layout = null;
+    ViewData["Title"] = "In vận đơn hàng loạt";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <title>In @Model.DonHangList.Count vận đơn</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+    <style>
+        @@page {
+        size: 105mm 148mm;
+        margin: 0;
+        }
+
+        * {
+        box-sizing: border-box;
+        }
+
+        html, body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Arial', sans-serif;
+        background: #e0e0e0;
+        }
+
+        /* ═══ TOOLBAR ═══ */
+        .print-toolbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: #1a1a2e;
+        color: white;
+        padding: 14px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 1000;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+        }
+
+        .print-toolbar h1 {
+        font-size: 16px;
+        margin: 0;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        }
+
+        .toolbar-count {
+        background: #e94560;
+        padding: 4px 14px;
+        border-radius: 20px;
+        font-size: 14px;
+        }
+
+        .toolbar-actions {
+        display: flex;
+        gap: 10px;
+        }
+
+        .btn-tool {
+        padding: 8px 18px;
+        background: white;
+        color: #1a1a2e;
+        border: none;
+        font-weight: 700;
+        font-size: 13px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        transition: all 0.2s;
+        }
+
+        .btn-tool:hover {
+        background: #e94560;
+        color: white;
+        }
+
+        .btn-tool.primary {
+        background: #e94560;
+        color: white;
+        }
+
+        .btn-tool.primary:hover {
+        background: #c92e4e;
+        }
+
+        /* ═══ DANH SÁCH VẬN ĐƠN ═══ */
+        .labels-wrapper {
+        padding: 80px 20px 30px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        }
+
+        .shipping-label {
+        width: 105mm;
+        min-height: 148mm;
+        background: white;
+        padding: 4mm;
+        font-size: 9pt;
+        line-height: 1.35;
+        color: #000;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        position: relative;
+        }
+
+        .label-counter {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: #1a1a2e;
+        color: white;
+        padding: 4px 10px;
+        font-size: 10px;
+        font-weight: 700;
+        border-radius: 10px;
+        }
+
+        .label-section {
+        border-bottom: 1px dashed #333;
+        padding: 2.5mm 1mm;
+        }
+
+        .label-section:last-child {
+        border-bottom: none;
+        }
+
+        .label-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding-bottom: 2mm;
+        }
+
+        .brand-name {
+        font-size: 14pt;
+        font-weight: 900;
+        font-style: italic;
+        letter-spacing: -0.5px;
+        margin: 0 0 1mm;
+        }
+
+        .brand-meta {
+        font-size: 7.5pt;
+        color: #555;
+        line-height: 1.4;
+        }
+
+        .barcode-wrap {
+        text-align: center;
+        }
+
+        .barcode-wrap svg {
+        max-width: 35mm;
+        height: 12mm;
+        }
+
+        .order-id {
+        font-size: 8pt;
+        font-weight: 700;
+        margin-top: 1mm;
+        }
+
+        .sec-title {
+        font-size: 7pt;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #888;
+        margin-bottom: 1mm;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        }
+
+        .person-block {
+        font-size: 9pt;
+        line-height: 1.5;
+        }
+
+        .person-name {
+        font-weight: 700;
+        font-size: 10pt;
+        }
+
+        .person-block.recipient .person-name {
+        font-size: 12pt;
+        text-transform: uppercase;
+        }
+
+        .person-addr {
+        font-size: 8.5pt;
+        margin: 0.5mm 0;
+        }
+
+        .person-phone {
+        font-size: 8.5pt;
+        font-weight: 600;
+        }
+
+        .products-list {
+        font-size: 8pt;
+        line-height: 1.5;
+        }
+
+        .product-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 6px;
+        padding: 0.8mm 0;
+        border-bottom: 1px dotted #ddd;
+        }
+
+        .product-row:last-child {
+        border-bottom: none;
+        }
+
+        .product-name {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        }
+
+        .product-qty {
+        font-weight: 700;
+        flex-shrink: 0;
+        }
+
+        .payment-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11pt;
+        font-weight: 700;
+        margin-bottom: 1mm;
+        }
+
+        .payment-amount {
+        font-size: 14pt;
+        font-style: italic;
+        }
+
+        .payment-amount.cod {
+        color: #c92e4e;
+        }
+
+        .payment-amount.paid {
+        color: #2e7d32;
+        }
+
+        .badge-paid, .badge-cod {
+        display: inline-block;
+        color: white;
+        padding: 0.5mm 2mm;
+        font-size: 7pt;
+        font-weight: 700;
+        border-radius: 2mm;
+        margin-left: 2mm;
+        }
+
+        .badge-paid {
+        background: #2e7d32;
+        }
+
+        .badge-cod {
+        background: #c92e4e;
+        }
+
+        .note-row {
+        font-size: 8pt;
+        color: #555;
+        margin-top: 1.5mm;
+        padding: 1.5mm;
+        background: #fff8e1;
+        border-left: 2px solid #f9a825;
+        }
+
+        .label-footer {
+        text-align: center;
+        font-size: 7pt;
+        color: #888;
+        padding-top: 1.5mm;
+        }
+
+        .label-footer strong {
+        color: #333;
+        }
+
+        /* ═══ PRINT MODE ═══ */
+        @@media print {
+        html, body {
+        background: white !important;
+        }
+
+        .print-toolbar {
+        display: none !important;
+        }
+
+        .labels-wrapper {
+        padding: 0 !important;
+        gap: 0 !important;
+        }
+
+        .shipping-label {
+        box-shadow: none !important;
+        page-break-after: always; /* Mỗi vận đơn = 1 trang */
+        margin: 0 !important;
+        }
+
+        .shipping-label:last-child {
+        page-break-after: auto;
+        }
+
+        .label-counter {
+        display: none !important;
+        }
+        }
+    </style>
+</head>
+<body>
+    @* ═══ TOOLBAR ═══ *@
+    <div class="print-toolbar">
+        <h1>
+            📑 IN HÀNG LOẠT
+            <span class="toolbar-count">@Model.DonHangList.Count vận đơn</span>
+        </h1>
+        <div class="toolbar-actions">
+            <a href="/Admin/DonHang/Index" class="btn-tool">
+                <i class="fas fa-arrow-left"></i> Quay lại
+            </a>
+            <button onclick="window.print()" class="btn-tool primary">
+                <i class="fas fa-print"></i> IN @Model.DonHangList.Count VẬN ĐƠN
+            </button>
+        </div>
+    </div>
+
+    @if (!Model.DonHangList.Any())
+    {
+        <div class="labels-wrapper">
+            <div class="shipping-label" style="text-align:center; padding:30mm 4mm;">
+                <i class="fas fa-circle-xmark" style="font-size:30pt; color:#c92e4e;"></i>
+                <h3>Không có đơn hàng nào được chọn</h3>
+                <p style="font-size:9pt; color:#555;">Vui lòng quay lại và chọn ít nhất 1 đơn để in</p>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="labels-wrapper">
+            @{
+                int idx = 0;
+            }
+            @foreach (var item in Model.DonHangList)
+            {
+                idx++;
+                var donHang = item.DonHang;
+                var orderCode = $"FS{donHang.Id:D6}";
+                var isCOD = donHang.PhuongThucThanhToan != "Chuyển khoản";
+                var diaChiDayDu = !string.IsNullOrEmpty(donHang.DiaChiCuThe)
+                    ? string.Join(", ", new[] { donHang.DiaChiCuThe, donHang.PhuongXa, donHang.QuanHuyen, donHang.TinhThanh }.Where(s => !string.IsNullOrEmpty(s)))
+                    : donHang.DiaChi;
+
+                <div class="shipping-label">
+                    <div class="label-counter">@idx / @Model.DonHangList.Count</div>
+
+                    @* HEADER *@
+                    <div class="label-section label-header">
+                        <div>
+                            <h2 class="brand-name">P&B Store</h2>
+                            <div class="brand-meta">
+                                51 Cảm Hội, Hai Bà Trưng, HN<br />
+                                ☎ 0906 158 162
+                            </div>
+                        </div>
+                        <div class="barcode-wrap">
+                            <svg class="barcode" data-code="@orderCode"></svg>
+                            <div class="order-id">@orderCode</div>
+                        </div>
+                    </div>
+
+                    @* TỪ *@
+                    <div class="label-section">
+                        <div class="sec-title"><i class="fas fa-paper-plane"></i> TỪ (NGƯỜI GỬI)</div>
+                        <div class="person-block">
+                            <div class="person-name">P&B STORE</div>
+                            <div class="person-addr">51 Cảm Hội, P.Hai Bà Trưng, Hà Nội</div>
+                            <div class="person-phone">☎ 0906 158 162</div>
+                        </div>
+                    </div>
+
+                    @* ĐẾN *@
+                    <div class="label-section">
+                        <div class="sec-title"><i class="fas fa-location-dot"></i> ĐẾN (NGƯỜI NHẬN)</div>
+                        <div class="person-block recipient">
+                            <div class="person-name">@donHang.HoTen</div>
+                            <div class="person-addr">@diaChiDayDu</div>
+                            <div class="person-phone">☎ @donHang.SoDienThoai</div>
+                        </div>
+                    </div>
+
+                    @* SẢN PHẨM *@
+                    <div class="label-section">
+                        <div class="sec-title">
+                            <i class="fas fa-box"></i> SẢN PHẨM (@item.ChiTietList.Count)
+                        </div>
+                        <div class="products-list">
+                            @foreach (var ct in item.ChiTietList.Take(5))
+                            {
+                                <div class="product-row">
+                                    <span class="product-name">@ct.TenSP</span>
+                                    <span class="product-qty">×@ct.SoLuong</span>
+                                </div>
+                            }
+                            @if (item.ChiTietList.Count > 5)
+                            {
+                                <div class="product-row" style="color:#888; font-style:italic;">
+                                    <span>... và @(item.ChiTietList.Count - 5) sản phẩm khác</span>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    @* THANH TOÁN *@
+                    <div class="label-section">
+                        <div class="sec-title"><i class="fas fa-money-bill-wave"></i> THANH TOÁN</div>
+                        <div class="payment-row">
+                            <span>
+                                @if (isCOD)
+                                {
+                                    <span>COD - Thu hộ:</span>
+                                    <span class="badge-cod">THU TIỀN</span>
+                                }
+                                else
+                                {
+                                    <span>Đã thanh toán:</span>
+                                    <span class="badge-paid">✓ ĐÃ TT</span>
+                                }
+                            </span>
+                            <span class="payment-amount @(isCOD ? "cod" : "paid")">
+                                @donHang.TongTien.ToString("N0")đ
+                            </span>
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(donHang.GhiChu))
+                        {
+                            <div class="note-row">
+                                <strong>📝 Ghi chú:</strong> @donHang.GhiChu
+                            </div>
+                        }
+                    </div>
+
+                    @* FOOTER *@
+                    <div class="label-section label-footer">
+                        <strong>P&B Store</strong> · pbstore.vn<br />
+                        Đặt @donHang.NgayDat.ToString("dd/MM/yyyy HH:mm") · Cảm ơn quý khách! 💚
+                    </div>
+                </div>
+            }
+        </div>
+
+        <script>
+            // Tạo barcode cho TẤT CẢ vận đơn
+            document.querySelectorAll('.barcode').forEach(el => {
+            const code = el.getAttribute('data-code');
+            JsBarcode(el, code, {
+            format: "CODE128",
+            width: 1.4,
+            height: 36,
+            displayValue: false,
+            margin: 0
+            });
+            });
+        </script>
+    }
+</body>
+</html>

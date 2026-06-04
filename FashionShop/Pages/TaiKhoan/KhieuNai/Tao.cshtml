@@ -1,0 +1,720 @@
+﻿@page "{id:int}"
+@model FashionShop.Pages.TaiKhoan.KhieuNai.TaoModel
+@{
+    ViewData["Title"] = "Báo cáo chưa nhận hàng";
+}
+
+<section class="dispute-page">
+    <div class="dispute-breadcrumb">
+        <div class="dispute-container">
+            <a href="/">Trang chủ</a>
+            <span>/</span>
+            <a href="/TaiKhoan/DonHang">Đơn hàng</a>
+            <span>/</span>
+            <span class="current">Báo cáo chưa nhận hàng</span>
+        </div>
+    </div>
+
+    <div class="dispute-container">
+        <div class="dispute-header">
+            <span class="meta-label" style="color: #d63b1a">— BÁO CÁO VẤN ĐỀ</span>
+            <h1 class="dispute-title">CHƯA NHẬN <span class="text-accent">ĐƯỢC HÀNG?</span></h1>
+            <p class="dispute-subtitle">
+                Vui lòng cho biết chi tiết để shop hỗ trợ bạn nhanh chóng nhất
+            </p>
+        </div>
+
+        <div class="dispute-warning">
+            <i class="fas fa-triangle-exclamation"></i>
+            <div>
+                <strong>LƯU Ý QUAN TRỌNG</strong>
+                <p>
+                    Chỉ báo cáo khi <strong>thực sự chưa nhận được hàng</strong>.
+                    Nếu đã nhận, vui lòng xác nhận để hoàn tất đơn hàng.
+                    Khai báo gian dối có thể dẫn đến khoá tài khoản.
+                </p>
+            </div>
+        </div>
+
+        @if (Model.DonHang != null)
+        {
+            <form method="post" enctype="multipart/form-data">
+                <div class="dispute-grid">
+                    <!-- LEFT: FORM -->
+                    <div class="dispute-form-wrap">
+                        <!-- LÝ DO -->
+                        <div class="form-section">
+                            <h3 class="form-section-title">
+                                <span class="form-num">01</span> VẤN ĐỀ CỦA BẠN
+                            </h3>
+
+                            <div class="reason-options">
+                                <label class="reason-option">
+                                    <input type="radio" asp-for="Input.LyDoChinh" value="Chưa thấy hàng giao đến địa chỉ" required />
+                                    <div class="reason-card">
+                                        <i class="fas fa-house-circle-xmark"></i>
+                                        <span>Chưa thấy hàng giao đến địa chỉ</span>
+                                    </div>
+                                </label>
+
+                                <label class="reason-option">
+                                    <input type="radio" asp-for="Input.LyDoChinh" value="Shipper không liên hệ" />
+                                    <div class="reason-card">
+                                        <i class="fas fa-phone-slash"></i>
+                                        <span>Shipper không liên hệ với tôi</span>
+                                    </div>
+                                </label>
+
+                                <label class="reason-option">
+                                    <input type="radio" asp-for="Input.LyDoChinh" value="Hàng giao sai địa chỉ" />
+                                    <div class="reason-card">
+                                        <i class="fas fa-location-crosshairs"></i>
+                                        <span>Hàng giao sai địa chỉ</span>
+                                    </div>
+                                </label>
+
+                                <label class="reason-option">
+                                    <input type="radio" asp-for="Input.LyDoChinh" value="Nhận thiếu sản phẩm" />
+                                    <div class="reason-card">
+                                        <i class="fas fa-box-open"></i>
+                                        <span>Nhận thiếu sản phẩm</span>
+                                    </div>
+                                </label>
+
+                                <label class="reason-option">
+                                    <input type="radio" asp-for="Input.LyDoChinh" value="Khác" />
+                                    <div class="reason-card">
+                                        <i class="fas fa-circle-question"></i>
+                                        <span>Vấn đề khác</span>
+                                    </div>
+                                </label>
+                            </div>
+                            <span asp-validation-for="Input.LyDoChinh" class="text-danger small"></span>
+                        </div>
+
+                        <!-- MÔ TẢ + ẢNH -->
+                        <div class="form-section">
+                            <h3 class="form-section-title">
+                                <span class="form-num">02</span> CHI TIẾT VÀ MINH CHỨNG
+                            </h3>
+
+                            <div class="form-group">
+                                <label>Mô tả chi tiết <span class="req">*</span></label>
+                                <textarea asp-for="Input.MoTaChiTiet" rows="5" maxlength="2000"
+                                          placeholder="Vd: Tôi đã chờ cả ngày 18/05 nhưng không thấy shipper gọi điện. Đã kiểm tra cuộc gọi nhỡ nhưng không có..."
+                                          required></textarea>
+                                <span asp-validation-for="Input.MoTaChiTiet" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label>
+                                    Ảnh minh chứng
+                                    <small style="font-weight:400; text-transform:none; color:var(--gray)">(tùy chọn — tối đa 3 ảnh)</small>
+                                </label>
+                                <div class="image-upload-area">
+                                    <input type="file" name="hinhAnh" id="disputeImages" multiple accept="image/*" hidden onchange="previewImages(this)" />
+                                    <label for="disputeImages" class="upload-trigger">
+                                        <i class="fas fa-camera"></i>
+                                        <span>Click để chọn ảnh</span>
+                                        <small>JPG, PNG, WEBP — Tối đa 5MB mỗi ảnh</small>
+                                    </label>
+                                    <div class="preview-grid" id="previewGrid"></div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Số điện thoại liên hệ <span class="req">*</span></label>
+                                <input asp-for="Input.SoDienThoai" type="tel" required placeholder="0912 345 678" />
+                                <span asp-validation-for="Input.SoDienThoai" class="text-danger small"></span>
+                                <small class="form-hint">Shop sẽ liên hệ qua số này</small>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <a href="/DatHang/ThanhCong/@Model.DonHang.Id" class="btn-cancel">
+                                <i class="fas fa-arrow-left"></i> HỦY
+                            </a>
+                            <button type="submit" class="btn-submit-dispute">
+                                <i class="fas fa-paper-plane"></i> GỬI KHIẾU NẠI
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: ORDER INFO -->
+                    <div class="dispute-order-info">
+                        <div class="info-card">
+                            <h4>ĐƠN HÀNG CỦA BẠN</h4>
+                            <div class="order-code">#FS@(Model.DonHang.Id.ToString("D6"))</div>
+                            <div class="order-date">
+                                <i class="far fa-calendar"></i> @Model.DonHang.NgayDat.ToString("dd/MM/yyyy")
+                            </div>
+
+                            <div class="info-divider"></div>
+
+                            <div class="order-items">
+                                @foreach (var ct in Model.DonHang.ChiTietDonHangs)
+                                {
+                                    <div class="order-item-mini">
+                                        <div class="item-img-mini">
+                                            @if (ct.SanPham?.HinhAnh != null)
+                                            {
+                                                <img src="@ct.SanPham.HinhAnh" />
+                                            }
+                                        </div>
+                                        <div class="item-info-mini">
+                                            <div class="item-name-mini">@(ct.SanPham?.TenSanPham)</div>
+                                            <div class="item-qty-mini">SL: @ct.SoLuong</div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+
+                            <div class="info-divider"></div>
+
+                            <div class="order-detail-line">
+                                <span>Khách hàng:</span>
+                                <strong>@Model.DonHang.HoTen</strong>
+                            </div>
+                            <div class="order-detail-line">
+                                <span>Địa chỉ:</span>
+                                <strong>@Model.DonHang.DiaChi</strong>
+                            </div>
+                            <div class="order-detail-line">
+                                <span>Tổng tiền:</span>
+                                <strong class="text-accent">@Model.DonHang.TongTien.ToString("N0")₫</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        }
+    </div>
+</section>
+
+<style>
+    .dispute-page {
+        background: var(--bg);
+        padding-bottom: 100px;
+        min-height: 80vh;
+    }
+
+    .dispute-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 40px;
+    }
+
+    .dispute-breadcrumb {
+        padding: 25px 0;
+        background: var(--gray-light);
+        margin-bottom: 50px;
+        font-size: 13px;
+    }
+
+        .dispute-breadcrumb a {
+            color: var(--gray);
+            text-decoration: none;
+        }
+
+            .dispute-breadcrumb a:hover {
+                color: var(--accent);
+            }
+
+        .dispute-breadcrumb span {
+            margin: 0 10px;
+            color: var(--gray-mid);
+        }
+
+        .dispute-breadcrumb .current {
+            color: var(--ink);
+            font-weight: 600;
+            margin-left: 0;
+        }
+
+    .dispute-header {
+        margin-bottom: 30px;
+    }
+
+    .dispute-title {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-size: clamp(36px, 5vw, 60px);
+        line-height: 1;
+        letter-spacing: -1.5px;
+        text-transform: uppercase;
+        margin: 12px 0 12px;
+    }
+
+    .dispute-subtitle {
+        color: var(--gray);
+        font-size: 15px;
+        margin: 0;
+    }
+
+    .dispute-warning {
+        background: #fff8e1;
+        border-left: 4px solid #f9a825;
+        padding: 20px 26px;
+        margin-bottom: 35px;
+        display: flex;
+        gap: 18px;
+        align-items: flex-start;
+    }
+
+        .dispute-warning i {
+            font-size: 28px;
+            color: #f9a825;
+            margin-top: 2px;
+        }
+
+        .dispute-warning strong {
+            display: block;
+            font-family: 'Archivo', sans-serif;
+            font-weight: 900;
+            font-size: 14px;
+            color: #b8761e;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .dispute-warning p {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+    .dispute-grid {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 30px;
+    }
+
+    .form-section {
+        background: white;
+        border: 1px solid var(--gray-mid);
+        padding: 30px;
+        margin-bottom: 20px;
+    }
+
+    .form-section-title {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-size: 16px;
+        letter-spacing: 1px;
+        margin-bottom: 22px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--gray-mid);
+        text-transform: uppercase;
+    }
+
+    .form-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        background: #d63b1a;
+        color: white;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-style: italic;
+        font-size: 14px;
+    }
+
+    .reason-options {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .reason-option {
+        cursor: pointer;
+    }
+
+        .reason-option input {
+            display: none;
+        }
+
+    .reason-card {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px 18px;
+        border: 2px solid var(--gray-mid);
+        background: white;
+        transition: all 0.2s;
+    }
+
+        .reason-card i {
+            font-size: 22px;
+            color: var(--gray);
+            width: 30px;
+            text-align: center;
+        }
+
+        .reason-card span {
+            font-family: 'Archivo', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+    .reason-option input:checked + .reason-card {
+        border-color: #d63b1a;
+        background: #ffebee;
+    }
+
+        .reason-option input:checked + .reason-card i {
+            color: #d63b1a;
+        }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+        .form-group label {
+            display: block;
+            font-family: 'Archivo', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+    .req {
+        color: #d63b1a;
+    }
+
+    .form-group input, .form-group textarea {
+        width: 100%;
+        padding: 14px 16px;
+        border: 2px solid var(--gray-mid);
+        font-family: 'Inter', sans-serif;
+        font-size: 14px;
+        outline: none;
+        resize: vertical;
+        transition: border-color 0.2s;
+    }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--ink);
+        }
+
+    .form-hint {
+        display: block;
+        margin-top: 6px;
+        font-size: 11px;
+        color: var(--gray);
+    }
+
+    /* Image upload (reuse from review) */
+    .image-upload-area {
+        margin-top: 4px;
+    }
+
+    .upload-trigger {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding: 24px;
+        background: var(--gray-light);
+        border: 2px dashed var(--gray-mid);
+        cursor: pointer;
+        transition: all 0.2s;
+        text-align: center;
+    }
+
+        .upload-trigger:hover {
+            border-color: #d63b1a;
+            background: #fff5f0;
+        }
+
+        .upload-trigger i {
+            font-size: 28px;
+            color: #d63b1a;
+        }
+
+        .upload-trigger span {
+            font-family: 'Archivo', sans-serif;
+            font-weight: 800;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .upload-trigger small {
+            color: var(--gray);
+            font-size: 11px;
+        }
+
+    .preview-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .preview-item {
+        position: relative;
+        aspect-ratio: 1;
+        background: var(--gray-light);
+        overflow: hidden;
+    }
+
+        .preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .preview-remove {
+        position: absolute;
+        top: 4px;
+        right: 4px;
+        width: 22px;
+        height: 22px;
+        background: rgba(0,0,0,0.7);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .preview-remove:hover {
+            background: #d63b1a;
+        }
+
+    .form-actions {
+        display: flex;
+        gap: 12px;
+        justify-content: flex-end;
+    }
+
+    .btn-cancel {
+        padding: 16px 28px;
+        background: white;
+        color: var(--ink) !important;
+        border: 2px solid var(--gray-mid);
+        font-family: 'Archivo', sans-serif;
+        font-weight: 800;
+        font-size: 13px;
+        letter-spacing: 1.5px;
+        text-decoration: none;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-transform: uppercase;
+    }
+
+        .btn-cancel:hover {
+            border-color: var(--ink);
+            background: var(--gray-light);
+        }
+
+    .btn-submit-dispute {
+        padding: 16px 36px;
+        background: #d63b1a;
+        color: white;
+        border: 2px solid #d63b1a;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-size: 14px;
+        letter-spacing: 2px;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        text-transform: uppercase;
+    }
+
+        .btn-submit-dispute:hover {
+            background: var(--ink);
+            border-color: var(--ink);
+            gap: 18px;
+        }
+
+    /* INFO CARD */
+    .dispute-order-info {
+        position: sticky;
+        top: 130px;
+        height: fit-content;
+    }
+
+    .info-card {
+        background: white;
+        border: 1px solid var(--gray-mid);
+        padding: 25px;
+    }
+
+        .info-card h4 {
+            font-family: 'Archivo', sans-serif;
+            font-weight: 900;
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            margin: 0 0 12px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--ink);
+            text-transform: uppercase;
+        }
+
+    .order-code {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-size: 22px;
+        color: var(--accent);
+        margin-bottom: 4px;
+    }
+
+    .order-date {
+        font-size: 12px;
+        color: var(--gray);
+    }
+
+        .order-date i {
+            margin-right: 4px;
+        }
+
+    .info-divider {
+        height: 1px;
+        background: var(--gray-mid);
+        margin: 18px 0;
+    }
+
+    .order-items {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .order-item-mini {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .item-img-mini {
+        width: 50px;
+        height: 60px;
+        background: var(--gray-light);
+        flex-shrink: 0;
+    }
+
+        .item-img-mini img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .item-info-mini {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .item-name-mini {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 700;
+        font-size: 12px;
+        text-transform: uppercase;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .item-qty-mini {
+        font-size: 11px;
+        color: var(--gray);
+    }
+
+    .order-detail-line {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        padding: 6px 0;
+        gap: 12px;
+    }
+
+        .order-detail-line span {
+            color: var(--gray);
+        }
+
+        .order-detail-line strong {
+            text-align: right;
+        }
+
+    @@media (max-width: 992px) {
+        .dispute-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .dispute-order-info {
+            position: static;
+        }
+
+        .dispute-container {
+            padding: 0 20px;
+        }
+
+        .form-actions {
+            flex-direction: column;
+        }
+
+        .btn-cancel, .btn-submit-dispute {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+
+@section Scripts {
+    <script>
+        let selectedFiles = [];
+
+        function previewImages(input) {
+            selectedFiles = [...selectedFiles, ...Array.from(input.files)].slice(0, 3);
+            updateFileInput();
+            renderPreviews();
+        }
+
+        function updateFileInput() {
+            const input = document.getElementById('disputeImages');
+            const dt = new DataTransfer();
+            selectedFiles.forEach(f => dt.items.add(f));
+            input.files = dt.files;
+        }
+
+        function renderPreviews() {
+            const grid = document.getElementById('previewGrid');
+            grid.innerHTML = '';
+            selectedFiles.forEach((file, i) => {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    const div = document.createElement('div');
+                    div.className = 'preview-item';
+                    div.innerHTML = `<img src="${e.target.result}" /><button type="button" class="preview-remove" onclick="removePreview(${i})"><i class="fas fa-xmark"></i></button>`;
+                    grid.appendChild(div);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function removePreview(i) {
+            selectedFiles.splice(i, 1);
+            updateFileInput();
+            renderPreviews();
+        }
+    </script>
+}

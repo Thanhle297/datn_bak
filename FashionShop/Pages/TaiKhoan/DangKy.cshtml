@@ -1,0 +1,524 @@
+﻿@page
+@model FashionShop.Pages.TaiKhoan.DangKyModel
+@{
+    ViewData["Title"] = "Đăng ký";
+}
+
+<section class="auth-page">
+    <div class="auth-grid">
+        <!-- LEFT: VISUAL -->
+        <div class="auth-visual">
+            <div class="auth-visual-content">
+                <div class="auth-tag">⚡ THAM GIA NGAY</div>
+                <h1 class="auth-headline">
+                    BẮT ĐẦU<br>
+                    <span class="auth-italic">HÀNH TRÌNH</span><br>
+                    THỜI TRANG<br>
+                    <span class="auth-italic">CỦA BẠN.</span>
+                </h1>
+                <p class="auth-quote">
+                    "Tham gia P&amp;B Store để nhận ưu đãi độc quyền và cập nhật xu hướng mới nhất."
+                </p>
+
+                <div class="auth-benefits">
+                    <div class="benefit-item">
+                        <i class="fas fa-gift"></i>
+                        <div>
+                            <strong>Ưu đãi thành viên</strong>
+                            <small>Giảm 20% đơn đầu tiên</small>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-truck-fast"></i>
+                        <div>
+                            <strong>Miễn phí vận chuyển</strong>
+                            <small>Đơn từ 500.000₫</small>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-bolt"></i>
+                        <div>
+                            <strong>Cập nhật xu hướng</strong>
+                            <small>Nhận thông tin sớm nhất</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="auth-circle"></div>
+            <div class="auth-grid-lines"></div>
+        </div>
+
+        <!-- RIGHT: FORM -->
+        <div class="auth-form-wrap">
+            <div class="auth-form-inner">
+                <a href="/" class="auth-back">
+                    <i class="fas fa-arrow-left"></i> Về trang chủ
+                </a>
+
+                <span class="meta-label" style="color: var(--accent)">— ĐĂNG KÝ</span>
+                <h2 class="auth-form-title">Tạo tài khoản<br>mới ✨</h2>
+                <p class="auth-form-sub">Chỉ mất 30 giây để gia nhập</p>
+
+                @if (Model.AccountExists)
+                {
+                    <div class="auth-error" style="background: #fff3cd; border-left-color: #ff9800; color: #b8761e;">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                            <i class="fas fa-triangle-exclamation" style="font-size: 20px;"></i>
+                            <strong>Tài khoản đã tồn tại!</strong>
+                        </div>
+                        <p style="margin: 0 0 12px; font-size: 13px;">
+                            Email <strong>@Model.Input.Email</strong> đã được đăng ký trước đó.
+                        </p>
+                        
+                    </div>
+                }
+                else if (Model.Errors.Any())
+                {
+                    <div class="auth-error">
+                        <i class="fas fa-circle-exclamation"></i>
+                        @foreach (var err in Model.Errors)
+                        {
+                            <div>@err</div>
+                        }
+                    </div>
+                }
+
+                <form method="post">
+                    <div class="auth-field">
+                        <label>Email <span class="text-danger">*</span></label>
+                        <input asp-for="Input.Email" type="email" placeholder="email@example.com" required />
+                        <span asp-validation-for="Input.Email" class="auth-error-msg"></span>
+                    </div>
+
+                    <div class="auth-field">
+                        <label>Số điện thoại</label>
+                        <input asp-for="Input.PhoneNumber" type="tel" placeholder="0912 345 678" />
+                    </div>
+
+                    <div class="auth-field">
+                        <label>Mật khẩu <span class="text-danger">*</span></label>
+                        <div class="pwd-wrap">
+                            <input asp-for="Input.Password" type="password" id="pwdInput" placeholder="Tối thiểu 6 ký tự" required />
+                            <button type="button" class="pwd-toggle" onclick="togglePwd('pwdInput', 'pwdIcon')">
+                                <i class="fas fa-eye" id="pwdIcon"></i>
+                            </button>
+                        </div>
+                        <span asp-validation-for="Input.Password" class="auth-error-msg"></span>
+                    </div>
+
+                    <div class="auth-field">
+                        <label>Xác nhận mật khẩu <span class="text-danger">*</span></label>
+                        <div class="pwd-wrap">
+                            <input asp-for="Input.ConfirmPassword" type="password" id="pwdInput2" placeholder="Nhập lại mật khẩu" required />
+                            <button type="button" class="pwd-toggle" onclick="togglePwd('pwdInput2', 'pwdIcon2')">
+                                <i class="fas fa-eye" id="pwdIcon2"></i>
+                            </button>
+                        </div>
+                        <span asp-validation-for="Input.ConfirmPassword" class="auth-error-msg"></span>
+                    </div>
+
+                    <label class="auth-check" style="margin-bottom: 28px">
+                        <input type="checkbox" required />
+                        <span>Tôi đồng ý với <a href="#" class="auth-link">Điều khoản sử dụng</a> và <a href="#" class="auth-link">Chính sách bảo mật</a></span>
+                    </label>
+
+                    <button type="submit" class="auth-submit">
+                        TẠO TÀI KHOẢN <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <div class="auth-divider"><span>HOẶC</span></div>
+
+                <p class="auth-bottom">
+                    Đã có tài khoản?
+                    <a href="/TaiKhoan/DangNhap" class="auth-link-bold">Đăng nhập</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Dùng chung style với trang đăng nhập đã định nghĩa */
+    .auth-page {
+        min-height: calc(100vh - 100px);
+        background: var(--bg);
+    }
+
+    .auth-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: calc(100vh - 100px);
+    }
+
+    .auth-visual {
+        background: var(--ink);
+        color: var(--bg);
+        position: relative;
+        overflow: hidden;
+        padding: 80px 60px;
+        display: flex;
+        align-items: center;
+    }
+
+    .auth-visual-content {
+        position: relative;
+        z-index: 2;
+        max-width: 500px;
+    }
+
+    .auth-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        background: rgba(255,77,0,0.15);
+        border: 1px solid rgba(255,77,0,0.3);
+        color: var(--accent);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        margin-bottom: 30px;
+    }
+
+    .auth-headline {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-size: clamp(36px, 4.5vw, 64px);
+        line-height: 0.95;
+        letter-spacing: -2px;
+        text-transform: uppercase;
+        margin-bottom: 30px;
+    }
+
+    .auth-italic {
+        font-style: italic;
+        color: var(--accent);
+    }
+
+    .auth-quote {
+        font-size: 16px;
+        color: rgba(255,255,255,0.6);
+        line-height: 1.6;
+        margin-bottom: 40px;
+        max-width: 400px;
+    }
+
+    /* Benefits list */
+    .auth-benefits {
+        padding-top: 30px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .benefit-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+        .benefit-item i {
+            font-size: 22px;
+            color: var(--accent);
+            width: 30px;
+            text-align: center;
+        }
+
+        .benefit-item strong {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 2px;
+            color: white;
+        }
+
+        .benefit-item small {
+            color: rgba(255,255,255,0.5);
+            font-size: 12px;
+        }
+
+    .auth-circle {
+        position: absolute;
+        right: -200px;
+        bottom: -200px;
+        width: 600px;
+        height: 600px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255,77,0,0.2) 0%, transparent 60%);
+        animation: pulse 6s ease-in-out infinite;
+    }
+
+    .auth-grid-lines {
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+        background-size: 60px 60px;
+        z-index: 1;
+    }
+
+    .auth-form-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 60px 60px;
+    }
+
+    .auth-form-inner {
+        width: 100%;
+        max-width: 440px;
+    }
+
+    .auth-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--gray);
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 40px;
+        transition: color 0.2s, gap 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+        .auth-back:hover {
+            color: var(--accent);
+            gap: 12px;
+        }
+
+    .auth-form-title {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-size: clamp(34px, 4vw, 48px);
+        line-height: 1;
+        letter-spacing: -1.5px;
+        text-transform: uppercase;
+        margin: 10px 0 12px;
+    }
+
+    .auth-form-sub {
+        color: var(--gray);
+        font-size: 15px;
+        margin-bottom: 35px;
+    }
+
+    .auth-error {
+        background: #fff0ed;
+        border-left: 3px solid var(--accent);
+        color: #d63b1a;
+        padding: 14px 18px;
+        margin-bottom: 22px;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .auth-error-msg {
+        color: var(--accent);
+        font-size: 13px;
+        margin-top: 6px;
+        display: block;
+    }
+
+    .auth-field {
+        margin-bottom: 22px;
+    }
+
+        .auth-field label {
+            display: block;
+            font-family: 'Archivo', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .auth-field input[type="email"],
+        .auth-field input[type="password"],
+        .auth-field input[type="text"],
+        .auth-field input[type="tel"] {
+            width: 100%;
+            padding: 16px 18px;
+            border: 2px solid var(--gray-mid);
+            background: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .auth-field input:focus {
+            border-color: var(--ink);
+        }
+
+    .pwd-wrap {
+        position: relative;
+    }
+
+    .pwd-toggle {
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: var(--gray);
+        font-size: 16px;
+        cursor: pointer;
+        padding: 6px;
+    }
+
+        .pwd-toggle:hover {
+            color: var(--ink);
+        }
+
+    .auth-check {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        cursor: pointer;
+        font-size: 13px;
+        color: var(--ink);
+        line-height: 1.5;
+    }
+
+        .auth-check input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent);
+            cursor: pointer;
+            margin-top: 1px;
+            flex-shrink: 0;
+        }
+
+    .auth-link {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+        transition: opacity 0.2s;
+    }
+
+        .auth-link:hover {
+            opacity: 0.7;
+        }
+
+    .auth-submit {
+        width: 100%;
+        padding: 18px;
+        background: var(--ink);
+        color: white;
+        border: 2px solid var(--ink);
+        font-family: 'Archivo', sans-serif;
+        font-weight: 800;
+        font-size: 14px;
+        letter-spacing: 2px;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+    }
+
+        .auth-submit:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            gap: 18px;
+        }
+
+        .auth-submit i {
+            transition: transform 0.3s;
+        }
+
+        .auth-submit:hover i {
+            transform: translateX(4px);
+        }
+
+    .auth-divider {
+        text-align: center;
+        margin: 30px 0;
+        position: relative;
+    }
+
+        .auth-divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--gray-mid);
+        }
+
+        .auth-divider span {
+            background: var(--bg);
+            padding: 0 18px;
+            position: relative;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--gray);
+            font-weight: 600;
+        }
+
+    .auth-bottom {
+        text-align: center;
+        color: var(--gray);
+        font-size: 15px;
+        margin: 0;
+    }
+
+    .auth-link-bold {
+        color: var(--ink);
+        text-decoration: none;
+        font-weight: 800;
+        font-family: 'Archivo', sans-serif;
+        text-transform: uppercase;
+        font-size: 14px;
+        letter-spacing: 1px;
+        margin-left: 6px;
+        position: relative;
+        padding-bottom: 2px;
+        border-bottom: 2px solid var(--accent);
+        transition: color 0.2s;
+    }
+
+        .auth-link-bold:hover {
+            color: var(--accent);
+        }
+
+    @@media (max-width: 992px) {
+        .auth-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .auth-visual {
+            padding: 60px 30px;
+            min-height: 350px;
+        }
+
+        .auth-form-wrap {
+            padding: 50px 30px;
+        }
+    }
+</style>
+
+@section Scripts {
+    <script>
+        function togglePwd(inputId, iconId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(iconId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+    </script>
+}

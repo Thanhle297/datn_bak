@@ -1,0 +1,151 @@
+﻿@page
+@model FashionShop.Pages.Admin.DanhMuc.IndexModel
+@{
+    ViewData["Title"] = "Quản lý danh mục";
+    Layout = "/Pages/Admin/_AdminLayout.cshtml";
+}
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0 fw-bold"><i class="fas fa-tags text-danger me-2"></i>Danh sách danh mục</h5>
+        <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#modalThem">
+            <i class="fas fa-plus me-1"></i>Thêm danh mục
+        </button>
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0 align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>STT</th>
+                    <th>Ảnh</th>
+                    <th>Tên danh mục</th>
+                    <th>Mô tả</th>
+                    <th>Số sản phẩm</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (int i = 0; i < Model.DanhMucs.Count; i++)
+                {
+                    var dm = Model.DanhMucs[i];
+                    <tr>
+                        <td>@(i + 1)</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(dm.HinhAnh))
+                            {
+                                <img src="@dm.HinhAnh" style="width:60px;height:60px;object-fit:cover;border-radius:8px" />
+                            }
+                            else
+                            {
+                                <div style="width:60px;height:60px;background:#eee;border-radius:8px;display:flex;align-items:center;justify-content:center">
+                                    <i class="fas fa-image text-muted"></i>
+                                </div>
+                            }
+                        </td>
+                        <td class="fw-bold">@dm.TenDanhMuc</td>
+                        <td>@dm.MoTa</td>
+                        <td><span class="badge bg-secondary">@dm.SanPhams.Count sản phẩm</span></td>
+                        <td>
+                            <button class="btn btn-warning btn-sm" onclick="suaDanhMuc(@dm.Id, '@dm.TenDanhMuc', '@dm.MoTa', '@dm.HinhAnh')" data-bs-toggle="modal" data-bs-target="#modalSua">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <form method="post" asp-page-handler="Xoa" asp-route-id="@dm.Id" class="d-inline"
+                                  onsubmit="return confirm('Bạn có chắc muốn xóa danh mục này?')">
+                                <button type="submit" class="btn btn-danger btn-sm">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@* Modal Thêm *@
+<div class="modal fade" id="modalThem" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Thêm danh mục</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" asp-page-handler="Them" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Tên danh mục</label>
+                        <input type="text" name="tenDanhMuc" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Mô tả</label>
+                        <textarea name="moTa" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Hình ảnh danh mục</label>
+                        <input type="file" name="hinhAnhFile" class="form-control" accept="image/*" />
+                        <small class="text-muted">Khuyến nghị ảnh tỉ lệ 4:5, kích thước 600x750px</small>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-danger">Thêm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@* Modal Sửa *@
+<div class="modal fade" id="modalSua" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Sửa danh mục</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" asp-page-handler="Sua" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <input type="hidden" name="id" id="suaId" />
+                    <input type="hidden" name="hinhAnhCu" id="suaHinhAnhCu" />
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Tên danh mục</label>
+                        <input type="text" name="tenDanhMuc" id="suaTen" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Mô tả</label>
+                        <textarea name="moTa" id="suaMoTa" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Hình ảnh hiện tại</label>
+                        <div id="suaAnhPreview" class="mb-2"></div>
+                        <label class="form-label fw-bold">Đổi ảnh mới (để trống nếu không đổi)</label>
+                        <input type="file" name="hinhAnhFile" class="form-control" accept="image/*" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-warning">Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function suaDanhMuc(id, ten, moTa, hinhAnh) {
+            document.getElementById('suaId').value = id;
+            document.getElementById('suaTen').value = ten;
+            document.getElementById('suaMoTa').value = moTa || '';
+            document.getElementById('suaHinhAnhCu').value = hinhAnh || '';
+
+            var preview = document.getElementById('suaAnhPreview');
+            if (hinhAnh && hinhAnh !== '') {
+                preview.innerHTML = '<img src="' + hinhAnh + '" style="width:120px;height:120px;object-fit:cover;border-radius:8px;border:1px solid #ddd" />';
+            } else {
+                preview.innerHTML = '<div class="text-muted">Chưa có ảnh</div>';
+            }
+        }
+    </script>
+}

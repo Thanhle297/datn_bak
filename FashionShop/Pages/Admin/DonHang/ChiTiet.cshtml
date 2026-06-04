@@ -1,0 +1,528 @@
+﻿@page "{id:int}"
+@model FashionShop.Pages.Admin.DonHang.ChiTietModel
+@using FashionShop.Services
+@{
+    ViewData["Title"] = $"Đơn hàng #FS{Model.DonHang.Id:D6}";
+    Layout = "_AdminLayout";
+    var (icon, color, bgColor) = TrangThaiService.GetStatusUI(Model.DonHang.TrangThai);
+}
+
+<div class="container-fluid p-4">
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <a href="/Admin/DonHang" class="text-muted text-decoration-none mb-2 d-inline-block">
+                <i class="fas fa-arrow-left"></i> Quay lại danh sách
+            </a>
+            <h2 class="mb-0">Đơn hàng #FS@(Model.DonHang.Id.ToString("D6"))</h2>
+            <small class="text-muted">
+                <i class="far fa-clock"></i> @Model.DonHang.NgayDat.ToString("dd/MM/yyyy HH:mm")
+            </small>
+        </div>
+        <div class="d-flex gap-2 align-items-center">
+            <span class="status-badge-big" style="background:@bgColor; color:@color;">
+                <i class="fas @icon"></i> @Model.DonHang.TrangThai
+            </span>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            <i class="fas fa-circle-check"></i> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            <i class="fas fa-circle-exclamation"></i> @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- KHOÁ MỀM 24H WARNING -->
+    @if (Model.HoursRemainingForUndo.HasValue && Model.HoursRemainingForUndo > 0)
+    {
+        <div class="alert alert-warning d-flex align-items-center">
+            <i class="fas fa-clock fa-2x me-3"></i>
+            <div>
+                <strong>Cửa sổ chỉnh sửa</strong>
+                <p class="mb-0">
+                    Đơn này còn <strong>@Math.Round(Model.HoursRemainingForUndo.Value, 1) giờ</strong>
+                    để có thể đảo lại trạng thái. Sau đó sẽ bị khoá vĩnh viễn.
+                </p>
+            </div>
+        </div>
+    }
+
+    @if (Model.IsLocked)
+    {
+        <div class="alert alert-secondary d-flex align-items-center">
+            <i class="fas fa-lock fa-2x me-3"></i>
+            <div>
+                <strong>Đơn đã khoá</strong>
+                <p class="mb-0">Trạng thái này không thể thay đổi nữa.</p>
+            </div>
+        </div>
+    }
+
+    <div class="row">
+        <!-- LEFT: ACTIONS + INFO -->
+        <div class="col-lg-8">
+            <!-- ACTION BUTTONS -->
+            @if (!Model.IsLocked && Model.AllowedNextStates.Any())
+            {
+                <div class="card border-0 shadow-sm mb-3">
+                    <div class="card-body">
+                        <h5 class="mb-3"><i class="fas fa-bolt text-warning"></i> Hành động</h5>
+                        <div class="d-flex flex-wrap gap-2">
+                            @foreach (var nextState in Model.AllowedNextStates)
+                            {
+                                @if (nextState == TrangThaiService.TrangThaiDonHang.DaXacNhan)
+                                {
+                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalXacNhan">
+                                        <i class="fas fa-check"></i> Xác nhận đơn
+                                    </button>
+                                }
+                                else if (nextState == TrangThaiService.TrangThaiDonHang.DangGiao && Model.DonHang.TrangThai != TrangThaiService.TrangThaiDonHang.DaGiao)
+                                {
+                                    <button type="button" class="btn btn-info text-white" data-bs-toggle="modal" data-bs-target="#modalBatDauGiao">
+                                        <i class="fas fa-truck-fast"></i> Bắt đầu giao hàng
+                                    </button>
+                                }
+                                else if (nextState == TrangThaiService.TrangThaiDonHang.DaGiao)
+                                {
+                                    <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalDaGiao">
+                                        <i class="fas fa-box-archive"></i> Đã giao thành công
+                                    </button>
+                                }
+                                else if (nextState == TrangThaiService.TrangThaiDonHang.GiaoThatBai)
+                                {
+                                    <button type="button" class="btn btn-warning text-white" data-bs-toggle="modal" data-bs-target="#modalGiaoThatBai">
+                                        <i class="fas fa-triangle-exclamation"></i> Giao thất bại
+                                    </button>
+                                }
+                                else if (nextState == TrangThaiService.TrangThaiDonHang.Huy)
+                                {
+                                    <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalHuy">
+                                        <i class="fas fa-xmark"></i> Hủy đơn
+                                    </button>
+                                }
+                            }
+
+                            @* Nút Đảo trạng thái — chỉ hiện khi Đã giao + còn trong 24h *@
+                            @if (Model.DonHang.TrangThai == TrangThaiService.TrangThaiDonHang.DaGiao
+                                && Model.HoursRemainingForUndo.HasValue
+                                && Model.HoursRemainingForUndo > 0)
+                            {
+                                <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#modalDaoTrangThai">
+                                    <i class="fas fa-rotate-left"></i> Đảo về "Đang giao"
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <!-- ORDER ITEMS -->
+            <div class="card border-0 shadow-sm mb-3">
+                <div class="card-body">
+                    <h5 class="mb-3"><i class="fas fa-box text-primary"></i> Sản phẩm trong đơn</h5>
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Sản phẩm</th>
+                                    <th class="text-center">Đơn giá</th>
+                                    <th class="text-center">Số lượng</th>
+                                    <th class="text-end">Thành tiền</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var ct in Model.DonHang.ChiTietDonHangs)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center gap-2">
+                                                @if (ct.SanPham?.HinhAnh != null)
+                                                {
+                                                    <img src="@ct.SanPham.HinhAnh" style="width:50px; height:60px; object-fit:cover;" />
+                                                }
+                                                <span>@(ct.SanPham?.TenSanPham ?? "Sản phẩm")</span>
+                                            </div>
+                                        </td>
+                                        <td class="text-center">@ct.DonGia.ToString("N0")₫</td>
+                                        <td class="text-center">@ct.SoLuong</td>
+                                        <td class="text-end fw-bold">@ct.ThanhTien.ToString("N0")₫</td>
+                                    </tr>
+                                }
+                            </tbody>
+                            <tfoot>
+                                <tr class="table-active">
+                                    <th colspan="3" class="text-end">TỔNG CỘNG:</th>
+                                    <th class="text-end text-warning fs-4 fst-italic">
+                                        @Model.DonHang.TongTien.ToString("N0")₫
+                                    </th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TIMELINE LỊCH SỬ -->
+            <div class="card border-0 shadow-sm mb-3">
+                <div class="card-body">
+                    <h5 class="mb-3"><i class="fas fa-timeline text-info"></i> Lịch sử thay đổi</h5>
+                    <div class="timeline-list">
+                        <!-- Item gốc: đặt hàng -->
+                        <div class="timeline-item completed">
+                            <div class="timeline-marker">
+                                <i class="fas fa-cart-shopping"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <div class="timeline-title">Khách hàng đặt đơn</div>
+                                <div class="timeline-meta">
+                                    @Model.DonHang.NgayDat.ToString("dd/MM/yyyy HH:mm")
+                                    · @Model.DonHang.HoTen
+                                </div>
+                            </div>
+                        </div>
+
+                        @foreach (var ls in Model.LichSu)
+                        {
+                            var (lsIcon, lsColor, lsBg) = TrangThaiService.GetStatusUI(ls.TrangThaiMoi);
+                            var isLast = ls == Model.LichSu.LastOrDefault();
+                            <div class="timeline-item @(isLast ? "current" : "completed")">
+                                <div class="timeline-marker" style="background:@lsBg; color:@lsColor;">
+                                    <i class="fas @lsIcon"></i>
+                                </div>
+                                <div class="timeline-content">
+                                    <div class="timeline-title">@ls.TrangThaiMoi</div>
+                                    <div class="timeline-meta">
+                                        @ls.NgayDoi.ToString("dd/MM/yyyy HH:mm")
+                                        @if (!string.IsNullOrEmpty(ls.NguoiThucHien))
+                                        {
+                                            <span>· @ls.NguoiThucHien</span>
+                                        }
+                                    </div>
+                                    @if (!string.IsNullOrEmpty(ls.LyDo))
+                                    {
+                                        <div class="timeline-reason">
+                                            <i class="fas fa-comment-dots"></i> @ls.LyDo
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: CUSTOMER + PAYMENT -->
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm mb-3">
+                <div class="card-body">
+                    <h5 class="mb-3"><i class="fas fa-user text-primary"></i> Khách hàng</h5>
+                    <p class="mb-2"><strong>@Model.DonHang.HoTen</strong></p>
+                    <p class="mb-2 small text-muted"><i class="fas fa-phone"></i> @Model.DonHang.SoDienThoai</p>
+                    @if (!string.IsNullOrEmpty(Model.DonHang.Email))
+                    {
+                        <p class="mb-2 small text-muted"><i class="fas fa-envelope"></i> @Model.DonHang.Email</p>
+                    }
+                    <p class="mb-0 small text-muted"><i class="fas fa-location-dot"></i> @Model.DonHang.DiaChi</p>
+                    @if (!string.IsNullOrEmpty(Model.DonHang.GhiChu))
+                    {
+                        <hr>
+                        <small class="text-muted">Ghi chú:</small>
+                        <p class="mb-0">@Model.DonHang.GhiChu</p>
+                    }
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="mb-3"><i class="fas fa-credit-card text-success"></i> Thanh toán</h5>
+                    <p class="mb-2">
+                        <strong>Phương thức:</strong>
+                        @if (Model.DonHang.PhuongThucThanhToan == "Chuyển khoản")
+                        {
+                            <span class="badge bg-info">Chuyển khoản</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">COD</span>
+                        }
+                    </p>
+                    <p class="mb-0">
+                        <strong>Tổng tiền:</strong>
+                        <span class="text-warning fw-bold fs-5 fst-italic">@Model.DonHang.TongTien.ToString("N0")₫</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══ MODALS ═══ -->
+<!-- Modal Xác nhận đơn -->
+<div class="modal fade" id="modalXacNhan" tabindex="-1">
+    <div class="modal-dialog">
+        <form method="post" asp-page-handler="XacNhan" asp-route-id="@Model.DonHang.Id">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title"><i class="fas fa-check"></i> Xác nhận đơn hàng</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Xác nhận đơn hàng <strong>#FS@(Model.DonHang.Id.ToString("D6"))</strong>?</p>
+                    <ul class="text-muted small">
+                        <li>Khách hàng sẽ nhận thông báo "Đơn đã được xác nhận"</li>
+                        <li>Đơn sẵn sàng để chuyển sang trạng thái giao hàng</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-check"></i> Xác nhận</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Bắt đầu giao -->
+<div class="modal fade" id="modalBatDauGiao" tabindex="-1">
+    <div class="modal-dialog">
+        <form method="post" asp-page-handler="BatDauGiao" asp-route-id="@Model.DonHang.Id">
+            <div class="modal-content">
+                <div class="modal-header bg-info text-white">
+                    <h5 class="modal-title"><i class="fas fa-truck-fast"></i> Bắt đầu giao hàng</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Xác nhận bắt đầu giao đơn <strong>#FS@(Model.DonHang.Id.ToString("D6"))</strong>?</p>
+                    <ul class="text-muted small">
+                        <li>Khách hàng sẽ nhận thông báo "Đơn đang được giao"</li>
+                        <li>Đã giao cho đơn vị vận chuyển</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-info text-white"><i class="fas fa-truck-fast"></i> Bắt đầu giao</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Đã giao -->
+<div class="modal fade" id="modalDaGiao" tabindex="-1">
+    <div class="modal-dialog">
+        <form method="post" asp-page-handler="DaGiao" asp-route-id="@Model.DonHang.Id">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title"><i class="fas fa-box-archive"></i> Đã giao thành công</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-warning">
+                        <i class="fas fa-triangle-exclamation"></i>
+                        <strong>Lưu ý:</strong> Sau 24h, trạng thái này sẽ bị khoá vĩnh viễn và không thể đảo ngược.
+                    </div>
+                    <p>Xác nhận đơn <strong>#FS@(Model.DonHang.Id.ToString("D6"))</strong> đã được giao thành công?</p>
+                    <ul class="text-muted small">
+                        <li>Khách hàng sẽ nhận thông báo "Đơn đã giao"</li>
+                        <li>Khách có thể đánh giá sản phẩm</li>
+                        <li>Khách có thể yêu cầu hoàn đơn trong 7 ngày</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-success"><i class="fas fa-check"></i> Xác nhận đã giao</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Giao thất bại -->
+<div class="modal fade" id="modalGiaoThatBai" tabindex="-1">
+    <div class="modal-dialog">
+        <form method="post" asp-page-handler="GiaoThatBai" asp-route-id="@Model.DonHang.Id">
+            <div class="modal-content">
+                <div class="modal-header bg-warning text-white">
+                    <h5 class="modal-title"><i class="fas fa-triangle-exclamation"></i> Giao hàng thất bại</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Lý do giao thất bại <span class="text-danger">*</span></p>
+                    <textarea name="lyDo" class="form-control mb-2" rows="3" required
+                              placeholder="Vd: Không liên hệ được khách, sai địa chỉ..."></textarea>
+                    <small class="text-muted">Lý do này sẽ được gửi cho khách hàng</small>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-warning text-white"><i class="fas fa-xmark"></i> Xác nhận thất bại</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Hủy đơn -->
+<div class="modal fade" id="modalHuy" tabindex="-1">
+    <div class="modal-dialog">
+        <form method="post" asp-page-handler="Huy" asp-route-id="@Model.DonHang.Id">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title"><i class="fas fa-xmark"></i> Hủy đơn hàng</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i> Tồn kho sẽ được hoàn lại tự động.
+                    </div>
+                    <p>Lý do hủy đơn <span class="text-danger">*</span></p>
+                    <select class="form-select mb-2" onchange="document.getElementsByName('lyDo')[0].value = this.value">
+                        <option value="">— Chọn lý do thường gặp —</option>
+                        <option>Hết hàng, không thể giao</option>
+                        <option>Khách hàng yêu cầu hủy</option>
+                        <option>Thông tin giao hàng không hợp lệ</option>
+                        <option>Khách không phản hồi xác nhận</option>
+                        <option>Khác</option>
+                    </select>
+                    <textarea name="lyDo" class="form-control" rows="3" required
+                              placeholder="Nhập chi tiết lý do hủy đơn..."></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-danger"><i class="fas fa-xmark"></i> Xác nhận hủy đơn</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Đảo trạng thái -->
+<div class="modal fade" id="modalDaoTrangThai" tabindex="-1">
+    <div class="modal-dialog">
+        <form method="post" asp-page-handler="DaoTrangThai" asp-route-id="@Model.DonHang.Id">
+            <div class="modal-content">
+                <div class="modal-header bg-secondary text-white">
+                    <h5 class="modal-title"><i class="fas fa-rotate-left"></i> Đảo trạng thái</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-warning">
+                        <i class="fas fa-triangle-exclamation"></i>
+                        <strong>Hành động đặc biệt!</strong> Đảo đơn từ "Đã giao" về "Đang giao".
+                        Hành động này sẽ được ghi log với lý do của bạn.
+                    </div>
+                    <p>Lý do đảo trạng thái <span class="text-danger">*</span></p>
+                    <textarea name="lyDo" class="form-control" rows="3" required
+                              placeholder="Vd: Đánh dấu nhầm, khách báo chưa nhận hàng..."></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-secondary"><i class="fas fa-rotate-left"></i> Đảo trạng thái</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    /* STATUS BADGE BIG */
+    .status-badge-big {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 22px;
+        font-weight: 800;
+        font-size: 14px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        border-radius: 4px;
+    }
+
+        .status-badge-big i {
+            font-size: 16px;
+        }
+
+    /* TIMELINE */
+    .timeline-list {
+        position: relative;
+        padding-left: 0;
+    }
+
+    .timeline-item {
+        display: flex;
+        gap: 18px;
+        padding-bottom: 22px;
+        position: relative;
+    }
+
+        .timeline-item:not(:last-child)::before {
+            content: '';
+            position: absolute;
+            left: 19px;
+            top: 40px;
+            bottom: 0;
+            width: 2px;
+            background: #e0e0e0;
+        }
+
+    .timeline-marker {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #e3f2fd;
+        color: #1565c0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        flex-shrink: 0;
+        z-index: 1;
+    }
+
+    .timeline-item.current .timeline-marker {
+        box-shadow: 0 0 0 4px rgba(46,125,50,0.15);
+    }
+
+    .timeline-content {
+        flex: 1;
+        padding-top: 8px;
+    }
+
+    .timeline-title {
+        font-weight: 700;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .timeline-meta {
+        font-size: 12px;
+        color: #666;
+        margin-top: 2px;
+    }
+
+    .timeline-reason {
+        margin-top: 8px;
+        padding: 8px 12px;
+        background: #fff8e1;
+        border-left: 3px solid #f9a825;
+        font-size: 13px;
+        color: #555;
+        border-radius: 2px;
+    }
+
+        .timeline-reason i {
+            color: #f9a825;
+            margin-right: 6px;
+        }
+</style>

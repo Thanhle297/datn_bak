@@ -1,0 +1,496 @@
+﻿@page "{id:int}"
+@model FashionShop.Pages.Admin.HoanDon.ChiTietModel
+@using FashionShop.Services
+@{
+    ViewData["Title"] = $"Yêu cầu hoàn đơn #HD{Model.YeuCau.Id:D5}";
+    Layout = "_AdminLayout";
+    var imgs = string.IsNullOrEmpty(Model.YeuCau.HinhAnh) ? new string[0] : Model.YeuCau.HinhAnh.Split(';', StringSplitOptions.RemoveEmptyEntries);
+    var (icon, color, bgColor) = TrangThaiService.GetHoanDonStatusUI(Model.YeuCau.TrangThai);
+}
+
+<div class="container-fluid p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <a href="/Admin/HoanDon" class="text-muted text-decoration-none mb-2 d-inline-block">
+                <i class="fas fa-arrow-left"></i> Quay lại danh sách
+            </a>
+            <h2 class="mb-0">Yêu cầu hoàn đơn #HD@(Model.YeuCau.Id.ToString("D5"))</h2>
+            <small class="text-muted">
+                <i class="far fa-clock"></i> @Model.YeuCau.NgayTao.ToString("dd/MM/yyyy HH:mm")
+            </small>
+        </div>
+        <span class="status-badge-big" style="background:@bgColor; color:@color;">
+            <i class="fas @icon"></i> @Model.YeuCau.TrangThai
+        </span>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            <i class="fas fa-circle-check"></i> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            <i class="fas fa-circle-exclamation"></i> @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-lg-8">
+            <!-- ACTIONS -->
+            @if (Model.AllowedNextStates.Any())
+            {
+                <div class="card border-0 shadow-sm mb-3">
+                    <div class="card-body">
+                        <h5 class="mb-3"><i class="fas fa-bolt text-warning"></i> Hành động</h5>
+                        <div class="d-flex flex-wrap gap-2">
+                            @foreach (var next in Model.AllowedNextStates)
+                            {
+                                @if (next == "Đã duyệt")
+                                {
+                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalDuyet">
+                                        <i class="fas fa-circle-check"></i> Duyệt yêu cầu
+                                    </button>
+                                }
+                                else if (next == "Đã nhận hàng")
+                                {
+                                    <button type="button" class="btn btn-info text-white" data-bs-toggle="modal" data-bs-target="#modalNhanHang">
+                                        <i class="fas fa-box-archive"></i> Đã nhận hàng từ khách
+                                    </button>
+                                }
+                                else if (next == "Đã hoàn tiền")
+                                {
+                                    <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalHoanTien">
+                                        <i class="fas fa-money-bill-transfer"></i> Xác nhận hoàn tiền
+                                    </button>
+                                }
+                                else if (next == "Từ chối")
+                                {
+                                    <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalTuChoi">
+                                        <i class="fas fa-circle-xmark"></i> Từ chối
+                                    </button>
+                                }
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <!-- LÝ DO + MÔ TẢ -->
+            <div class="card border-0 shadow-sm mb-3">
+                <div class="card-body">
+                    <h5 class="mb-3"><i class="fas fa-comment-dots text-primary"></i> Lý do hoàn đơn</h5>
+
+                    <div class="alert alert-warning">
+                        <strong>@Model.YeuCau.LyDoChinh</strong>
+                    </div>
+
+                    <h6 class="mb-2 text-muted">Mô tả chi tiết:</h6>
+                    <div class="p-3 bg-light rounded mb-3" style="white-space: pre-wrap; font-style: italic">
+                        "@Model.YeuCau.MoTaChiTiet"
+                    </div>
+
+                    @if (imgs.Any())
+                    {
+                        <h6 class="mb-2 text-muted">Ảnh minh chứng (@imgs.Length):</h6>
+                        <div class="d-flex gap-2 flex-wrap">
+                            @foreach (var img in imgs)
+                            {
+                                <a href="@img" target="_blank">
+                                    <img src="@img" style="width:130px; height:130px; object-fit:cover; border:1px solid #ddd" />
+                                </a>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- HƯỚNG DẪN GỬI HÀNG -->
+            @if (!string.IsNullOrEmpty(Model.YeuCau.HuongDanGuiHang))
+            {
+                <div class="card border-info shadow-sm mb-3">
+                    <div class="card-body">
+                        <h5 class="mb-3"><i class="fas fa-truck text-info"></i> Hướng dẫn gửi hàng đã gửi khách</h5>
+                        <div class="p-3 bg-light rounded" style="white-space: pre-wrap">
+                            @Model.YeuCau.HuongDanGuiHang
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <!-- PHẢN HỒI/GHI CHÚ ADMIN -->
+            @if (!string.IsNullOrEmpty(Model.YeuCau.PhanHoiAdmin))
+            {
+                <div class="card border-success shadow-sm mb-3">
+                    <div class="card-body">
+                        <h5 class="mb-3">
+                            <i class="fas fa-reply text-success"></i>
+                            @(Model.YeuCau.TrangThai == "Từ chối" ? "Lý do từ chối" : "Ghi chú xử lý")
+                        </h5>
+                        <div class="p-3 bg-light rounded" style="white-space: pre-wrap">
+                            @Model.YeuCau.PhanHoiAdmin
+                        </div>
+                        @if (Model.YeuCau.NgayXuLy.HasValue)
+                        {
+                            <small class="text-muted">
+                                <i class="far fa-clock"></i> Xử lý lúc: @Model.YeuCau.NgayXuLy.Value.ToString("dd/MM/yyyy HH:mm")
+                            </small>
+                        }
+                    </div>
+                </div>
+            }
+
+            <!-- TIMELINE -->
+            <div class="card border-0 shadow-sm mb-3">
+                <div class="card-body">
+                    <h5 class="mb-3"><i class="fas fa-timeline text-info"></i> Lịch sử xử lý</h5>
+                    <div class="timeline-list">
+                        @foreach (var ls in Model.LichSu)
+                        {
+                            var (lsIcon, lsColor, lsBg) = TrangThaiService.GetHoanDonStatusUI(ls.TrangThaiMoi);
+                            var isLast = ls == Model.LichSu.LastOrDefault();
+                            <div class="timeline-item @(isLast ? "current" : "completed")">
+                                <div class="timeline-marker" style="background:@lsBg; color:@lsColor;">
+                                    <i class="fas @lsIcon"></i>
+                                </div>
+                                <div class="timeline-content">
+                                    <div class="timeline-title">@ls.TrangThaiMoi</div>
+                                    <div class="timeline-meta">
+                                        @ls.NgayDoi.ToString("dd/MM/yyyy HH:mm")
+                                        @if (!string.IsNullOrEmpty(ls.NguoiThucHien))
+                                        {
+                                            <span>· @ls.NguoiThucHien</span>
+                                        }
+                                    </div>
+                                    @if (!string.IsNullOrEmpty(ls.LyDo))
+                                    {
+                                        <div class="timeline-reason">
+                                            <i class="fas fa-comment-dots"></i> @ls.LyDo
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            @if (Model.YeuCau.DonHang != null)
+            {
+                var dh = Model.YeuCau.DonHang;
+                <div class="card border-0 shadow-sm mb-3">
+                    <div class="card-body">
+                        <h5 class="mb-3"><i class="fas fa-box text-primary"></i> Đơn hàng</h5>
+                        <div class="mb-3">
+                            <a href="/Admin/DonHang/ChiTiet/@dh.Id" class="text-decoration-none fw-bold fs-5">
+                                #FS@(dh.Id.ToString("D6")) <i class="fas fa-external-link-alt small"></i>
+                            </a>
+                        </div>
+                        <p class="mb-1 small"><strong>Ngày đặt:</strong> @dh.NgayDat.ToString("dd/MM/yyyy")</p>
+                        <p class="mb-1 small"><strong>Trạng thái đơn:</strong> <span class="badge bg-secondary">@dh.TrangThai</span></p>
+                        <p class="mb-1 small"><strong>Thanh toán:</strong> @dh.PhuongThucThanhToan</p>
+                        <p class="mb-0"><strong>Tổng tiền:</strong> <span class="text-warning fw-bold fs-5">@dh.TongTien.ToString("N0")₫</span></p>
+
+                        <hr>
+
+                        <h6 class="text-muted mb-2">Sản phẩm:</h6>
+                        @foreach (var ct in dh.ChiTietDonHangs)
+                        {
+                            <div class="d-flex gap-2 mb-2 align-items-center">
+                                @if (ct.SanPham?.HinhAnh != null)
+                                {
+                                    <img src="@ct.SanPham.HinhAnh" style="width:40px; height:48px; object-fit:cover" />
+                                }
+                                <div class="flex-grow-1 small">
+                                    <div>@(ct.SanPham?.TenSanPham)</div>
+                                    <div class="text-muted">SL: @ct.SoLuong × @ct.DonGia.ToString("N0")₫</div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm mb-3">
+                    <div class="card-body">
+                        <h5 class="mb-3"><i class="fas fa-user text-info"></i> Khách hàng</h5>
+                        <p class="mb-2"><strong>@dh.HoTen</strong></p>
+                        <p class="mb-2 small"><i class="fas fa-phone"></i> @dh.SoDienThoai</p>
+                        @if (!string.IsNullOrEmpty(dh.Email))
+                        {
+                            <p class="mb-2 small"><i class="fas fa-envelope"></i> @dh.Email</p>
+                        }
+                        <p class="mb-0 small"><i class="fas fa-location-dot"></i> @dh.DiaChi</p>
+                    </div>
+                </div>
+            }
+
+            <!-- THÔNG TIN HOÀN TIỀN -->
+            <div class="card border-success shadow-sm">
+                <div class="card-body">
+                    <h5 class="mb-3"><i class="fas fa-building-columns text-success"></i> Tài khoản hoàn tiền</h5>
+                    <p class="mb-2"><strong>STK:</strong> <code class="fs-6">@Model.YeuCau.SoTaiKhoan</code></p>
+                    <p class="mb-2"><strong>Chủ TK:</strong> @Model.YeuCau.ChuTaiKhoan</p>
+                    <p class="mb-0"><strong>Ngân hàng:</strong> @Model.YeuCau.NganHang</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══ MODALS ═══ -->
+<!-- Modal Duyệt -->
+<div class="modal fade" id="modalDuyet" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <form method="post" asp-page-handler="Duyet" asp-route-id="@Model.YeuCau.Id">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title"><i class="fas fa-circle-check"></i> Duyệt yêu cầu hoàn đơn</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i>
+                        Sau khi duyệt, khách sẽ nhận hướng dẫn gửi hàng về shop
+                    </div>
+
+                    <label class="form-label fw-bold">Hướng dẫn gửi hàng cho khách <span class="text-danger">*</span></label>
+                    <textarea name="huongDan" class="form-control" rows="6" required
+                              placeholder="Vd: Vui lòng đóng gói sản phẩm cẩn thận, đảm bảo còn nguyên tem mác.
+
+                    Gửi về địa chỉ:
+                    - Số 123 Đường ABC, Quận XYZ, TP.HCM
+                    - Người nhận: Shop FashionShop
+                    - SĐT: 0901 234 567
+
+                    Thời hạn gửi: 7 ngày làm việc kể từ hôm nay
+                    Khi gửi xong vui lòng phản hồi lại mã vận đơn cho shop."></textarea>
+                    <small class="text-muted">Khách sẽ thấy hướng dẫn này trong trang yêu cầu của họ</small>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-check"></i> Duyệt và gửi hướng dẫn</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Nhận hàng -->
+<div class="modal fade" id="modalNhanHang" tabindex="-1">
+    <div class="modal-dialog">
+        <form method="post" asp-page-handler="NhanHang" asp-route-id="@Model.YeuCau.Id">
+            <div class="modal-content">
+                <div class="modal-header bg-info text-white">
+                    <h5 class="modal-title"><i class="fas fa-box-archive"></i> Đã nhận hàng từ khách</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-warning">
+                        <i class="fas fa-triangle-exclamation"></i>
+                        Vui lòng kiểm tra hàng trước khi xác nhận:
+                        <ul class="mb-0 mt-2">
+                            <li>Hàng đầy đủ, không hư hỏng</li>
+                            <li>Sản phẩm đúng với mô tả ban đầu</li>
+                            <li>Có thể tái nhập kho</li>
+                        </ul>
+                    </div>
+
+                    <label class="form-label fw-bold">Ghi chú kiểm hàng (tuỳ chọn)</label>
+                    <textarea name="ghiChu" class="form-control" rows="3"
+                              placeholder="Vd: Hàng nguyên tem, mới 100%, có thể tái nhập kho"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-info text-white"><i class="fas fa-check"></i> Xác nhận đã nhận hàng</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Hoàn tiền -->
+<div class="modal fade" id="modalHoanTien" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <form method="post" asp-page-handler="HoanTien" asp-route-id="@Model.YeuCau.Id">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title"><i class="fas fa-money-bill-transfer"></i> Xác nhận hoàn tiền</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    @if (Model.YeuCau.DonHang != null)
+                    {
+                        <div class="alert alert-success">
+                            <strong>Thông tin chuyển khoản:</strong>
+                            <ul class="mb-0 mt-2">
+                                <li>Số tiền: <strong class="text-warning fs-5">@Model.YeuCau.DonHang.TongTien.ToString("N0")₫</strong></li>
+                                <li>STK: <code>@Model.YeuCau.SoTaiKhoan</code></li>
+                                <li>Chủ TK: <strong>@Model.YeuCau.ChuTaiKhoan</strong></li>
+                                <li>Ngân hàng: <strong>@Model.YeuCau.NganHang</strong></li>
+                            </ul>
+                        </div>
+                    }
+
+                    <div class="alert alert-warning">
+                        <i class="fas fa-triangle-exclamation"></i>
+                        Sau khi xác nhận:
+                        <ul class="mb-0 mt-2">
+                            <li>Tồn kho được hoàn lại</li>
+                            <li>Trạng thái đơn → "Đã hoàn tiền"</li>
+                            <li>Khách nhận thông báo</li>
+                        </ul>
+                    </div>
+
+                    <label class="form-label fw-bold">Ghi chú hoàn tiền <span class="text-danger">*</span></label>
+                    <textarea name="ghiChu" class="form-control" rows="3" required
+                              placeholder="Vd: Đã chuyển khoản qua MB Bank vào 14:30 ngày 22/05/2026. Mã giao dịch: ABC123"></textarea>
+                    <div class="form-check mt-2">
+                        <input type="checkbox" class="form-check-input" id="confirmCheck" required>
+                        <label class="form-check-label" for="confirmCheck">
+                            Tôi đã chuyển khoản thành công cho khách
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-success"><i class="fas fa-check"></i> Xác nhận đã hoàn tiền</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Từ chối -->
+<div class="modal fade" id="modalTuChoi" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <form method="post" asp-page-handler="TuChoi" asp-route-id="@Model.YeuCau.Id">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title"><i class="fas fa-circle-xmark"></i> Từ chối yêu cầu hoàn đơn</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-warning">
+                        <i class="fas fa-info-circle"></i>
+                        Sau khi từ chối, đơn hàng sẽ về trạng thái <strong>"Hoàn thành"</strong>
+                    </div>
+
+                    <label class="form-label fw-bold">Lý do từ chối <span class="text-danger">*</span></label>
+                    <select class="form-select mb-2" onchange="document.getElementsByName('lyDo')[0].value = this.value">
+                        <option value="">— Chọn lý do thường gặp —</option>
+                        <option>Sản phẩm đã quá thời hạn đổi trả</option>
+                        <option>Sản phẩm có dấu hiệu đã sử dụng nhiều</option>
+                        <option>Sản phẩm thiếu tem mác/hộp</option>
+                        <option>Lý do không thuộc chính sách đổi trả</option>
+                        <option>Hàng đã quá cũ, không thể tái sử dụng</option>
+                        <option>Khách không cung cấp đủ thông tin</option>
+                        <option>Khác</option>
+                    </select>
+
+                    <textarea name="lyDo" class="form-control" rows="4" required
+                              placeholder="Vui lòng giải thích chi tiết lý do từ chối để khách hiểu..."></textarea>
+                    <small class="text-muted">Khách sẽ thấy nội dung này trong trang yêu cầu của họ</small>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-danger"><i class="fas fa-xmark"></i> Xác nhận từ chối</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    .status-badge-big {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 22px;
+        font-weight: 800;
+        font-size: 14px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+    }
+
+        .status-badge-big i {
+            font-size: 16px;
+        }
+
+    .timeline-list {
+        position: relative;
+        padding-left: 0;
+    }
+
+    .timeline-item {
+        display: flex;
+        gap: 18px;
+        padding-bottom: 22px;
+        position: relative;
+    }
+
+        .timeline-item:not(:last-child)::before {
+            content: '';
+            position: absolute;
+            left: 19px;
+            top: 40px;
+            bottom: 0;
+            width: 2px;
+            background: #e0e0e0;
+        }
+
+    .timeline-marker {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #e3f2fd;
+        color: #1565c0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        flex-shrink: 0;
+        z-index: 1;
+    }
+
+    .timeline-item.current .timeline-marker {
+        box-shadow: 0 0 0 4px rgba(46,125,50,0.15);
+    }
+
+    .timeline-content {
+        flex: 1;
+        padding-top: 8px;
+    }
+
+    .timeline-title {
+        font-weight: 700;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .timeline-meta {
+        font-size: 12px;
+        color: #666;
+        margin-top: 2px;
+    }
+
+    .timeline-reason {
+        margin-top: 8px;
+        padding: 8px 12px;
+        background: #fff8e1;
+        border-left: 3px solid #f9a825;
+        font-size: 13px;
+        color: #555;
+    }
+
+        .timeline-reason i {
+            color: #f9a825;
+            margin-right: 6px;
+        }
+</style>

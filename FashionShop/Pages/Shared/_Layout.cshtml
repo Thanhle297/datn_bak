@@ -1,0 +1,2195 @@
+﻿@using FashionShop.Data
+@using Microsoft.EntityFrameworkCore
+@inject FashionShopContext DbContext
+@inject FashionShop.Services.GioHangService CartService
+@inject FashionShop.Services.ThongBaoService NotificationService
+@inject Microsoft.AspNetCore.Identity.SignInManager<Microsoft.AspNetCore.Identity.IdentityUser> SignInManager
+@inject Microsoft.AspNetCore.Identity.UserManager<Microsoft.AspNetCore.Identity.IdentityUser> UserManager
+
+@{
+    var menuCategories = await DbContext.DanhMucs
+        .OrderBy(d => d.Id)
+        .ToListAsync();
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · P&amp;B STORE</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+            :root {
+                --bg: #ffffff;
+                --ink: #0a0a0a;
+                --ink-soft: #1a1a1a;
+                --accent: #ff4d00;
+                --gray: #767676;
+                --gray-light: #f5f5f5;
+                --gray-mid: #e5e5e5;
+            }
+
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            html, body {
+                background: var(--bg);
+                color: var(--ink);
+                font-family: 'Inter', sans-serif;
+                font-weight: 400;
+                line-height: 1.6;
+                -webkit-font-smoothing: antialiased;
+            }
+
+            .display {
+                font-family: 'Archivo', sans-serif;
+                font-weight: 900;
+                text-transform: uppercase;
+                letter-spacing: -0.02em;
+            }
+
+            .display-italic {
+                font-family: 'Archivo', sans-serif;
+                font-weight: 900;
+                font-style: italic;
+                text-transform: uppercase;
+                letter-spacing: -0.02em;
+            }
+
+            /* ═══ TOP TICKER ═══ */
+            .ticker-bar {
+                background: var(--ink);
+                color: var(--bg);
+                padding: 10px 0;
+                font-size: 12px;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                font-weight: 600;
+                overflow: hidden;
+            }
+
+            .ticker-track {
+                display: flex;
+                gap: 50px;
+                animation: scrollX 25s linear infinite;
+                white-space: nowrap;
+            }
+
+                .ticker-track span {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 50px;
+                }
+
+                .ticker-track i {
+                    color: var(--accent);
+                }
+
+            @@keyframes scrollX {
+                from {
+                    transform: translateX(0);
+                }
+
+                to {
+                    transform: translateX(-50%);
+                }
+            }
+
+            /* ═══ NAV ═══ */
+            .main-nav {
+                background: var(--bg);
+                border-bottom: 1px solid var(--gray-mid);
+                position: sticky;
+                top: 0;
+                z-index: 100;
+                padding: 18px 0;
+            }
+
+            .nav-container {
+                max-width: 1600px;
+                margin: 0 auto;
+                padding: 0 40px;
+                display: grid;
+                grid-template-columns: auto 1fr auto;
+                align-items: center;
+                gap: 60px;
+            }
+
+            .logo {
+                font-family: 'Archivo', sans-serif;
+                font-weight: 900;
+                font-style: italic;
+                font-size: 26px;
+                color: var(--ink);
+                text-decoration: none;
+                letter-spacing: -0.5px;
+                text-transform: uppercase;
+                transition: color 0.2s;
+                display: flex;
+                align-items: baseline;
+                gap: 6px;
+            }
+
+                .logo:hover {
+                    color: var(--accent);
+                }
+
+            .logo-dot {
+                width: 8px;
+                height: 8px;
+                background: var(--accent);
+                border-radius: 50%;
+                display: inline-block;
+            }
+
+            .nav-menu {
+                display: flex;
+                justify-content: center;
+                gap: 40px;
+                list-style: none;
+            }
+
+                .nav-menu a {
+                    color: var(--ink);
+                    text-decoration: none;
+                    font-size: 13px;
+                    font-weight: 600;
+                    text-transform: uppercase;
+                    letter-spacing: 1.5px;
+                    position: relative;
+                    padding: 6px 0;
+                    transition: color 0.2s;
+                }
+
+                .nav-menu .has-dropdown {
+                    position: relative;
+                }
+
+            .dropdown-arrow {
+                font-size: 9px !important;
+                margin-left: 4px;
+                transition: transform 0.3s;
+            }
+
+            .has-dropdown:hover .dropdown-arrow {
+                transform: rotate(180deg);
+            }
+
+            .dropdown-menu-custom {
+                position: absolute;
+                top: 100%;
+                left: 50%;
+                transform: translateX(-50%) translateY(10px);
+                background: white;
+                min-width: 200px;
+                padding: 12px 0;
+                box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s cubic-bezier(0.65, 0, 0.35, 1);
+                z-index: 100;
+                border-top: 3px solid var(--accent);
+            }
+
+            .has-dropdown:hover .dropdown-menu-custom {
+                opacity: 1;
+                visibility: visible;
+                transform: translateX(-50%) translateY(8px);
+            }
+
+            .dropdown-menu-custom a {
+                display: block;
+                padding: 12px 24px !important;
+                color: var(--ink) !important;
+                text-decoration: none;
+                font-size: 13px !important;
+                font-weight: 600 !important;
+                letter-spacing: 1px !important;
+                text-transform: uppercase;
+                transition: all 0.2s;
+                border-left: 3px solid transparent;
+            }
+
+                .dropdown-menu-custom a::after {
+                    display: none !important;
+                }
+
+                .dropdown-menu-custom a:hover {
+                    background: var(--gray-light);
+                    color: var(--accent) !important;
+                    border-left-color: var(--accent);
+                    padding-left: 30px !important;
+                }
+
+            .nav-menu a::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                height: 2px;
+                background: var(--accent);
+                transform: scaleX(0);
+                transition: transform 0.3s cubic-bezier(0.65, 0, 0.35, 1);
+                transform-origin: right;
+            }
+
+            .nav-menu a:hover {
+                color: var(--accent);
+            }
+
+                .nav-menu a:hover::after {
+                    transform: scaleX(1);
+                    transform-origin: left;
+                }
+
+            .nav-icons {
+                display: flex;
+                gap: 24px;
+                align-items: center;
+            }
+
+                .nav-icons a {
+                    color: var(--ink);
+                    font-size: 18px;
+                    text-decoration: none;
+                    position: relative;
+                    transition: color 0.2s, transform 0.2s;
+                }
+
+                    .nav-icons a:hover {
+                        color: var(--accent);
+                        transform: scale(1.1);
+                    }
+
+            .cart-count {
+                position: absolute;
+                top: -8px;
+                right: -10px;
+                background: var(--accent);
+                color: white;
+                font-size: 10px;
+                font-weight: 800;
+                padding: 2px 5px;
+                border-radius: 10px;
+                min-width: 18px;
+                text-align: center;
+            }
+
+            /* ═══ USER DROPDOWN ═══ */
+            .user-dropdown {
+                position: relative;
+            }
+
+            .user-icon {
+                display: flex !important;
+                align-items: center;
+            }
+
+            .user-avatar {
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                background: var(--accent);
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-family: 'Archivo', sans-serif;
+                font-weight: 900;
+                font-size: 14px;
+                transition: transform 0.2s;
+            }
+
+            .user-dropdown:hover .user-avatar {
+                transform: scale(1.08);
+            }
+
+            .user-menu {
+                position: absolute;
+                top: calc(100% + 16px);
+                right: 0;
+                background: white;
+                min-width: 240px;
+                padding: 12px 0;
+                box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(8px);
+                transition: all 0.25s cubic-bezier(0.65, 0, 0.35, 1);
+                z-index: 200;
+                border-top: 3px solid var(--accent);
+            }
+
+            .user-dropdown:hover .user-menu {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+
+            .user-info {
+                padding: 12px 20px 16px;
+                border-bottom: 1px solid var(--gray-mid);
+                margin-bottom: 8px;
+            }
+
+            .user-greeting {
+                font-size: 11px;
+                color: var(--gray);
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                margin-bottom: 4px;
+                font-weight: 600;
+            }
+
+            .user-name {
+                font-family: 'Archivo', sans-serif;
+                font-weight: 900;
+                font-size: 16px;
+                color: var(--ink);
+                text-transform: uppercase;
+                letter-spacing: -0.5px;
+                margin-bottom: 4px;
+            }
+
+            .user-email {
+                font-size: 12px;
+                color: var(--gray);
+                word-break: break-all;
+            }
+
+            .user-menu a, .user-menu button {
+                display: flex !important;
+                align-items: center;
+                gap: 12px;
+                padding: 11px 20px !important;
+                color: var(--ink) !important;
+                text-decoration: none;
+                font-size: 13px !important;
+                font-weight: 600 !important;
+                border: none;
+                background: transparent;
+                width: 100%;
+                text-align: left;
+                cursor: pointer;
+                transition: all 0.2s;
+                letter-spacing: 0.5px !important;
+                text-transform: none !important;
+            }
+
+                .user-menu a::after,
+                .user-menu button::after {
+                    display: none !important;
+                }
+
+                .user-menu a:hover, .user-menu button:hover {
+                    background: var(--gray-light);
+                    color: var(--accent) !important;
+                    padding-left: 26px !important;
+                }
+
+            .user-menu i {
+                width: 16px;
+                font-size: 13px !important;
+                color: var(--gray);
+            }
+
+            .user-menu a:hover i, .user-menu button:hover i {
+                color: var(--accent);
+            }
+
+            .logout-form {
+                margin: 8px 0 0;
+                border-top: 1px solid var(--gray-mid);
+                padding-top: 8px;
+            }
+
+                .logout-form button {
+                    color: #d63b1a !important;
+                }
+
+            /* ═══ FOOTER ═══ */
+            .main-footer {
+                background: var(--ink);
+                color: var(--bg);
+                padding: 100px 40px 30px;
+                margin-top: 120px;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .footer-top {
+                max-width: 1600px;
+                margin: 0 auto 80px;
+                padding-bottom: 80px;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+                display: grid;
+                grid-template-columns: 1.5fr 1fr;
+                gap: 60px;
+                align-items: end;
+            }
+
+            .footer-headline {
+                font-family: 'Archivo', sans-serif;
+                font-weight: 900;
+                font-style: italic;
+                font-size: clamp(48px, 6vw, 96px);
+                line-height: 0.95;
+                letter-spacing: -2px;
+                text-transform: uppercase;
+            }
+
+                .footer-headline span {
+                    color: var(--accent);
+                }
+
+            .newsletter-box label {
+                font-size: 12px;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                color: rgba(255,255,255,0.6);
+                margin-bottom: 15px;
+                display: block;
+                font-weight: 600;
+            }
+
+            .newsletter-input {
+                display: flex;
+                border: 1px solid rgba(255,255,255,0.2);
+                background: transparent;
+            }
+
+                .newsletter-input input {
+                    flex: 1;
+                    background: transparent;
+                    border: none;
+                    outline: none;
+                    padding: 16px 20px;
+                    color: white;
+                    font-family: 'Inter', sans-serif;
+                    font-size: 14px;
+                }
+
+                    .newsletter-input input::placeholder {
+                        color: rgba(255,255,255,0.4);
+                    }
+
+                .newsletter-input button {
+                    background: var(--accent);
+                    color: white;
+                    border: none;
+                    padding: 0 30px;
+                    font-family: 'Archivo', sans-serif;
+                    font-weight: 800;
+                    font-size: 13px;
+                    letter-spacing: 1px;
+                    text-transform: uppercase;
+                    cursor: pointer;
+                    transition: background 0.2s;
+                }
+
+                    .newsletter-input button:hover {
+                        background: white;
+                        color: var(--accent);
+                    }
+
+            .footer-grid {
+                max-width: 1600px;
+                margin: 0 auto;
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 40px;
+            }
+
+            .footer-col h5 {
+                font-family: 'Archivo', sans-serif;
+                font-weight: 800;
+                font-size: 14px;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                color: var(--accent);
+                margin-bottom: 22px;
+            }
+
+            .footer-col a {
+                display: block;
+                color: rgba(255,255,255,0.7);
+                text-decoration: none;
+                padding: 6px 0;
+                font-size: 14px;
+                transition: color 0.2s, transform 0.2s;
+            }
+
+                .footer-col a:hover {
+                    color: white;
+                    transform: translateX(5px);
+                }
+
+            .social-links {
+                display: flex;
+                gap: 14px;
+                margin-top: 8px;
+            }
+
+                .social-links a {
+                    width: 40px;
+                    height: 40px;
+                    border: 1px solid rgba(255,255,255,0.2);
+                    display: flex !important;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 15px;
+                    transition: all 0.2s;
+                    padding: 0 !important;
+                }
+
+                    .social-links a:hover {
+                        background: var(--accent);
+                        border-color: var(--accent);
+                        transform: translateY(-3px) !important;
+                    }
+
+            .footer-bottom {
+                max-width: 1600px;
+                margin: 60px auto 0;
+                padding-top: 30px;
+                border-top: 1px solid rgba(255,255,255,0.08);
+                display: flex;
+                justify-content: space-between;
+                font-size: 12px;
+                color: rgba(255,255,255,0.4);
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                font-weight: 500;
+            }
+
+            .footer-watermark {
+                position: absolute;
+                bottom: -30px;
+                left: 50%;
+                transform: translateX(-50%);
+                font-family: 'Archivo', sans-serif;
+                font-weight: 900;
+                font-style: italic;
+                font-size: clamp(100px, 20vw, 300px);
+                color: rgba(255,255,255,0.03);
+                white-space: nowrap;
+                pointer-events: none;
+                letter-spacing: -5px;
+                text-transform: uppercase;
+            }
+
+            /* ═══ ANIMATIONS ═══ */
+            @@keyframes fadeUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(40px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .reveal {
+                opacity: 0;
+                animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            }
+
+            /* ═══ NOTIFICATION DROPDOWN ═══ */
+            .notification-dropdown {
+                position: relative;
+                display: inline-block;
+            }
+
+            .notification-icon {
+                position: relative;
+                color: var(--ink);
+                text-decoration: none;
+                font-size: 18px;
+                padding: 8px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+                .notification-icon:hover {
+                    color: var(--accent);
+                }
+
+            .notif-count {
+                position: absolute;
+                top: -2px;
+                right: 0;
+                background: var(--accent);
+                color: white;
+                font-size: 10px;
+                font-weight: 800;
+                min-width: 18px;
+                height: 18px;
+                border-radius: 9px;
+                padding: 0 5px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-family: 'Archivo', sans-serif;
+            }
+
+            .notification-menu {
+                position: absolute;
+                top: calc(100% + 10px);
+                right: 0;
+                width: 380px;
+                background: white;
+                border: 1px solid var(--gray-mid);
+                box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+                z-index: 1000;
+                display: none;
+                max-height: 500px;
+                overflow: hidden;
+                flex-direction: column;
+            }
+
+                .notification-menu.active {
+                    display: flex;
+                }
+
+            .notif-header {
+                padding: 16px 20px;
+                border-bottom: 1px solid var(--gray-mid);
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                background: var(--gray-light);
+            }
+
+                .notif-header strong {
+                    font-family: 'Archivo', sans-serif;
+                    font-weight: 900;
+                    font-size: 14px;
+                    letter-spacing: 1px;
+                    text-transform: uppercase;
+                }
+
+            .notif-mark-all {
+                background: transparent;
+                border: none;
+                color: var(--accent);
+                font-size: 12px;
+                font-weight: 600;
+                cursor: pointer;
+                padding: 0;
+            }
+
+                .notif-mark-all:hover {
+                    text-decoration: underline;
+                }
+
+            .notif-empty {
+                padding: 40px 20px;
+                text-align: center;
+                color: var(--gray);
+            }
+
+                .notif-empty i {
+                    font-size: 40px;
+                    margin-bottom: 10px;
+                    color: var(--gray-mid);
+                }
+
+                .notif-empty p {
+                    margin: 0;
+                    font-size: 13px;
+                }
+
+            .notif-list {
+                overflow-y: auto;
+                flex: 1;
+            }
+
+            .notif-item {
+                display: flex;
+                gap: 12px;
+                padding: 14px 18px;
+                text-decoration: none;
+                color: var(--ink);
+                border-bottom: 1px solid var(--gray-mid);
+                transition: background 0.15s;
+                position: relative;
+                align-items: flex-start;
+            }
+
+                .notif-item:last-child {
+                    border-bottom: none;
+                }
+
+                .notif-item:hover {
+                    background: var(--gray-light);
+                }
+
+                .notif-item.unread {
+                    background: #fff5f0;
+                }
+
+            .notif-icon-wrap {
+                width: 38px;
+                height: 38px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                font-size: 15px;
+            }
+
+            .notif-content {
+                flex: 1;
+                min-width: 0;
+            }
+
+            .notif-title {
+                font-weight: 700;
+                font-size: 13px;
+                margin-bottom: 4px;
+                line-height: 1.3;
+            }
+
+            .notif-desc {
+                font-size: 12px;
+                color: var(--gray);
+                line-height: 1.4;
+                margin-bottom: 6px;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+
+            .notif-time {
+                font-size: 11px;
+                color: var(--gray);
+            }
+
+            .notif-dot {
+                width: 8px;
+                height: 8px;
+                background: var(--accent);
+                border-radius: 50%;
+                flex-shrink: 0;
+                margin-top: 6px;
+            }
+
+            .notif-view-all {
+                display: block;
+                padding: 12px 20px;
+                text-align: center;
+                background: var(--ink);
+                color: white !important;
+                text-decoration: none;
+                font-family: 'Archivo', sans-serif;
+                font-weight: 800;
+                font-size: 12px;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                transition: all 0.2s;
+            }
+
+                .notif-view-all:hover {
+                    background: var(--accent);
+                }
+
+                .notif-view-all i {
+                    margin-left: 6px;
+                    font-size: 10px;
+                }
+
+            /* ═══ CONTACT BAR ═══ */
+            .footer-contact-bar {
+                max-width: 1600px;
+                margin: 0 auto 60px;
+                padding: 50px 0;
+                border-top: 1px solid rgba(255,255,255,0.1);
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 40px;
+            }
+
+            .contact-item {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+            }
+
+            .contact-icon {
+                width: 50px;
+                height: 50px;
+                background: rgba(255,77,0,0.15);
+                border: 1px solid rgba(255,77,0,0.3);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: var(--accent);
+                font-size: 18px;
+                flex-shrink: 0;
+                transition: all 0.3s;
+            }
+
+            .contact-item:hover .contact-icon {
+                background: var(--accent);
+                color: white;
+                transform: rotate(-8deg) scale(1.05);
+            }
+
+            .contact-item strong {
+                display: block;
+                font-family: 'Archivo', sans-serif;
+                font-weight: 800;
+                font-size: 11px;
+                letter-spacing: 2px;
+                color: rgba(255,255,255,0.5);
+                margin-bottom: 4px;
+            }
+
+            .contact-item a, .contact-item span {
+                color: white;
+                text-decoration: none;
+                font-size: 13px;
+                font-weight: 600;
+                transition: color 0.2s;
+                line-height: 1.4;
+                display: block;
+            }
+
+                .contact-item a:hover {
+                    color: var(--accent);
+                }
+
+            .footer-social-text {
+                color: rgba(255,255,255,0.5);
+                font-size: 13px;
+                line-height: 1.6;
+                margin-bottom: 16px;
+            }
+
+            #newsletterMsg {
+                display: block;
+                margin-top: 10px;
+                font-size: 12px;
+                min-height: 16px;
+                font-weight: 600;
+            }
+
+                #newsletterMsg.success {
+                    color: var(--accent);
+                }
+
+                #newsletterMsg.error {
+                    color: #ff5252;
+                }
+
+            /* ═══ TRUST BAR ═══ */
+            .footer-trust {
+                max-width: 1600px;
+                margin: 60px auto 0;
+                padding: 40px 0;
+                border-top: 1px solid rgba(255,255,255,0.08);
+                border-bottom: 1px solid rgba(255,255,255,0.08);
+                display: grid;
+                grid-template-columns: 1.6fr 1fr;
+                gap: 60px;
+            }
+
+            .trust-block h6 {
+                font-family: 'Archivo', sans-serif;
+                font-weight: 800;
+                font-size: 11px;
+                letter-spacing: 3px;
+                color: rgba(255,255,255,0.5);
+                margin-bottom: 18px;
+                margin-top: 0;
+            }
+
+            .payment-icons {
+                display: flex;
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+
+            .pay-icon {
+                background: white;
+                color: var(--ink);
+                padding: 10px 16px;
+                font-family: 'Archivo', sans-serif;
+                font-weight: 800;
+                font-size: 12px;
+                letter-spacing: 0.5px;
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                transition: all 0.25s;
+                cursor: default;
+                user-select: none;
+            }
+
+                .pay-icon i {
+                    font-size: 18px;
+                }
+
+                .pay-icon:hover {
+                    background: var(--accent);
+                    color: white;
+                    transform: translateY(-3px);
+                }
+
+            .cert-badges {
+                display: flex;
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+
+            .cert-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                padding: 10px 14px;
+                background: rgba(255,255,255,0.05);
+                border: 1px solid rgba(255,255,255,0.1);
+                color: white;
+                transition: all 0.2s;
+                cursor: default;
+            }
+
+                .cert-badge i {
+                    font-size: 22px;
+                    color: var(--accent);
+                }
+
+                .cert-badge span {
+                    font-family: 'Archivo', sans-serif;
+                    font-weight: 800;
+                    font-size: 11px;
+                    line-height: 1.2;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                }
+
+                .cert-badge small {
+                    font-size: 9px;
+                    color: rgba(255,255,255,0.5);
+                    font-weight: 600;
+                    letter-spacing: 1px;
+                }
+
+                .cert-badge:hover {
+                    background: rgba(255,77,0,0.1);
+                    border-color: var(--accent);
+                }
+
+            /* ═══ SCROLL TO TOP BUTTON ═══ */
+            .scroll-top-btn {
+                position: fixed;
+                bottom: 30px;
+                right: 30px;
+                width: 54px;
+                height: 54px;
+                background: var(--accent);
+                color: white;
+                border: none;
+                cursor: pointer;
+                font-size: 18px;
+                z-index: 999;
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(20px);
+                transition: all 0.3s cubic-bezier(0.65, 0, 0.35, 1);
+                box-shadow: 0 8px 24px rgba(255,77,0,0.3);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+                .scroll-top-btn.visible {
+                    opacity: 1;
+                    visibility: visible;
+                    transform: translateY(0);
+                }
+
+                .scroll-top-btn:hover {
+                    background: var(--ink);
+                    transform: translateY(-4px);
+                    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+                }
+
+                .scroll-top-btn:active {
+                    transform: translateY(-2px) scale(0.92);
+                    box-shadow: 0 4px 12px rgba(255,77,0,0.4);
+                    transition: all 0.1s;
+                }
+
+                .scroll-top-btn.visible::before {
+                    content: '';
+                    position: absolute;
+                    inset: 0;
+                    background: var(--accent);
+                    z-index: -1;
+                    animation: pulseRing 2s ease-out infinite;
+                }
+
+            @@keyframes pulseRing {
+                0% {
+                    transform: scale(1);
+                    opacity: 0.6;
+                }
+
+                100% {
+                    transform: scale(1.4);
+                    opacity: 0;
+                }
+            }
+
+            .scroll-top-btn i {
+                transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            }
+
+            .scroll-top-btn:hover i {
+                transform: translateY(-3px);
+                animation: bounceUp 0.6s ease infinite;
+            }
+
+            @@keyframes bounceUp {
+                0%, 100% {
+                    transform: translateY(-3px);
+                }
+
+                50% {
+                    transform: translateY(-6px);
+                }
+            }
+
+            /* ═══════════════════════════════════════════
+                       ✨ TOAST NOTIFICATIONS (MỚI)
+                       ═══════════════════════════════════════════ */
+            .toast-container {
+                position: fixed;
+                top: 100px;
+                right: 24px;
+                z-index: 99999;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                max-width: 420px;
+                pointer-events: none;
+            }
+
+            .toast {
+                background: white;
+                border-left: 4px solid;
+                padding: 16px 50px 16px 18px;
+                box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+                display: flex;
+                align-items: flex-start;
+                gap: 14px;
+                transform: translateX(120%);
+                opacity: 0;
+                transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+                min-width: 340px;
+                position: relative;
+                overflow: hidden;
+                pointer-events: auto;
+            }
+
+                .toast.toast-in {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+
+                .toast.toast-out {
+                    transform: translateX(120%);
+                    opacity: 0;
+                }
+
+            .toast-success {
+                border-left-color: #2e7d32;
+            }
+
+                .toast-success .toast-icon {
+                    color: #2e7d32;
+                    background: #e8f5e9;
+                }
+
+                .toast-success .toast-progress {
+                    background: #2e7d32;
+                }
+
+            .toast-error {
+                border-left-color: #d63b1a;
+            }
+
+                .toast-error .toast-icon {
+                    color: #d63b1a;
+                    background: #ffebee;
+                }
+
+                .toast-error .toast-progress {
+                    background: #d63b1a;
+                }
+
+            .toast-warning {
+                border-left-color: #f9a825;
+            }
+
+                .toast-warning .toast-icon {
+                    color: #f9a825;
+                    background: #fff8e1;
+                }
+
+                .toast-warning .toast-progress {
+                    background: #f9a825;
+                }
+
+            .toast-info {
+                border-left-color: var(--accent);
+            }
+
+                .toast-info .toast-icon {
+                    color: var(--accent);
+                    background: #fff5f0;
+                }
+
+                .toast-info .toast-progress {
+                    background: var(--accent);
+                }
+
+            .toast-icon {
+                width: 38px;
+                height: 38px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 18px;
+                flex-shrink: 0;
+            }
+
+            .toast-content {
+                flex: 1;
+                min-width: 0;
+                padding-top: 6px;
+            }
+
+            .toast-title {
+                font-family: 'Archivo', sans-serif;
+                font-weight: 800;
+                font-size: 13px;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                color: var(--ink);
+                margin-bottom: 4px;
+                line-height: 1.3;
+            }
+
+            .toast-message {
+                color: #555;
+                font-size: 13px;
+                line-height: 1.4;
+            }
+
+            .toast-close {
+                position: absolute;
+                top: 12px;
+                right: 12px;
+                background: none;
+                border: none;
+                color: var(--gray);
+                cursor: pointer;
+                padding: 6px;
+                font-size: 13px;
+                transition: color 0.2s, transform 0.2s;
+                width: 28px;
+                height: 28px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+                .toast-close:hover {
+                    color: var(--ink);
+                    transform: rotate(90deg);
+                }
+
+            .toast-progress {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                height: 3px;
+                width: 100%;
+                transform-origin: left;
+                animation: toastProgress var(--duration, 4s) linear forwards;
+            }
+
+            @@keyframes toastProgress {
+                from {
+                    transform: scaleX(1);
+                }
+
+                to {
+                    transform: scaleX(0);
+                }
+            }
+
+            /* ═══════════════════════════════════════════
+                       ✨ SKELETON LOADERS (MỚI)
+                       ═══════════════════════════════════════════ */
+            .skeleton {
+                background: linear-gradient( 90deg, var(--gray-light) 25%, var(--gray-mid) 50%, var(--gray-light) 75% );
+                background-size: 200% 100%;
+                animation: shimmer 1.4s ease-in-out infinite;
+                display: block;
+                border-radius: 0;
+            }
+
+            @@keyframes shimmer {
+                0% {
+                    background-position: 200% 0;
+                }
+
+                100% {
+                    background-position: -200% 0;
+                }
+            }
+
+            .skeleton-text {
+                height: 14px;
+                margin-bottom: 8px;
+            }
+
+                .skeleton-text.skeleton-sm {
+                    height: 10px;
+                    width: 60%;
+                }
+
+                .skeleton-text.skeleton-lg {
+                    height: 20px;
+                    width: 80%;
+                }
+
+                .skeleton-text.skeleton-xl {
+                    height: 28px;
+                    width: 70%;
+                }
+
+            .skeleton-img {
+                width: 100%;
+                aspect-ratio: 4/5;
+            }
+
+            .skeleton-circle {
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+            }
+
+            .skeleton-btn {
+                height: 42px;
+                width: 100%;
+            }
+
+            .skeleton-product-card {
+                background: white;
+            }
+
+                .skeleton-product-card .skeleton-img {
+                    margin-bottom: 16px;
+                }
+
+                .skeleton-product-card .skeleton-text:last-child {
+                    margin-bottom: 0;
+                }
+
+            .skeleton-order-row {
+                background: white;
+                padding: 20px;
+                border: 1px solid var(--gray-mid);
+                margin-bottom: 16px;
+                display: grid;
+                grid-template-columns: 80px 1fr 120px;
+                gap: 20px;
+                align-items: center;
+            }
+
+                .skeleton-order-row .skeleton-img {
+                    width: 80px;
+                    height: 100px;
+                    margin: 0;
+                }
+
+            /* ═══ RESPONSIVE ═══ */
+            @@media (max-width: 992px) {
+                .nav-container {
+                    padding: 0 20px;
+                    grid-template-columns: auto 1fr;
+                    gap: 20px;
+                }
+
+                .nav-menu {
+                    display: none;
+                }
+
+                .footer-top {
+                    grid-template-columns: 1fr;
+                    gap: 40px;
+                }
+
+                .footer-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+
+                .main-footer {
+                    padding: 60px 20px 30px;
+                }
+
+                .footer-contact-bar {
+                    grid-template-columns: repeat(2, 1fr);
+                    gap: 30px;
+                    padding: 35px 0;
+                    margin-bottom: 40px;
+                }
+
+                .footer-trust {
+                    grid-template-columns: 1fr;
+                    gap: 35px;
+                    padding: 30px 0;
+                    margin-top: 40px;
+                }
+
+                .scroll-top-btn {
+                    bottom: 20px;
+                    right: 20px;
+                    width: 46px;
+                    height: 46px;
+                    font-size: 15px;
+                }
+            }
+
+            @@media (max-width: 576px) {
+                .footer-contact-bar {
+                    grid-template-columns: 1fr;
+                    gap: 20px;
+                }
+
+                .payment-icons {
+                    gap: 6px;
+                }
+
+                .pay-icon {
+                    padding: 8px 12px;
+                    font-size: 11px;
+                }
+
+                .cert-badges {
+                    gap: 8px;
+                }
+
+                .cert-badge {
+                    padding: 8px 10px;
+                }
+
+                .toast-container {
+                    top: 80px;
+                    right: 12px;
+                    left: 12px;
+                    max-width: none;
+                }
+
+                .toast {
+                    min-width: 0;
+                    width: 100%;
+                }
+            }
+           
+            /* ═══════════════════════════════════════════
+               ✨ A3.2: RIPPLE EFFECT
+               ═══════════════════════════════════════════ */
+
+            /* Class .ripple sẽ thêm hiệu ứng cho mọi button */
+            .ripple {
+                position: relative;
+                overflow: hidden;
+                -webkit-tap-highlight-color: transparent;
+            }
+
+            .ripple-effect {
+                position: absolute;
+                border-radius: 50%;
+                transform: scale(0);
+                animation: rippleAnim 0.6s linear;
+                background: rgba(255, 255, 255, 0.5);
+                pointer-events: none;
+            }
+
+            /* Ripple cho button nền sáng (dùng accent màu) */
+            .ripple-dark .ripple-effect {
+                background: rgba(255, 77, 0, 0.3);
+            }
+
+            @@keyframes rippleAnim {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+            /* ═══════════════════════════════════════════
+               ✨ A3.4: FLY TO CART ANIMATION
+               ═══════════════════════════════════════════ */
+            .fly-to-cart {
+                position: fixed;
+                z-index: 99999;
+                pointer-events: none;
+                width: 80px;
+                height: 80px;
+                background-size: cover;
+                background-position: center;
+                border-radius: 50%;
+                border: 3px solid var(--accent);
+                box-shadow: 0 10px 30px rgba(255,77,0,0.4);
+                transition: all 1s cubic-bezier(0.65, 0, 0.35, 1);
+            }
+
+            /* Icon giỏ giật giật khi nhận hàng */
+            @@keyframes cartShake {
+                0%, 100% {
+                    transform: scale(1) rotate(0);
+                }
+
+                20% {
+                    transform: scale(1.3) rotate(-15deg);
+                }
+
+                40% {
+                    transform: scale(1.2) rotate(15deg);
+                }
+
+                60% {
+                    transform: scale(1.4) rotate(-10deg);
+                }
+
+                80% {
+                    transform: scale(1.2) rotate(10deg);
+                }
+            }
+
+            .cart-shake {
+                animation: cartShake 0.6s ease;
+                color: var(--accent) !important;
+            }
+
+            /* Badge giỏ pulse khi tăng số */
+            @@keyframes badgePulse {
+                0%, 100% {
+                    transform: scale(1);
+                }
+
+                50% {
+                    transform: scale(1.5);
+                    background: #2e7d32;
+                }
+            }
+
+            .cart-count.pulse {
+                animation: badgePulse 0.5s ease;
+            }
+    </style>
+</head>
+<body>
+
+    <!-- ✨ TOAST CONTAINER (MỚI) -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Top ticker -->
+    <div class="ticker-bar">
+        <div class="ticker-track">
+            <span><i class="fas fa-bolt"></i> FREESHIP ĐƠN TỪ 500K</span>
+            <span><i class="fas fa-bolt"></i> ĐỔI TRẢ 7 NGÀY MIỄN PHÍ</span>
+            <span><i class="fas fa-bolt"></i> BỘ SƯU TẬP MỚI 2026</span>
+            <span><i class="fas fa-bolt"></i> GIẢM 20% CHO MEMBER MỚI</span>
+            <span><i class="fas fa-bolt"></i> FREESHIP ĐƠN TỪ 500K</span>
+            <span><i class="fas fa-bolt"></i> ĐỔI TRẢ 7 NGÀY MIỄN PHÍ</span>
+            <span><i class="fas fa-bolt"></i> BỘ SƯU TẬP MỚI 2026</span>
+            <span><i class="fas fa-bolt"></i> GIẢM 20% CHO MEMBER MỚI</span>
+        </div>
+    </div>
+
+    <!-- Main nav -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                P&amp;B STORE<span class="logo-dot"></span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="/">Trang chủ</a></li>
+                <li><a href="/SanPham">Cửa hàng</a></li>
+                <li class="has-dropdown">
+                    <a href="/SanPham?gioiTinh=Nam">Nam <i class="fas fa-chevron-down dropdown-arrow"></i></a>
+                    <div class="dropdown-menu-custom">
+                        @foreach (var cat in menuCategories)
+                        {
+                            <a href="/SanPham?gioiTinh=Nam&danhMucId=@cat.Id">@cat.TenDanhMuc</a>
+                        }
+                    </div>
+                </li>
+                <li class="has-dropdown">
+                    <a href="/SanPham?gioiTinh=Nữ">Nữ <i class="fas fa-chevron-down dropdown-arrow"></i></a>
+                    <div class="dropdown-menu-custom">
+                        @foreach (var cat in menuCategories)
+                        {
+                            <a href="/SanPham?gioiTinh=Nữ&danhMucId=@cat.Id">@cat.TenDanhMuc</a>
+                        }
+                    </div>
+                </li>
+            </ul>
+            <div class="nav-icons">
+                <a href="/SanPham"><i class="fas fa-search"></i></a>
+
+                @if (SignInManager.IsSignedIn(User) && !User.IsInRole("Admin"))
+                {
+                    var currentUser = await UserManager.GetUserAsync(User);
+                    var userName = currentUser?.Email?.Split('@')[0] ?? "User";
+
+                    <div class="user-dropdown">
+                        <a href="#" class="user-icon">
+                            <div class="user-avatar">@userName.Substring(0, 1).ToUpper()</div>
+                        </a>
+                        <div class="user-menu">
+                            <div class="user-info">
+                                <div class="user-greeting">Xin chào,</div>
+                                <div class="user-name">@userName</div>
+                                <div class="user-email">@currentUser?.Email</div>
+                            </div>
+                            <a href="/TaiKhoan/ThongTin"><i class="far fa-user"></i> Tài khoản</a>
+                            <a href="/TaiKhoan/DonHang"><i class="fas fa-box"></i> Đơn hàng</a>
+                            <a href="/GioHang"><i class="fas fa-bag-shopping"></i> Giỏ hàng</a>
+                            <a href="/TaiKhoan/HoanDon"><i class="fas fa-rotate-left"></i> Yêu cầu hoàn đơn</a>
+                            <form method="post" asp-page="/TaiKhoan/DangXuat" class="logout-form">
+                                <button type="submit"><i class="fas fa-right-from-bracket"></i> Đăng xuất</button>
+                            </form>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <a href="/TaiKhoan/DangNhap" title="Đăng nhập"><i class="far fa-user"></i></a>
+                }
+
+                @{
+                    var cartCount = SignInManager.IsSignedIn(User) && !User.IsInRole("Admin") ? CartService.GetTotalQuantity() : 0;
+                    var unreadCount = 0;
+                    var recentNotifications = new List<FashionShop.Models.ThongBao>();
+                    if (SignInManager.IsSignedIn(User) && !User.IsInRole("Admin"))
+                    {
+                        var currentUserId = UserManager.GetUserId(User);
+                        if (!string.IsNullOrEmpty(currentUserId))
+                        {
+                            unreadCount = await NotificationService.GetUnreadCountAsync(currentUserId);
+                            recentNotifications = await NotificationService.GetRecentForDropdownAsync(currentUserId, 5);
+                        }
+                    }
+                }
+                @if (SignInManager.IsSignedIn(User) && !User.IsInRole("Admin"))
+                {
+                    <div class="notification-dropdown">
+                        <a href="#" class="notification-icon" onclick="toggleNotifDropdown(event)">
+                            <i class="far fa-bell"></i>
+                            @if (unreadCount > 0)
+                            {
+                                <span class="notif-count">@(unreadCount > 99 ? "99+" : unreadCount.ToString())</span>
+                            }
+                        </a>
+                        <div class="notification-menu" id="notifMenu">
+                            <div class="notif-header">
+                                <strong>Thông báo</strong>
+                                @if (unreadCount > 0)
+                                {
+                                    <form method="post" asp-page="/TaiKhoan/ThongBao" asp-page-handler="MarkAllRead" style="margin:0">
+                                        <button type="submit" class="notif-mark-all">Đánh dấu đã đọc</button>
+                                    </form>
+                                }
+                            </div>
+
+                            @if (!recentNotifications.Any())
+                            {
+                                <div class="notif-empty">
+                                    <i class="far fa-bell-slash"></i>
+                                    <p>Chưa có thông báo nào</p>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="notif-list">
+                                    @foreach (var tb in recentNotifications)
+                                    {
+                                        <a href="@(tb.Link ?? "#")" class="notif-item @(tb.DaDoc ? "" : "unread")">
+                                            <div class="notif-icon-wrap" style="background:@(tb.Color ?? "#ff4d00")15; color:@(tb.Color ?? "#ff4d00");">
+                                                <i class="fas @(tb.Icon ?? "fa-bell")"></i>
+                                            </div>
+                                            <div class="notif-content">
+                                                <div class="notif-title">@tb.TieuDe</div>
+                                                @if (!string.IsNullOrEmpty(tb.NoiDung))
+                                                {
+                                                    <div class="notif-desc">@tb.NoiDung</div>
+                                                }
+                                                <div class="notif-time">@GetTimeAgo(tb.NgayTao)</div>
+                                            </div>
+                                            @if (!tb.DaDoc)
+                                            {
+                                                <div class="notif-dot"></div>
+                                            }
+                                        </a>
+                                    }
+                                </div>
+                            }
+
+                            <a href="/TaiKhoan/ThongBao" class="notif-view-all">
+                                Xem tất cả <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                }
+
+                <a href="/GioHang">
+                    <i class="fas fa-bag-shopping"></i>
+                    @if (cartCount > 0)
+                    {
+                        <span class="cart-count">@cartCount</span>
+                    }
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer class="main-footer">
+        <div class="footer-top">
+            <h2 class="footer-headline">
+                Sẵn sàng <span>bứt phá</span><br>
+                cùng P&amp;B Store?
+            </h2>
+            <div class="newsletter-box">
+                <label>Đăng ký nhận tin</label>
+                <div class="newsletter-input">
+                    <input type="email" id="newsletterEmail" placeholder="email@example.com" />
+                    <button type="button" onclick="subscribeNewsletter()">Đăng ký</button>
+                </div>
+                <small id="newsletterMsg"></small>
+            </div>
+        </div>
+
+        <div class="footer-contact-bar">
+            <div class="contact-item">
+                <div class="contact-icon"><i class="fas fa-phone-volume"></i></div>
+                <div>
+                    <strong>HOTLINE</strong>
+                    <a href="tel:0906158162">0906 158 162</a>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                <div>
+                    <strong>EMAIL</strong>
+                    <a href="mailto:anhbao0207@gmail.com">anhbao0207@gmail.com</a>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon"><i class="fas fa-location-dot"></i></div>
+                <div>
+                    <strong>ĐỊA CHỈ</strong>
+                    <span>51 Cảm Hội, Hai Bà Trưng, Hà Nội</span>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                <div>
+                    <strong>GIỜ MỞ CỬA</strong>
+                    <span>8:00 - 22:00 hàng ngày</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h5>Cửa hàng</h5>
+                <a href="/SanPham">Tất cả sản phẩm</a>
+                <a href="/SanPham?gioiTinh=Nam">Thời trang Nam</a>
+                <a href="/SanPham?gioiTinh=Nữ">Thời trang Nữ</a>
+                <a href="/SanPham">Khuyến mãi</a>
+            </div>
+            <div class="footer-col">
+                <h5>Hỗ trợ</h5>
+                <a href="#">Liên hệ</a>
+                <a href="#">Chính sách đổi trả</a>
+                <a href="#">Vận chuyển</a>
+                <a href="#">Câu hỏi thường gặp</a>
+            </div>
+            <div class="footer-col">
+                <h5>Về chúng tôi</h5>
+                <a href="#">Giới thiệu</a>
+                <a href="#">Tin tức</a>
+                <a href="#">Tuyển dụng</a>
+                <a href="#">Liên hệ hợp tác</a>
+            </div>
+            <div class="footer-col">
+                <h5>Theo dõi</h5>
+                <p class="footer-social-text">Kết nối với chúng tôi trên mạng xã hội</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-trust">
+            <div class="trust-block">
+                <h6>PHƯƠNG THỨC THANH TOÁN</h6>
+                <div class="payment-icons">
+                    <span class="pay-icon" title="Tiền mặt khi nhận hàng">
+                        <i class="fas fa-money-bill-wave"></i> COD
+                    </span>
+                    <span class="pay-icon" title="Chuyển khoản">
+                        <i class="fas fa-university"></i> Bank
+                    </span>
+                    <span class="pay-icon" title="MoMo">MoMo</span>
+                    <span class="pay-icon" title="ZaloPay">ZaloPay</span>
+                    <span class="pay-icon" title="VNPay">VNPay</span>
+                    <span class="pay-icon" title="Visa"><i class="fab fa-cc-visa"></i></span>
+                    <span class="pay-icon" title="Mastercard"><i class="fab fa-cc-mastercard"></i></span>
+                </div>
+            </div>
+            <div class="trust-block">
+                <h6>CHỨNG NHẬN</h6>
+                <div class="cert-badges">
+                    <span class="cert-badge">
+                        <i class="fas fa-shield-halved"></i>
+                        <span>SSL<br><small>Secure</small></span>
+                    </span>
+                    <span class="cert-badge">
+                        <i class="fas fa-circle-check"></i>
+                        <span>Bộ Công<br><small>Thương</small></span>
+                    </span>
+                    <span class="cert-badge">
+                        <i class="fas fa-award"></i>
+                        <span>Chính hãng<br><small>100%</small></span>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 P&amp;B STORE — VIETNAM · ALL RIGHTS RESERVED</span>
+            <span>NEVER STOP MOVING</span>
+        </div>
+
+        <div class="footer-watermark">P&amp;B STORE</div>
+    </footer>
+
+    <!-- SCROLL TO TOP -->
+    <button id="scrollTopBtn" class="scroll-top-btn" onclick="scrollToTop()" aria-label="Lên đầu trang">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- ✨ TEMPDATA INJECT (MỚI) - phải đặt TRƯỚC toast script -->
+    <script>
+            window.__tempData = {
+                success: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(TempData["Success"]?.ToString() ?? "")),
+                error: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(TempData["Error"]?.ToString() ?? "")),
+                warning: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(TempData["Warning"]?.ToString() ?? "")),
+                info: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(TempData["Info"]?.ToString() ?? "")),
+                message: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(TempData["Message"]?.ToString() ?? ""))
+            };
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Scroll reveal
+        const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+        if (entry.isIntersecting) {
+        entry.target.style.animationPlayState = 'running';
+        }
+        });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => {
+        el.style.animationPlayState = 'paused';
+        observer.observe(el);
+        });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <script>
+        // ═══ NOTIFICATION DROPDOWN ═══
+        function toggleNotifDropdown(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        const menu = document.getElementById('notifMenu');
+        if (menu) menu.classList.toggle('active');
+        }
+
+        document.addEventListener('click', function (e) {
+        const dropdown = document.querySelector('.notification-dropdown');
+        const menu = document.getElementById('notifMenu');
+        if (menu && dropdown && !dropdown.contains(e.target)) {
+        menu.classList.remove('active');
+        }
+        });
+
+        // ═══ NEWSLETTER ═══
+        function subscribeNewsletter() {
+        const emailInput = document.getElementById('newsletterEmail');
+        const msgEl = document.getElementById('newsletterMsg');
+        const email = emailInput.value.trim();
+
+        if (!email) {
+        msgEl.textContent = '⚠ Vui lòng nhập email';
+        msgEl.className = 'error';
+        return;
+        }
+
+        const emailRegex = /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/;
+        if (!emailRegex.test(email)) {
+        msgEl.textContent = '⚠ Email không hợp lệ';
+        msgEl.className = 'error';
+        return;
+        }
+
+        msgEl.textContent = '✓ Đăng ký thành công! Cảm ơn bạn đã quan tâm.';
+        msgEl.className = 'success';
+        emailInput.value = '';
+
+        // Cũng hiện toast cho đẹp
+        if (typeof toastSuccess === 'function') {
+        toastSuccess('Đã đăng ký nhận tin thành công!');
+        }
+
+        setTimeout(() => {
+        msgEl.textContent = '';
+        msgEl.className = '';
+        }, 5000);
+        }
+
+        document.getElementById('newsletterEmail')?.addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') {
+        e.preventDefault();
+        subscribeNewsletter();
+        }
+        });
+
+        // ═══ SCROLL TO TOP ═══
+        function scrollToTop() {
+        const startPos = window.scrollY;
+        const duration = 900;
+        const startTime = performance.now();
+
+        function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+        }
+
+        function animate(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easedProgress = easeOutCubic(progress);
+
+        window.scrollTo(0, startPos * (1 - easedProgress));
+
+        if (progress < 1) requestAnimationFrame(animate);
+        }
+
+        const btn = document.getElementById('scrollTopBtn');
+        if (btn) {
+        btn.style.transform = 'translateY(-4px) scale(0.85)';
+        setTimeout(() => { btn.style.transform = ''; }, 200);
+        }
+
+        requestAnimationFrame(animate);
+        }
+
+        const scrollBtn = document.getElementById('scrollTopBtn');
+        if (scrollBtn) {
+        window.addEventListener('scroll', () => {
+        if (window.scrollY > 400) {
+        scrollBtn.classList.add('visible');
+        } else {
+        scrollBtn.classList.remove('visible');
+        }
+        });
+        }
+
+        // ═══════════════════════════════════════════
+        // ✨ TOAST NOTIFICATION SYSTEM (MỚI)
+        // ═══════════════════════════════════════════
+        function showToast(message, type = 'info', options = {}) {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+
+        const duration = options.duration || 4000;
+        const title = options.title || ({
+        success: 'Thành công',
+        error: 'Lỗi',
+        warning: 'Cảnh báo',
+        info: 'Thông báo'
+        })[type];
+
+        const icon = {
+        success: 'fa-circle-check',
+        error: 'fa-circle-xmark',
+        warning: 'fa-triangle-exclamation',
+        info: 'fa-circle-info'
+        }[type] || 'fa-bell';
+
+        const toast = document.createElement('div');
+        toast.className = `toast toast-${type}`;
+        toast.style.setProperty('--duration', duration + 'ms');
+
+        toast.innerHTML = `
+        <div class="toast-icon"><i class="fas ${icon}"></i></div>
+        <div class="toast-content">
+        <div class="toast-title">${title}</div>
+        <div class="toast-message">${message}</div>
+        </div>
+        <button class="toast-close" onclick="closeToast(this.parentElement)" aria-label="Đóng">
+        <i class="fas fa-xmark"></i>
+        </button>
+        <div class="toast-progress"></div>
+        `;
+
+        container.appendChild(toast);
+
+        requestAnimationFrame(() => toast.classList.add('toast-in'));
+
+        const timer = setTimeout(() => closeToast(toast), duration);
+
+        toast.addEventListener('mouseenter', () => {
+        clearTimeout(timer);
+        const progress = toast.querySelector('.toast-progress');
+        if (progress) progress.style.animationPlayState = 'paused';
+        });
+        }
+
+        function closeToast(toast) {
+        if (!toast) return;
+        toast.classList.add('toast-out');
+        setTimeout(() => toast.remove(), 400);
+        }
+
+        // Shortcuts
+        function toastSuccess(msg, opts) { showToast(msg, 'success', opts); }
+        function toastError(msg, opts) { showToast(msg, 'error', opts); }
+        function toastWarning(msg, opts) { showToast(msg, 'warning', opts); }
+        function toastInfo(msg, opts) { showToast(msg, 'info', opts); }
+
+        // Auto-display TempData as toast
+        document.addEventListener('DOMContentLoaded', () => {
+        const td = window.__tempData || {};
+        if (td.success) toastSuccess(td.success);
+        if (td.error) toastError(td.error);
+        if (td.warning) toastWarning(td.warning);
+        if (td.info) toastInfo(td.info);
+        if (td.message) toastInfo(td.message);
+        });
+        // ═══════════════════════════════════════════
+        // ✨ A3.2: BUTTON RIPPLE EFFECT
+        // ═══════════════════════════════════════════
+        function createRipple(event) {
+        const button = event.currentTarget;
+        const ripple = document.createElement('span');
+        const rect = button.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const x = event.clientX - rect.left - size / 2;
+        const y = event.clientY - rect.top - size / 2;
+
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = x + 'px';
+        ripple.style.top = y + 'px';
+        ripple.classList.add('ripple-effect');
+
+        const old = button.getElementsByClassName('ripple-effect')[0];
+        if (old) old.remove();
+
+        button.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 600);
+        }
+
+        // Auto-apply ripple cho các button quan trọng
+        function initRipple() {
+        const selectors = [
+        '.btn-sport',           // Button hero trang chủ
+        '.btn-add-cart',        // Thêm vào giỏ
+        '.btn-buy-now',         // Mua ngay
+        '.btn-place-order',     // Đặt hàng
+        '.btn-modal-confirm',   // Confirm trong modal
+        '.btn-submit-review',   // Gửi đánh giá
+        '.btn-action',          // Các button action chung
+        '.auth-submit',         // Submit login/register
+        '.newsletter-input button' // Newsletter
+        ];
+
+        document.querySelectorAll(selectors.join(',')).forEach(btn => {
+        if (!btn.classList.contains('ripple')) {
+        btn.classList.add('ripple');
+        btn.addEventListener('click', createRipple);
+        }
+        });
+        }
+
+        // Chạy khi load + sau khi DOM thay đổi
+        document.addEventListener('DOMContentLoaded', initRipple);
+
+        // Quan sát DOM mutation để apply cho các button được tạo động sau này
+        const rippleObserver = new MutationObserver(() => initRipple());
+        rippleObserver.observe(document.body, { childList: true, subtree: true });
+        // ═══════════════════════════════════════════
+        // ✨ A3.3: SMOOTH ANCHOR SCROLL
+        // ═══════════════════════════════════════════
+        document.addEventListener('click', function (e) {
+        const link = e.target.closest('a[href*="#"]');
+        if (!link) return;
+
+        const href = link.getAttribute('href');
+        // Bỏ qua nếu href là "#" hoặc rỗng
+        if (!href || href === '#') return;
+
+        // Tách phần hash (sau #)
+        const hashIndex = href.indexOf('#');
+        const targetId = href.substring(hashIndex + 1);
+        if (!targetId) return;
+
+        // Kiểm tra cùng page không
+        const linkPath = href.substring(0, hashIndex);
+        const currentPath = window.location.pathname;
+        const isSamePage = !linkPath || linkPath === currentPath;
+        if (!isSamePage) return;
+
+        const target = document.getElementById(targetId);
+        if (!target) return;
+
+        e.preventDefault();
+
+        // Smooth scroll với offset cho sticky nav
+        const navHeight = document.querySelector('.main-nav')?.offsetHeight || 80;
+        const targetY = target.getBoundingClientRect().top + window.scrollY - navHeight - 20;
+
+        const startY = window.scrollY;
+        const distance = targetY - startY;
+        const duration = 800;
+        const startTime = performance.now();
+
+        function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        }
+
+        function animate(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = easeInOutCubic(progress);
+
+        window.scrollTo(0, startY + distance * eased);
+
+        if (progress < 1) requestAnimationFrame(animate);
+        }
+
+        requestAnimationFrame(animate);
+
+        // Update URL hash without jumping
+        history.pushState(null, '', '#' + targetId);
+        });
+
+        // ═══════════════════════════════════════════
+        // ✨ A3.4: FLY TO CART ANIMATION
+        // ═══════════════════════════════════════════
+        function flyToCart(productImageUrl, sourceElement) {
+        const cartIcon = document.querySelector('a[href="/GioHang"] i.fa-bag-shopping');
+        if (!cartIcon || !productImageUrl) return;
+
+        // Tính vị trí điểm bắt đầu
+        let startRect;
+        if (sourceElement) {
+        startRect = sourceElement.getBoundingClientRect();
+        } else {
+        // Mặc định bay từ giữa màn hình
+        startRect = {
+        left: window.innerWidth / 2 - 40,
+        top: window.innerHeight / 2 - 40,
+        width: 80,
+        height: 80
+        };
+        }
+
+        const endRect = cartIcon.getBoundingClientRect();
+
+        // Tạo element bay
+        const flyer = document.createElement('div');
+        flyer.className = 'fly-to-cart';
+        flyer.style.backgroundImage = `url(${productImageUrl})`;
+        flyer.style.left = startRect.left + 'px';
+        flyer.style.top = startRect.top + 'px';
+        flyer.style.width = Math.min(startRect.width, 80) + 'px';
+        flyer.style.height = Math.min(startRect.height, 80) + 'px';
+
+        document.body.appendChild(flyer);
+
+        // Trigger animation về phía giỏ
+        requestAnimationFrame(() => {
+        flyer.style.left = (endRect.left + endRect.width / 2 - 20) + 'px';
+        flyer.style.top = (endRect.top + endRect.height / 2 - 20) + 'px';
+        flyer.style.width = '40px';
+        flyer.style.height = '40px';
+        flyer.style.opacity = '0.3';
+        flyer.style.transform = 'rotate(720deg) scale(0.2)';
+        });
+
+        // Cleanup + shake giỏ
+        setTimeout(() => {
+        flyer.remove();
+        cartIcon.classList.add('cart-shake');
+        setTimeout(() => cartIcon.classList.remove('cart-shake'), 600);
+
+        const badge = document.querySelector('.cart-count');
+        if (badge) {
+        badge.classList.add('pulse');
+        setTimeout(() => badge.classList.remove('pulse'), 500);
+        }
+        }, 1000);
+        }
+
+        // Expose globally
+        window.flyToCart = flyToCart;
+    </script>
+</body>
+@functions {
+    string GetTimeAgo(DateTime dt)
+    {
+        var span = DateTime.Now - dt;
+        if (span.TotalMinutes < 1) return "Vừa xong";
+        if (span.TotalMinutes < 60) return $"{(int)span.TotalMinutes} phút trước";
+        if (span.TotalHours < 24) return $"{(int)span.TotalHours} giờ trước";
+        if (span.TotalDays < 7) return $"{(int)span.TotalDays} ngày trước";
+        return dt.ToString("dd/MM/yyyy");
+    }
+}
+</html>

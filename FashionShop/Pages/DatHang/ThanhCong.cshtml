@@ -1,0 +1,1204 @@
+﻿@page "{id:int}"
+@model FashionShop.Pages.DatHang.ThanhCongModel
+@using FashionShop.Services
+@{
+    ViewData["Title"] = "Chi tiết đơn hàng";
+
+    // Xác định content theo trạng thái
+    var heroIcon = "fa-check";
+    var heroColor = "var(--accent)";
+    var heroBgColor = "var(--accent)";
+    var heroLabel = "";
+    var heroTitle = "";
+    var heroTitleAccent = "";
+    var heroSubtitle = "";
+
+    if (Model.DonHang != null)
+    {
+        switch (Model.DonHang.TrangThai)
+        {
+            case "Chờ xác nhận":
+                if (Model.DonHang.PhuongThucThanhToan == "Chuyển khoản")
+                {
+                    heroIcon = "fa-hourglass-half";
+                    heroColor = "#f9a825";
+                    heroBgColor = "#f9a825";
+                    heroLabel = "ĐANG CHỜ XÁC NHẬN";
+                    heroTitle = "CHỜ THANH";
+                    heroTitleAccent = "TOÁN";
+                    heroSubtitle = "Đơn hàng đang chờ admin xác nhận khoản chuyển khoản của bạn";
+                }
+                else
+                {
+                    heroIcon = "fa-check";
+                    heroColor = "var(--accent)";
+                    heroBgColor = "var(--accent)";
+                    heroLabel = "ĐẶT HÀNG THÀNH CÔNG";
+                    heroTitle = "CẢM ƠN";
+                    heroTitleAccent = "BẠN!";
+                    heroSubtitle = "Đơn hàng của bạn đã được tiếp nhận thành công";
+                }
+                break;
+
+            case "Đã xác nhận":
+                heroIcon = "fa-circle-check";
+                heroColor = "#1565c0";
+                heroBgColor = "#1565c0";
+                heroLabel = "ĐÃ XÁC NHẬN";
+                heroTitle = "ĐƠN HÀNG";
+                heroTitleAccent = "ĐƯỢC XÁC NHẬN";
+                heroSubtitle = "Shop đang chuẩn bị đơn hàng của bạn";
+                break;
+
+            case "Đang giao":
+                heroIcon = "fa-truck-fast";
+                heroColor = "#6a1b9a";
+                heroBgColor = "#6a1b9a";
+                heroLabel = "ĐANG VẬN CHUYỂN";
+                heroTitle = "ĐANG GIAO";
+                heroTitleAccent = "HÀNG!";
+                heroSubtitle = "Đơn hàng đang trên đường đến với bạn";
+                break;
+
+            case "Đã giao":
+                heroIcon = "fa-box-archive";
+                heroColor = "#2e7d32";
+                heroBgColor = "#2e7d32";
+                heroLabel = "ĐÃ GIAO HÀNG THÀNH CÔNG";
+                heroTitle = "GIAO HÀNG";
+                heroTitleAccent = "THÀNH CÔNG!";
+                heroSubtitle = heroSubtitle = "Cảm ơn bạn đã mua hàng tại P&B Store! Hãy đánh giá để được hỗ trợ tốt hơn nhé 💚";
+                break;
+
+            case "Giao thất bại":
+                heroIcon = "fa-triangle-exclamation";
+                heroColor = "#d63b1a";
+                heroBgColor = "#d63b1a";
+                heroLabel = "GIAO HÀNG KHÔNG THÀNH CÔNG";
+                heroTitle = "GIAO HÀNG";
+                heroTitleAccent = "THẤT BẠI";
+                heroSubtitle = "Đơn hàng giao không thành công. Shop sẽ liên hệ với bạn để giao lại";
+                break;
+
+            case "Hủy":
+                heroIcon = "fa-circle-xmark";
+                heroColor = "#c62828";
+                heroBgColor = "#c62828";
+                heroLabel = "ĐƠN HÀNG ĐÃ HỦY";
+                heroTitle = "ĐÃ";
+                heroTitleAccent = "HỦY ĐƠN";
+                heroSubtitle = "Đơn hàng này đã được hủy bỏ. Liên hệ shop nếu có thắc mắc";
+                break;
+
+            case "Yêu cầu trả hàng":
+                heroIcon = "fa-rotate-left";
+                heroColor = "#e65100";
+                heroBgColor = "#e65100";
+                heroLabel = "ĐANG XỬ LÝ TRẢ HÀNG";
+                heroTitle = "ĐANG XỬ LÝ";
+                heroTitleAccent = "TRẢ HÀNG";
+                heroSubtitle = "Shop đang xử lý yêu cầu hoàn đơn của bạn";
+                break;
+
+            case "Hoàn thành":
+                heroIcon = "fa-trophy";
+                heroColor = "#1b5e20";
+                heroBgColor = "#1b5e20";
+                heroLabel = "ĐƠN HÀNG HOÀN TẤT";
+                heroTitle = "HOÀN";
+                heroTitleAccent = "TẤT!";
+                heroSubtitle = heroSubtitle = "Cảm ơn bạn đã tin tưởng P&B Store! Đừng quên đánh giá sản phẩm để giúp shop ngày càng tốt hơn 🎉"; ;
+                break;
+
+            case "Khiếu nại":
+                heroIcon = "fa-circle-exclamation";
+                heroColor = "#d84315";
+                heroBgColor = "#d84315";
+                heroLabel = "KHIẾU NẠI ĐANG XỬ LÝ";
+                heroTitle = "ĐANG";
+                heroTitleAccent = "XỬ LÝ";
+                heroSubtitle = "Khiếu nại của bạn đang được shop xử lý. Sẽ phản hồi trong 1-2 ngày làm việc.";
+                break;
+
+            case "Đã hoàn tiền":
+                heroIcon = "fa-money-bill-transfer";
+                heroColor = "#00695c";
+                heroBgColor = "#00695c";
+                heroLabel = "ĐÃ HOÀN TIỀN";
+                heroTitle = "ĐÃ HOÀN";
+                heroTitleAccent = "TIỀN";
+                heroSubtitle = "Khoản tiền đã được chuyển về tài khoản của bạn";
+                break;
+        }
+    }
+}
+
+<section class="success-page">
+    <div class="success-container">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert-success-msg">
+                <i class="fas fa-circle-check"></i> @TempData["Success"]
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert-error-msg">
+                <i class="fas fa-circle-exclamation"></i> @TempData["Error"]
+            </div>
+        }
+        @if (Model.DonHang == null)
+        {
+            <div class="success-error">
+                <i class="fas fa-circle-xmark"></i>
+                <h2>KHÔNG TÌM THẤY ĐƠN HÀNG</h2>
+                <p>Đơn hàng không tồn tại hoặc bạn không có quyền xem.</p>
+                <a href="/" class="btn-success-back">VỀ TRANG CHỦ <i class="fas fa-arrow-right"></i></a>
+            </div>
+        }
+        else
+        {
+            <!-- HERO DYNAMIC -->
+            <div class="success-hero">
+                <div class="success-icon-wrap">
+                    <div class="success-icon-ring" style="background:@heroBgColor"></div>
+                    <div class="success-icon" style="background:@heroBgColor">
+                        <i class="fas @heroIcon"></i>
+                    </div>
+                </div>
+
+                <span class="meta-label" style="color:@heroColor">— @heroLabel</span>
+                <h1 class="success-title">
+                    @heroTitle<br><span class="text-accent" style="color:@heroColor !important">@heroTitleAccent</span>
+                </h1>
+                <p class="success-subtitle">
+                    Đơn hàng <strong>#FS@(Model.DonHang.Id.ToString("D6"))</strong>
+                    <br />
+                    @heroSubtitle
+                </p>
+            </div>
+
+            <!-- ═══ BANNER XÁC NHẬN NHẬN HÀNG ═══ -->
+            @if (Model.DonHang.TrangThai == "Đã giao" && !Model.HasKhieuNai)
+            {
+                <div class="confirm-receipt-banner">
+                    <div class="confirm-header">
+                        <div class="confirm-icon">
+                            <i class="fas fa-box-open"></i>
+                        </div>
+                        <div>
+                            <h3 class="confirm-title">BẠN ĐÃ NHẬN ĐƯỢC HÀNG CHƯA?</h3>
+                            <p class="confirm-desc">
+                                Vui lòng xác nhận để hoàn tất đơn hàng và đánh giá sản phẩm.
+                                @if (Model.DaysRemainingForConfirm.HasValue && Model.DaysRemainingForConfirm > 0)
+                                {
+                                    <span class="confirm-countdown">
+                                        ⏰ Tự động hoàn thành sau <strong>@Math.Round(Model.DaysRemainingForConfirm.Value, 1) ngày</strong>
+                                    </span>
+                                }
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="confirm-actions">
+                        <form method="post" asp-page-handler="XacNhanNhanHang" asp-route-id="@Model.DonHang.Id"
+                              onsubmit="return confirm('Bạn xác nhận đã nhận đầy đủ đơn hàng này chứ?');">
+                            <button type="submit" class="btn-confirm-receipt">
+                                <i class="fas fa-circle-check"></i> TÔI ĐÃ NHẬN HÀNG
+                            </button>
+                        </form>
+
+                        <a href="/TaiKhoan/KhieuNai/Tao/@Model.DonHang.Id" class="btn-dispute">
+                            <i class="fas fa-circle-xmark"></i> Chưa nhận - Báo cáo vấn đề
+                        </a>
+                    </div>
+                </div>
+            }
+
+            @if (Model.HasKhieuNai && Model.DonHang.TrangThai == "Khiếu nại")
+            {
+                <div class="alert-khieu-nai">
+                    <i class="fas fa-circle-exclamation"></i>
+                    <div>
+                        <strong>Khiếu nại của bạn đang được xử lý</strong>
+                        <p>Shop sẽ phản hồi trong 1-2 ngày làm việc. Bạn có thể xem chi tiết trong <a href="/TaiKhoan/KhieuNai">danh sách khiếu nại</a>.</p>
+                    </div>
+                </div>
+            }
+
+            <!-- TIMELINE TIẾN TRÌNH -->
+            @if (Model.LichSu.Any())
+            {
+                <div class="order-progress">
+                    <h3 class="progress-title">
+                        <i class="fas fa-route"></i> Tiến trình đơn hàng
+                    </h3>
+                    <div class="progress-timeline">
+                        <!-- Item gốc -->
+                        <div class="progress-step done">
+                            <div class="step-marker"><i class="fas fa-cart-shopping"></i></div>
+                            <div class="step-content">
+                                <div class="step-title">Đặt hàng</div>
+                                <div class="step-time">@Model.DonHang.NgayDat.ToString("dd/MM/yyyy HH:mm")</div>
+                            </div>
+                        </div>
+
+                        @foreach (var ls in Model.LichSu)
+                        {
+                            var (lsIcon, lsCol, lsBg) = TrangThaiService.GetStatusUI(ls.TrangThaiMoi);
+                            var isLast = ls == Model.LichSu.LastOrDefault();
+                            <div class="progress-step @(isLast ? "current" : "done")">
+                                <div class="step-marker" style="background:@lsBg; color:@lsCol;">
+                                    <i class="fas @lsIcon"></i>
+                                </div>
+                                <div class="step-content">
+                                    <div class="step-title">@ls.TrangThaiMoi</div>
+                                    <div class="step-time">@ls.NgayDoi.ToString("dd/MM/yyyy HH:mm")</div>
+                                    @if (!string.IsNullOrEmpty(ls.LyDo) && !ls.LyDo.StartsWith("[ĐẢO"))
+                                    {
+                                        <div class="step-reason">
+                                            <i class="fas fa-quote-left"></i> @ls.LyDo
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+            <!-- Banner yêu cầu hoàn đơn cho đơn "Hoàn thành" -->
+            @if (Model.DonHang.TrangThai == "Hoàn thành" && Model.DonHang.NgayKhachXacNhan.HasValue)
+            {
+                var daysSince = (DateTime.Now - Model.DonHang.NgayKhachXacNhan.Value).TotalDays;
+                var hasReturn = ViewData["HasReturn"] as bool? ?? false;
+                @* Logic này sẽ check trong code-behind *@
+
+                if (daysSince <= 7)
+                {
+                    <div class="return-cta-banner">
+                        <div class="return-cta-icon">
+                            <i class="fas fa-rotate-left"></i>
+                        </div>
+                        <div class="return-cta-content">
+                            <strong>SẢN PHẨM CÓ VẤN ĐỀ?</strong>
+                            <p>Bạn còn <strong>@((int)(7 - daysSince)) ngày</strong> để yêu cầu hoàn đơn. Sau thời hạn này, yêu cầu sẽ không được chấp nhận.</p>
+                        </div>
+                        <a href="/TaiKhoan/HoanDon/Tao/@Model.DonHang.Id" class="btn-return-cta">
+                            YÊU CẦU HOÀN ĐƠN <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                }
+            }
+
+            <!-- ORDER DETAILS -->
+            <div class="success-details">
+                <div class="success-grid">
+                    <!-- ITEMS -->
+                    <div class="success-section">
+                        <h3 class="section-title">
+                            <span class="section-num">01</span> SẢN PHẨM ĐÃ ĐẶT
+                        </h3>
+                        <div class="success-items">
+                            @foreach (var ct in Model.DonHang.ChiTietDonHangs)
+                            {
+                                var isReviewed = Model.ReviewedProductIds.Contains(ct.SanPhamId);
+                                <div class="success-item">
+                                    <div class="item-img">
+                                        @if (ct.SanPham != null && !string.IsNullOrEmpty(ct.SanPham.HinhAnh))
+                                        {
+                                            <img src="@ct.SanPham.HinhAnh" alt="@ct.SanPham.TenSanPham" />
+                                        }
+                                        <span class="item-qty">@ct.SoLuong</span>
+                                    </div>
+                                    <div class="item-info">
+                                        <h4>@(ct.SanPham?.TenSanPham ?? "Sản phẩm")</h4>
+                                        <div class="item-meta">@ct.DonGia.ToString("N0")₫ × @ct.SoLuong</div>
+
+                                        @if (Model.DonHang.TrangThai == "Đã giao")
+                                        {
+                                            if (isReviewed)
+                                            {
+                                                <span class="reviewed-badge">
+                                                    <i class="fas fa-circle-check"></i> Đã đánh giá
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <a href="/SanPham/ChiTiet/@ct.SanPhamId?orderId=@Model.DonHang.Id#reviews" class="btn-review-now">
+                                                    <i class="fas fa-star"></i> Đánh giá ngay
+                                                </a>
+                                            }
+                                        }
+                                    </div>
+                                    <div class="item-price">@ct.ThanhTien.ToString("N0")₫</div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- INFO -->
+                    <div class="success-section">
+                        <h3 class="section-title">
+                            <span class="section-num">02</span> THÔNG TIN ĐƠN HÀNG
+                        </h3>
+                        <div class="info-list">
+                            <div class="info-row">
+                                <span>Mã đơn hàng:</span>
+                                <strong>#FS@(Model.DonHang.Id.ToString("D6"))</strong>
+                            </div>
+                            <div class="info-row">
+                                <span>Trạng thái:</span>
+                                <strong style="color:@heroColor">@Model.DonHang.TrangThai</strong>
+                            </div>
+                            <div class="info-row">
+                                <span>Ngày đặt:</span>
+                                <strong>@Model.DonHang.NgayDat.ToString("dd/MM/yyyy HH:mm")</strong>
+                            </div>
+                            <div class="info-row">
+                                <span>Họ tên:</span>
+                                <strong>@Model.DonHang.HoTen</strong>
+                            </div>
+                            <div class="info-row">
+                                <span>SĐT:</span>
+                                <strong>@Model.DonHang.SoDienThoai</strong>
+                            </div>
+                            @if (!string.IsNullOrEmpty(Model.DonHang.Email))
+                            {
+                                <div class="info-row">
+                                    <span>Email:</span>
+                                    <strong>@Model.DonHang.Email</strong>
+                                </div>
+                            }
+                            <div class="info-row">
+                                <span>Địa chỉ:</span>
+                                <strong>@Model.DonHang.DiaChi</strong>
+                            </div>
+                            @if (!string.IsNullOrEmpty(Model.DonHang.GhiChu))
+                            {
+                                <div class="info-row">
+                                    <span>Ghi chú:</span>
+                                    <strong>@Model.DonHang.GhiChu</strong>
+                                </div>
+                            }
+                            <div class="info-row">
+                                <span>Phương thức TT:</span>
+                                <strong class="text-accent">@Model.DonHang.PhuongThucThanhToan</strong>
+                            </div>
+                            <div class="info-row total-row">
+                                <span>Tổng cộng:</span>
+                                <strong class="total-amount">@Model.DonHang.TongTien.ToString("N0")₫</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="success-actions">
+                <a href="/SanPham" class="btn-action btn-secondary">
+                    <i class="fas fa-bag-shopping"></i> TIẾP TỤC MUA SẮM
+                </a>
+                <a href="/TaiKhoan/DonHang" class="btn-action btn-primary">
+                    XEM TẤT CẢ ĐƠN HÀNG <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        }
+    </div>
+</section>
+
+<style>
+    .success-page {
+        background: var(--bg);
+        min-height: 80vh;
+        padding: 80px 0 120px;
+    }
+
+    .success-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 40px;
+    }
+
+    /* HERO */
+    .success-hero {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .success-icon-wrap {
+        position: relative;
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 40px;
+    }
+
+    .success-icon-ring {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        opacity: 0.15;
+        animation: pulse-ring 2s ease-in-out infinite;
+    }
+
+    @@keyframes pulse-ring {
+        0%, 100% {
+            transform: scale(1);
+            opacity: 0.15;
+        }
+
+        50% {
+            transform: scale(1.15);
+            opacity: 0.05;
+        }
+    }
+
+    .success-icon {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 48px;
+        animation: bounce-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    @@keyframes bounce-in {
+        0% {
+            transform: scale(0);
+        }
+
+        100% {
+            transform: scale(1);
+        }
+    }
+
+    .success-title {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-size: clamp(48px, 8vw, 96px);
+        line-height: 0.9;
+        letter-spacing: -3px;
+        text-transform: uppercase;
+        margin: 14px 0 22px;
+    }
+
+        .success-title .text-accent {
+            font-style: italic;
+        }
+
+    .success-subtitle {
+        font-size: 16px;
+        color: var(--gray);
+        margin-bottom: 0;
+        line-height: 1.6;
+    }
+
+        .success-subtitle strong {
+            color: var(--ink);
+            font-family: 'Archivo', sans-serif;
+            font-weight: 900;
+        }
+
+    /* ═══ ORDER PROGRESS TIMELINE ═══ */
+    .order-progress {
+        background: white;
+        border: 1px solid var(--gray-mid);
+        padding: 30px 35px;
+        margin-bottom: 40px;
+    }
+
+    .progress-title {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-size: 16px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin: 0 0 25px;
+        padding-bottom: 16px;
+        border-bottom: 2px solid var(--ink);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+        .progress-title i {
+            color: var(--accent);
+        }
+
+    .progress-timeline {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .progress-step {
+        display: flex;
+        gap: 18px;
+        padding-bottom: 22px;
+        position: relative;
+    }
+
+        .progress-step:not(:last-child)::before {
+            content: '';
+            position: absolute;
+            left: 19px;
+            top: 40px;
+            bottom: 0;
+            width: 2px;
+            background: var(--gray-mid);
+        }
+
+    .step-marker {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--gray-light);
+        color: var(--gray);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        flex-shrink: 0;
+        z-index: 1;
+    }
+
+    .progress-step.done .step-marker {
+        background: #e8f5e9;
+        color: #2e7d32;
+    }
+
+    .progress-step.current .step-marker {
+        box-shadow: 0 0 0 4px rgba(255,77,0,0.15);
+    }
+
+    .step-content {
+        flex: 1;
+        padding-top: 8px;
+    }
+
+    .step-title {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 800;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .step-time {
+        font-size: 12px;
+        color: var(--gray);
+        margin-top: 3px;
+    }
+
+    .step-reason {
+        margin-top: 8px;
+        padding: 8px 12px;
+        background: #fff8e1;
+        border-left: 3px solid #f9a825;
+        font-size: 13px;
+        color: #555;
+        font-style: italic;
+    }
+
+        .step-reason i {
+            color: #f9a825;
+            margin-right: 6px;
+            font-size: 11px;
+        }
+
+    /* DETAILS */
+    .success-details {
+        margin-bottom: 50px;
+    }
+
+    .success-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 30px;
+    }
+
+    .success-section {
+        background: white;
+        border: 1px solid var(--gray-mid);
+        padding: 30px;
+    }
+
+    .section-title {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-size: 16px;
+        letter-spacing: 1px;
+        margin-bottom: 22px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--gray-mid);
+        text-transform: uppercase;
+    }
+
+    .section-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        background: var(--ink);
+        color: white;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-style: italic;
+        font-size: 14px;
+    }
+
+    .success-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--gray-mid);
+    }
+
+        .success-item:last-child {
+            border-bottom: none;
+        }
+
+    .item-img {
+        position: relative;
+        width: 70px;
+        height: 85px;
+        background: var(--gray-light);
+        flex-shrink: 0;
+    }
+
+        .item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .item-qty {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: var(--ink);
+        color: white;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 800;
+        font-size: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .item-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+        .item-info h4 {
+            font-family: 'Archivo', sans-serif;
+            font-weight: 800;
+            font-size: 14px;
+            margin: 0 0 4px;
+            text-transform: uppercase;
+        }
+
+    .item-meta {
+        font-size: 12px;
+        color: var(--gray);
+    }
+
+    .item-price {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-size: 15px;
+        color: var(--accent);
+    }
+
+    .btn-review-now {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 8px;
+        padding: 6px 14px;
+        background: var(--accent);
+        color: white !important;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 800;
+        font-size: 11px;
+        letter-spacing: 1px;
+        text-decoration: none;
+        text-transform: uppercase;
+        transition: all 0.2s;
+    }
+
+        .btn-review-now:hover {
+            background: var(--ink);
+            gap: 12px;
+        }
+
+    .reviewed-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 8px;
+        padding: 5px 12px;
+        background: #e8f5e9;
+        color: #2e7d32;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 700;
+        font-size: 11px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        border: 1px solid #2e7d32;
+    }
+
+    /* INFO LIST */
+    .info-list {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 18px;
+        padding: 10px 0;
+        border-bottom: 1px dashed var(--gray-mid);
+        font-size: 14px;
+    }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-row > span {
+            color: var(--gray);
+            flex-shrink: 0;
+        }
+
+        .info-row > strong {
+            color: var(--ink);
+            text-align: right;
+            font-weight: 600;
+        }
+
+    .total-row {
+        padding-top: 18px !important;
+        margin-top: 8px;
+        border-top: 2px solid var(--ink) !important;
+        border-bottom: none !important;
+    }
+
+        .total-row > span {
+            font-family: 'Archivo', sans-serif;
+            font-weight: 800;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--ink) !important;
+        }
+
+    .total-amount {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900 !important;
+        font-style: italic;
+        font-size: 26px !important;
+        color: var(--accent) !important;
+    }
+
+    /* ACTIONS */
+    .success-actions {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .btn-action {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 18px 38px;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-size: 14px;
+        letter-spacing: 2px;
+        text-decoration: none;
+        text-transform: uppercase;
+        transition: all 0.3s;
+    }
+
+    .btn-secondary {
+        background: transparent;
+        color: var(--ink) !important;
+        border: 2px solid var(--ink);
+    }
+
+        .btn-secondary:hover {
+            background: var(--ink);
+            color: white !important;
+            gap: 18px;
+        }
+
+    .btn-primary {
+        background: var(--accent);
+        color: white !important;
+        border: 2px solid var(--accent);
+    }
+
+        .btn-primary:hover {
+            background: var(--ink);
+            border-color: var(--ink);
+            gap: 18px;
+        }
+
+    /* ERROR */
+    .success-error {
+        text-align: center;
+        padding: 100px 20px;
+    }
+
+        .success-error i {
+            font-size: 80px;
+            color: #d63b1a;
+            margin-bottom: 20px;
+        }
+
+        .success-error h2 {
+            font-family: 'Archivo', sans-serif;
+            font-weight: 900;
+            font-size: 32px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .success-error p {
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+
+    .btn-success-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 36px;
+        background: var(--accent);
+        color: white !important;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-decoration: none;
+        transition: all 0.3s;
+    }
+
+        .btn-success-back:hover {
+            gap: 18px;
+        }
+
+    @@media (max-width: 992px) {
+        .success-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .success-container {
+            padding: 0 20px;
+        }
+    }
+    /* ═══ BANNER XÁC NHẬN NHẬN HÀNG ═══ */
+    .confirm-receipt-banner {
+        background: linear-gradient(135deg, #fff5f0 0%, #ffe8d6 100%);
+        border: 2px solid var(--accent);
+        padding: 30px 35px;
+        margin-bottom: 40px;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .confirm-receipt-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: var(--accent);
+            opacity: 0.08;
+            border-radius: 50%;
+            transform: translate(60px, -60px);
+        }
+
+    .confirm-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
+        margin-bottom: 25px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .confirm-icon {
+        width: 60px;
+        height: 60px;
+        background: var(--accent);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+        flex-shrink: 0;
+        box-shadow: 0 6px 20px rgba(255,77,0,0.3);
+    }
+
+    .confirm-title {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-size: 20px;
+        letter-spacing: 0.5px;
+        margin: 0 0 8px;
+        text-transform: uppercase;
+    }
+
+    .confirm-desc {
+        font-size: 14px;
+        color: var(--ink);
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    .confirm-countdown {
+        display: block;
+        margin-top: 8px;
+        font-size: 13px;
+        color: var(--accent);
+        font-weight: 600;
+    }
+
+        .confirm-countdown strong {
+            font-family: 'Archivo', sans-serif;
+            font-weight: 900;
+            font-style: italic;
+        }
+
+    .confirm-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        position: relative;
+        z-index: 1;
+    }
+
+    .btn-confirm-receipt {
+        flex: 1;
+        min-width: 280px;
+        padding: 18px 30px;
+        background: var(--accent);
+        color: white;
+        border: 2px solid var(--accent);
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-size: 15px;
+        letter-spacing: 2px;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        text-transform: uppercase;
+    }
+
+        .btn-confirm-receipt:hover {
+            background: var(--ink);
+            border-color: var(--ink);
+            gap: 18px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+
+    .btn-dispute {
+        padding: 16px 26px;
+        background: white;
+        color: #d63b1a !important;
+        border: 2px solid #d63b1a;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 800;
+        font-size: 13px;
+        letter-spacing: 1px;
+        text-decoration: none;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-transform: uppercase;
+    }
+
+        .btn-dispute:hover {
+            background: #d63b1a;
+            color: white !important;
+        }
+
+    /* Alert khiếu nại đang xử lý */
+    .alert-khieu-nai {
+        background: #fff3e0;
+        border-left: 4px solid #d84315;
+        padding: 20px 26px;
+        margin-bottom: 40px;
+        display: flex;
+        gap: 18px;
+        align-items: flex-start;
+    }
+
+        .alert-khieu-nai i {
+            font-size: 28px;
+            color: #d84315;
+            margin-top: 2px;
+        }
+
+        .alert-khieu-nai strong {
+            display: block;
+            font-family: 'Archivo', sans-serif;
+            font-weight: 900;
+            font-size: 15px;
+            color: #d84315;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .alert-khieu-nai p {
+            margin: 0;
+            font-size: 14px;
+            color: var(--ink);
+            line-height: 1.6;
+        }
+
+        .alert-khieu-nai a {
+            color: #d84315;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+    .alert-success-msg, .alert-error-msg {
+        padding: 14px 22px;
+        margin-bottom: 30px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        animation: slideIn 0.3s;
+    }
+
+    .alert-success-msg {
+        background: #e8f5e9;
+        border-left: 4px solid #2e7d32;
+        color: #2e7d32;
+    }
+
+    .alert-error-msg {
+        background: #ffebee;
+        border-left: 4px solid #d63b1a;
+        color: #d63b1a;
+    }
+
+    @@keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .return-cta-banner {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        background: #fff3e0;
+        border: 2px solid #e65100;
+        padding: 22px 28px;
+        margin-bottom: 30px;
+    }
+
+    .return-cta-icon {
+        width: 50px;
+        height: 50px;
+        background: #e65100;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        flex-shrink: 0;
+    }
+
+    .return-cta-content {
+        flex: 1;
+    }
+
+        .return-cta-content strong {
+            display: block;
+            font-family: 'Archivo', sans-serif;
+            font-weight: 900;
+            font-size: 14px;
+            letter-spacing: 1px;
+            color: #e65100;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        .return-cta-content p {
+            margin: 0;
+            font-size: 13px;
+            color: var(--ink);
+        }
+
+            .return-cta-content p strong {
+                display: inline;
+                font-size: 13px;
+                letter-spacing: 0;
+            }
+
+    .btn-return-cta {
+        padding: 14px 24px;
+        background: #e65100;
+        color: white !important;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 800;
+        font-size: 13px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        border: 2px solid #e65100;
+        white-space: nowrap;
+    }
+
+        .btn-return-cta:hover {
+            background: var(--ink);
+            border-color: var(--ink);
+            gap: 16px;
+        }
+
+    @@media (max-width: 768px) {
+        .return-cta-banner {
+            flex-direction: column;
+            text-align: center;
+        }
+    }
+</style>

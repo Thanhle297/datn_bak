@@ -1,0 +1,555 @@
+﻿@page
+@model FashionShop.Pages.TaiKhoan.HoanDon.IndexModel
+@using FashionShop.Services
+@using FashionShop.Models
+@{
+    ViewData["Title"] = "Yêu cầu hoàn đơn của tôi";
+}
+
+<section class="myhd-page">
+    <div class="myhd-breadcrumb">
+        <div class="myhd-container">
+            <a href="/">Trang chủ</a> <span>/</span>
+            <a href="/TaiKhoan/DonHang">Tài khoản</a> <span>/</span>
+            <span class="current">Yêu cầu hoàn đơn</span>
+        </div>
+    </div>
+
+    <div class="myhd-container">
+        <div class="myhd-header">
+            <span class="meta-label" style="color:#e65100">— TÀI KHOẢN</span>
+            <h1 class="myhd-title">YÊU CẦU <span class="text-accent">HOÀN ĐƠN</span></h1>
+            <p class="myhd-subtitle">Theo dõi các yêu cầu hoàn đơn của bạn</p>
+        </div>
+
+        @if (!Model.YeuCaus.Any())
+        {
+            <div class="empty-state">
+                <i class="far fa-face-smile-beam"></i>
+                <h3>CHƯA CÓ YÊU CẦU HOÀN ĐƠN NÀO</h3>
+                <p>Bạn chưa từng yêu cầu hoàn đơn nào cả</p>
+                <a href="/TaiKhoan/DonHang" class="btn-back">XEM ĐƠN HÀNG <i class="fas fa-arrow-right"></i></a>
+            </div>
+        }
+        else
+        {
+            <div class="myhd-list">
+                @foreach (var yc in Model.YeuCaus)
+                {
+                    var (icon, color, bgColor) = TrangThaiService.GetHoanDonStatusUI(yc.TrangThai);
+                    var imgs = string.IsNullOrEmpty(yc.HinhAnh) ? new string[0] : yc.HinhAnh.Split(';', StringSplitOptions.RemoveEmptyEntries);
+                    var lichSu = Model.LichSuMap.GetValueOrDefault(yc.Id, new List<LichSuTrangThai>());
+
+                    <div class="myhd-card">
+                        <div class="myhd-card-head">
+                            <div>
+                                <div class="myhd-code">Yêu cầu #HD@(yc.Id.ToString("D5"))</div>
+                                <div class="myhd-meta">
+                                    <i class="far fa-clock"></i> @yc.NgayTao.ToString("dd/MM/yyyy HH:mm")
+                                    @if (yc.DonHang != null)
+                                    {
+                                        <span> · <a href="/DatHang/ThanhCong/@yc.DonHang.Id" style="color:var(--accent); font-weight:700">Đơn #FS@(yc.DonHang.Id.ToString("D6"))</a></span>
+                                    }
+                                </div>
+                            </div>
+                            <span class="myhd-badge" style="background:@bgColor; color:@color; border-color:@color">
+                                <i class="fas @icon"></i> @yc.TrangThai
+                            </span>
+                        </div>
+
+                        <div class="myhd-card-body">
+                            <div class="myhd-reason">
+                                <strong>Lý do:</strong> @yc.LyDoChinh
+                            </div>
+                            <div class="myhd-desc">
+                                <i class="fas fa-quote-left"></i> @yc.MoTaChiTiet
+                            </div>
+
+                            @if (imgs.Any())
+                            {
+                                <div class="myhd-images">
+                                    @foreach (var img in imgs)
+                                    {
+                                        <a href="@img" target="_blank"><img src="@img" /></a>
+                                    }
+                                </div>
+                            }
+
+                            <div class="myhd-bank">
+                                <i class="fas fa-building-columns"></i>
+                                <div>
+                                    <strong>Tài khoản nhận hoàn tiền</strong>
+                                    <div>@yc.SoTaiKhoan - @yc.ChuTaiKhoan</div>
+                                    <small>@yc.NganHang</small>
+                                </div>
+                            </div>
+
+                            @if (!string.IsNullOrEmpty(yc.HuongDanGuiHang))
+                            {
+                                <div class="myhd-instruction">
+                                    <div class="myhd-instruction-head">
+                                        <i class="fas fa-truck"></i>
+                                        <strong>HƯỚNG DẪN GỬI HÀNG</strong>
+                                    </div>
+                                    <p>@yc.HuongDanGuiHang</p>
+                                </div>
+                            }
+
+                            @if (!string.IsNullOrEmpty(yc.PhanHoiAdmin))
+                            {
+                                <div class="myhd-response @(yc.TrangThai == "Từ chối" ? "rejected" : "")">
+                                    <div class="myhd-response-head">
+                                        <i class="fas fa-shop"></i>
+                                        <strong>@(yc.TrangThai == "Từ chối" ? "LÝ DO TỪ CHỐI" : "PHẢN HỒI TỪ SHOP")</strong>
+                                        @if (yc.NgayXuLy.HasValue)
+                                        {
+                                            <small>· @yc.NgayXuLy.Value.ToString("dd/MM/yyyy HH:mm")</small>
+                                        }
+                                    </div>
+                                    <p>@yc.PhanHoiAdmin</p>
+                                </div>
+                            }
+
+                            <!-- Timeline -->
+                            @if (lichSu.Any())
+                            {
+                                <div class="myhd-timeline">
+                                    <h5>TIẾN TRÌNH XỬ LÝ</h5>
+                                    <div class="timeline-mini">
+                                        @foreach (var ls in lichSu)
+                                        {
+                                            var (lsIcon, lsColor, lsBg) = TrangThaiService.GetHoanDonStatusUI(ls.TrangThaiMoi);
+                                            var isLast = ls == lichSu.LastOrDefault();
+                                            <div class="timeline-mini-item @(isLast ? "current" : "")">
+                                                <div class="timeline-mini-marker" style="background:@lsBg; color:@lsColor;">
+                                                    <i class="fas @lsIcon"></i>
+                                                </div>
+                                                <div class="timeline-mini-content">
+                                                    <strong>@ls.TrangThaiMoi</strong>
+                                                    <small>@ls.NgayDoi.ToString("dd/MM HH:mm") · @ls.NguoiThucHien</small>
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>
+
+<style>
+    .myhd-page {
+        background: var(--bg);
+        padding-bottom: 100px;
+        min-height: 80vh;
+    }
+
+    .myhd-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 40px;
+    }
+
+    .myhd-breadcrumb {
+        padding: 25px 0;
+        background: var(--gray-light);
+        margin-bottom: 50px;
+        font-size: 13px;
+    }
+
+        .myhd-breadcrumb a {
+            color: var(--gray);
+            text-decoration: none;
+        }
+
+            .myhd-breadcrumb a:hover {
+                color: var(--accent);
+            }
+
+        .myhd-breadcrumb span {
+            margin: 0 10px;
+            color: var(--gray-mid);
+        }
+
+        .myhd-breadcrumb .current {
+            color: var(--ink);
+            font-weight: 600;
+            margin-left: 0;
+        }
+
+    .myhd-header {
+        margin-bottom: 30px;
+    }
+
+    .myhd-title {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-size: clamp(40px, 6vw, 64px);
+        line-height: 1;
+        letter-spacing: -1.5px;
+        text-transform: uppercase;
+        margin: 12px 0 12px;
+    }
+
+    .myhd-subtitle {
+        color: var(--gray);
+        font-size: 15px;
+        margin: 0;
+    }
+
+    .myhd-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .myhd-card {
+        background: white;
+        border: 1px solid var(--gray-mid);
+        transition: all 0.2s;
+    }
+
+        .myhd-card:hover {
+            border-color: var(--ink);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+        }
+
+    .myhd-card-head {
+        padding: 18px 24px;
+        background: var(--gray-light);
+        border-bottom: 1px solid var(--gray-mid);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .myhd-code {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-size: 18px;
+        text-transform: uppercase;
+    }
+
+    .myhd-meta {
+        font-size: 12px;
+        color: var(--gray);
+        margin-top: 4px;
+    }
+
+        .myhd-meta i {
+            color: var(--accent);
+            margin-right: 4px;
+        }
+
+    .myhd-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 800;
+        font-size: 12px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        border: 1px solid;
+    }
+
+    .myhd-card-body {
+        padding: 22px 24px;
+    }
+
+    .myhd-reason {
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+        .myhd-reason strong {
+            font-family: 'Archivo', sans-serif;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: var(--gray);
+            margin-right: 8px;
+        }
+
+    .myhd-desc {
+        padding: 14px 18px;
+        background: var(--gray-light);
+        border-left: 3px solid #e65100;
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: 16px;
+        font-style: italic;
+    }
+
+        .myhd-desc i {
+            color: #e65100;
+            margin-right: 8px;
+            font-size: 11px;
+        }
+
+    .myhd-images {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+    }
+
+        .myhd-images a {
+            width: 100px;
+            height: 100px;
+        }
+
+        .myhd-images img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border: 1px solid var(--gray-mid);
+            cursor: zoom-in;
+        }
+
+    .myhd-bank {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        padding: 14px 18px;
+        background: #e0f2f1;
+        border-left: 3px solid #00695c;
+        margin-bottom: 16px;
+    }
+
+        .myhd-bank i {
+            font-size: 22px;
+            color: #00695c;
+        }
+
+        .myhd-bank strong {
+            display: block;
+            font-family: 'Archivo', sans-serif;
+            font-weight: 900;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            color: #00695c;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        .myhd-bank > div > div {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .myhd-bank small {
+            color: var(--gray);
+        }
+
+    .myhd-instruction {
+        background: #e3f2fd;
+        border-left: 4px solid #1565c0;
+        padding: 16px 22px;
+        margin: 16px 0;
+    }
+
+    .myhd-instruction-head {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+    }
+
+        .myhd-instruction-head i {
+            color: #1565c0;
+        }
+
+        .myhd-instruction-head strong {
+            font-family: 'Archivo', sans-serif;
+            font-weight: 900;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            color: #0d47a1;
+        }
+
+    .myhd-instruction p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.6;
+        white-space: pre-wrap;
+    }
+
+    .myhd-response {
+        background: #e8f5e9;
+        border-left: 4px solid #2e7d32;
+        padding: 18px 22px;
+        margin-top: 16px;
+    }
+
+        .myhd-response.rejected {
+            background: #ffebee;
+            border-left-color: #c62828;
+        }
+
+            .myhd-response.rejected .myhd-response-head i,
+            .myhd-response.rejected .myhd-response-head strong {
+                color: #c62828;
+            }
+
+    .myhd-response-head {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+    }
+
+        .myhd-response-head i {
+            color: #2e7d32;
+        }
+
+        .myhd-response-head strong {
+            font-family: 'Archivo', sans-serif;
+            font-weight: 900;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            color: #2e7d32;
+        }
+
+        .myhd-response-head small {
+            color: #555;
+            font-size: 11px;
+        }
+
+    .myhd-response p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .myhd-timeline {
+        margin-top: 20px;
+        padding-top: 18px;
+        border-top: 1px dashed var(--gray-mid);
+    }
+
+        .myhd-timeline h5 {
+            font-family: 'Archivo', sans-serif;
+            font-weight: 900;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            margin: 0 0 12px;
+            color: var(--gray);
+            text-transform: uppercase;
+        }
+
+    .timeline-mini {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .timeline-mini-item {
+        display: flex;
+        gap: 14px;
+        padding-bottom: 14px;
+        position: relative;
+    }
+
+        .timeline-mini-item:not(:last-child)::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 32px;
+            bottom: 0;
+            width: 2px;
+            background: var(--gray-mid);
+        }
+
+    .timeline-mini-marker {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        flex-shrink: 0;
+        z-index: 1;
+    }
+
+    .timeline-mini-item.current .timeline-mini-marker {
+        box-shadow: 0 0 0 3px rgba(230,81,0,0.2);
+    }
+
+    .timeline-mini-content {
+        padding-top: 6px;
+    }
+
+        .timeline-mini-content strong {
+            display: block;
+            font-family: 'Archivo', sans-serif;
+            font-weight: 800;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        .timeline-mini-content small {
+            color: var(--gray);
+            font-size: 11px;
+        }
+
+    .empty-state {
+        text-align: center;
+        padding: 100px 20px;
+        background: var(--gray-light);
+    }
+
+        .empty-state i {
+            font-size: 70px;
+            color: #2e7d32;
+            margin-bottom: 25px;
+        }
+
+        .empty-state h3 {
+            font-family: 'Archivo', sans-serif;
+            font-weight: 900;
+            font-size: 24px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .empty-state p {
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+
+    .btn-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 36px;
+        background: var(--ink);
+        color: white !important;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-decoration: none;
+        transition: all 0.3s;
+        text-transform: uppercase;
+    }
+
+        .btn-back:hover {
+            background: var(--accent);
+            gap: 18px;
+        }
+
+    @@media (max-width: 768px) {
+        .myhd-container {
+            padding: 0 20px;
+        }
+    }
+</style>

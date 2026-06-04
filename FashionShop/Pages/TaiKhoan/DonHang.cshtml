@@ -1,0 +1,1201 @@
+﻿@page
+@model FashionShop.Pages.TaiKhoan.DonHangModel
+@{
+    ViewData["Title"] = "Đơn hàng của tôi";
+}
+
+<section class="orders-page">
+    <!-- BREADCRUMB -->
+    <div class="orders-breadcrumb">
+        <div class="orders-container">
+            <a href="/">Trang chủ</a>
+            <span>/</span>
+            <span class="current">Đơn hàng của tôi</span>
+        </div>
+    </div>
+
+    <div class="orders-container">
+        <div class="orders-header">
+            <span class="meta-label">— TÀI KHOẢN</span>
+            <h1 class="orders-title">ĐƠN <span class="text-accent">HÀNG</span></h1>
+            <p class="orders-subtitle">Theo dõi và quản lý tất cả đơn hàng của bạn tại đây</p>
+        </div>
+
+        @if (TempData["Message"] != null)
+        {
+            <div class="toast-message">
+                <i class="fas fa-circle-check"></i> @TempData["Message"]
+            </div>
+        }
+
+        <!-- FILTER TABS -->
+        <div class="filter-tabs">
+            <a asp-route-filter="All" class="filter-tab @(Model.CurrentFilter == "All" ? "active" : "")">
+                Tất cả <span class="tab-count">@Model.StatusCounts["All"]</span>
+            </a>
+            <a asp-route-filter="Chờ xác nhận" class="filter-tab @(Model.CurrentFilter == "Chờ xác nhận" ? "active" : "")">
+                Chờ xác nhận <span class="tab-count">@Model.StatusCounts["Chờ xác nhận"]</span>
+            </a>
+            <a asp-route-filter="Đã xác nhận" class="filter-tab @(Model.CurrentFilter == "Đã xác nhận" ? "active" : "")">
+                Đã xác nhận <span class="tab-count">@Model.StatusCounts["Đã xác nhận"]</span>
+            </a>
+            <a asp-route-filter="Đang giao" class="filter-tab @(Model.CurrentFilter == "Đang giao" ? "active" : "")">
+                Đang giao <span class="tab-count">@Model.StatusCounts["Đang giao"]</span>
+            </a>
+            <a asp-route-filter="Đã giao" class="filter-tab @(Model.CurrentFilter == "Đã giao" ? "active" : "")">
+                Đã giao <span class="tab-count">@Model.StatusCounts["Đã giao"]</span>
+            </a>
+            <a asp-route-filter="Hoàn thành" class="filter-tab @(Model.CurrentFilter == "Hoàn thành" ? "active" : "")">
+                Đã mua <span class="tab-count tab-count-completed">@Model.StatusCounts.GetValueOrDefault("Hoàn thành", 0)</span>
+            </a>
+            <a asp-route-filter="Hủy" class="filter-tab @(Model.CurrentFilter == "Hủy" ? "active" : "")">
+                Đã hủy <span class="tab-count">@Model.StatusCounts["Hủy"]</span>
+            </a>
+        </div>
+
+        <!-- ORDERS LIST -->
+        @if (!Model.Orders.Any())
+        {
+            <div class="empty-orders">
+                <i class="fas fa-box-open"></i>
+                <h3>CHƯA CÓ ĐƠN HÀNG NÀO</h3>
+                <p>Bạn chưa có đơn hàng nào trong danh mục này</p>
+                <a href="/SanPham" class="btn-shop-now">
+                    BẮT ĐẦU MUA SẮM <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="orders-list">
+                @foreach (var order in Model.Orders)
+                {
+                    var statusClass = order.TrangThai switch
+                    {
+                        "Chờ xác nhận" => "status-pending",
+                        "Đã xác nhận" => "status-confirmed",
+                        "Đang giao" => "status-shipping",
+                        "Đã giao" => "status-delivered",
+                        "Hoàn thành" => "status-completed",
+                        "Hủy" => "status-cancelled",
+                        _ => "status-pending"
+                    };
+
+                    var totalItems = order.ChiTietDonHangs.Sum(c => c.SoLuong);
+                    var hasReturn = Model.OrdersWithReturnRequest.Contains(order.Id);
+                    var canReturn = order.NgayKhachXacNhan.HasValue
+                                    && (DateTime.Now - order.NgayKhachXacNhan.Value).TotalDays <= 7;
+                    var reviewedIds = Model.ReviewedProductsByOrder.GetValueOrDefault(order.Id, new HashSet<int>());
+                    var unreviewedProducts = order.ChiTietDonHangs.Where(c => !reviewedIds.Contains(c.SanPhamId)).ToList();
+                    var unreviewedCount = unreviewedProducts.Count;
+                    var firstUnreviewedId = unreviewedProducts.FirstOrDefault()?.SanPhamId;
+                    var allReviewed = unreviewedCount == 0 && order.ChiTietDonHangs.Any();
+
+                    <div class="order-card">
+                        <!-- HEADER -->
+                        <div class="order-card-header">
+                            <div class="order-info-left">
+                                <div class="order-code">#FS@(order.Id.ToString("D6"))</div>
+                                <div class="order-date">
+                                    <i class="far fa-calendar"></i> @order.NgayDat.ToString("dd/MM/yyyy HH:mm")
+                                </div>
+                                <div class="order-payment">
+                                    @if (order.PhuongThucThanhToan == "Chuyển khoản")
+                                    {
+                                        <i class="fas fa-qrcode"></i> <span>Chuyển khoản</span>
+                                    }
+                                    else
+                                    {
+                                        <i class="fas fa-money-bill-wave"></i> <span>COD</span>
+                                    }
+                                </div>
+                            </div>
+                            <div class="order-status @statusClass">
+                                @order.TrangThai
+                            </div>
+                        </div>
+
+                        <!-- PRODUCTS PREVIEW -->
+                        <div class="order-products">
+                            <div class="products-thumbs">
+                                @foreach (var ct in order.ChiTietDonHangs.Take(4))
+                                {
+                                    <div class="product-thumb">
+                                        @if (ct.SanPham != null && !string.IsNullOrEmpty(ct.SanPham.HinhAnh))
+                                        {
+                                            <img src="@ct.SanPham.HinhAnh" alt="@ct.SanPham.TenSanPham" />
+                                        }
+                                    </div>
+                                }
+                                @if (order.ChiTietDonHangs.Count > 4)
+                                {
+                                    <div class="product-thumb more-thumb">
+                                        +@(order.ChiTietDonHangs.Count - 4)
+                                    </div>
+                                }
+                            </div>
+                            <div class="order-summary-info">
+                                <div class="summary-items-count">@totalItems sản phẩm</div>
+                                <div class="summary-total">@order.TongTien.ToString("N0")₫</div>
+                            </div>
+                        </div>
+
+                        <!-- FOOTER -->
+                        <div class="order-card-footer">
+                            @if (order.TrangThai == "Chờ xác nhận")
+                            {
+                                <form method="post" asp-page-handler="Cancel" asp-route-id="@order.Id" class="cancel-form"
+                                      onsubmit="return confirm('Bạn chắc chắn muốn hủy đơn hàng này?');">
+                                    <button type="submit" class="btn-cancel">
+                                        <i class="fas fa-xmark"></i> HỦY ĐƠN
+                                    </button>
+                                </form>
+                            }
+
+                            @* ✨ NÚT MUA LẠI + HOÀN ĐƠN cho đơn Hoàn thành ✨ *@
+                            @if (order.TrangThai == "Hoàn thành")
+                            {
+                                @* ✨ NÚT ĐÁNH GIÁ ✨ *@
+                                @if (allReviewed)
+                                {
+                                    <span class="btn-reviewed-all">
+                                        <i class="fas fa-circle-check"></i> ĐÃ ĐÁNH GIÁ
+                                    </span>
+                                }
+                                else if (firstUnreviewedId.HasValue)
+                                {
+                                    <button type="button" class="btn-review-order" onclick="openReviewModal(@order.Id)">
+                                        <i class="fas fa-star"></i> ĐÁNH GIÁ
+                                        @if (unreviewedCount > 1)
+                                        {
+                                            <span class="review-badge">@unreviewedCount</span>
+                                        }
+                                    </button>
+                                }
+
+                                <form method="post" asp-page-handler="MuaLai" asp-route-id="@order.Id" class="cancel-form">
+                                    <button type="submit" class="btn-mua-lai">
+                                        <i class="fas fa-cart-plus"></i> MUA LẠI
+                                    </button>
+                                </form>
+
+                                @if (canReturn && !hasReturn)
+                                {
+                                    <a href="/TaiKhoan/HoanDon/Tao/@order.Id" class="btn-hoan-don">
+                                        <i class="fas fa-rotate-left"></i> HOÀN ĐƠN
+                                    </a>
+                                }
+                                else if (hasReturn)
+                                {
+                                    <a href="/TaiKhoan/HoanDon" class="btn-hoan-don-disabled">
+                                        <i class="fas fa-circle-info"></i> XEM YÊU CẦU HOÀN
+                                    </a>
+                                }
+                            }
+
+                            <a href="/DatHang/ThanhCong/@order.Id" class="btn-detail">
+                                XEM CHI TIẾT <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+    <script>
+            function openReviewModal(orderId) {
+                const modal = document.getElementById('reviewModal-' + orderId);
+                if (modal) {
+                    modal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }
+            }
+
+            function closeReviewModal(orderId) {
+                const modal = document.getElementById('reviewModal-' + orderId);
+                if (modal) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            }
+
+            // Đóng modal khi nhấn Esc
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    document.querySelectorAll('.review-modal.active').forEach(m => {
+                        m.classList.remove('active');
+                    });
+                    document.body.style.overflow = '';
+                }
+            });
+
+            // Preview images
+            const previewFiles = {};
+
+            function previewReviewImages(input, orderId, productId) {
+                const key = orderId + '-' + productId;
+                if (!previewFiles[key]) previewFiles[key] = [];
+
+                previewFiles[key] = [...previewFiles[key], ...Array.from(input.files)].slice(0, 5);
+                updateInputFiles(input, previewFiles[key]);
+                renderPreviews(orderId, productId);
+            }
+
+            function updateInputFiles(input, files) {
+                const dt = new DataTransfer();
+                files.forEach(f => dt.items.add(f));
+                input.files = dt.files;
+            }
+
+            function renderPreviews(orderId, productId) {
+                const key = orderId + '-' + productId;
+                const container = document.getElementById('preview-' + key);
+                if (!container) return;
+
+                container.innerHTML = '';
+                previewFiles[key].forEach((file, i) => {
+                    const reader = new FileReader();
+                    reader.onload = e => {
+                        const div = document.createElement('div');
+                        div.className = 'review-preview-item';
+                        div.innerHTML = `<img src="${e.target.result}" /><button type="button" onclick="removePreview(${orderId}, ${productId}, ${i})"><i class="fas fa-xmark"></i></button>`;
+                        container.appendChild(div);
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            function removePreview(orderId, productId, index) {
+                const key = orderId + '-' + productId;
+                previewFiles[key].splice(index, 1);
+                const input = document.getElementById('upload-' + key);
+                updateInputFiles(input, previewFiles[key]);
+                renderPreviews(orderId, productId);
+            }
+    </script>
+</section>
+
+@* ═══ MODALS ĐÁNH GIÁ ═══ *@
+@foreach (var order in Model.Orders.Where(o => o.TrangThai == "Hoàn thành"))
+{
+    var reviewedIdsInOrder = Model.ReviewedProductsByOrder.GetValueOrDefault(order.Id, new HashSet<int>());
+    var unreviewed = order.ChiTietDonHangs.Where(c => !reviewedIdsInOrder.Contains(c.SanPhamId)).ToList();
+    if (!unreviewed.Any()) continue;
+
+    <div class="review-modal" id="reviewModal-@order.Id">
+        <div class="review-modal-overlay" onclick="closeReviewModal(@order.Id)"></div>
+        <div class="review-modal-content">
+            <button type="button" class="modal-close" onclick="closeReviewModal(@order.Id)">
+                <i class="fas fa-xmark"></i>
+            </button>
+
+            <div class="modal-header">
+                <span class="meta-label" style="color:#ffc107">— ĐÁNH GIÁ ĐƠN HÀNG</span>
+                <h2>ĐƠN <span class="text-accent">#FS@(order.Id.ToString("D6"))</span></h2>
+                <p>Chia sẻ trải nghiệm của bạn về sản phẩm</p>
+            </div>
+
+            <div class="review-products">
+                @foreach (var ct in order.ChiTietDonHangs)
+                {
+                    var isReviewed = reviewedIdsInOrder.Contains(ct.SanPhamId);
+                    <div class="review-product-card @(isReviewed ? "reviewed" : "")">
+                        <div class="rp-header">
+                            <img src="@ct.SanPham?.HinhAnh" alt="@ct.SanPham?.TenSanPham" />
+                            <div class="rp-info">
+                                <h4>@ct.SanPham?.TenSanPham</h4>
+                                <small>SL: @ct.SoLuong × @ct.DonGia.ToString("N0")₫</small>
+                            </div>
+                            @if (isReviewed)
+                            {
+                                <span class="rp-reviewed-badge"><i class="fas fa-circle-check"></i> Đã đánh giá</span>
+                            }
+                        </div>
+
+                        @if (!isReviewed)
+                        {
+                            <form method="post" asp-page-handler="DanhGia" enctype="multipart/form-data" class="review-form">
+                                <input type="hidden" name="sanPhamId" value="@ct.SanPhamId" />
+                                <input type="hidden" name="donHangId" value="@order.Id" />
+
+                                @* Star rating *@
+                                <div class="form-block">
+                                    <label>Chất lượng <span class="req">*</span></label>
+                                    <div class="star-rating" data-product="@ct.SanPhamId">
+                                        @for (int i = 5; i >= 1; i--)
+                                        {
+                                            <input type="radio" name="soSao" value="@i"
+                                                   id="star-@order.Id-@ct.SanPhamId-@i" required />
+                                            <label for="star-@order.Id-@ct.SanPhamId-@i" title="@i sao">★</label>
+                                        }
+                                    </div>
+                                    <small class="rating-hint">Click vào sao để chọn</small>
+                                </div>
+
+                                @* Comment *@
+                                <div class="form-block">
+                                    <label>Bình luận (tuỳ chọn)</label>
+                                    <textarea name="binhLuan" rows="3" maxlength="500"
+                                              placeholder="Sản phẩm có vừa ý không? Chất lượng thế nào?..."></textarea>
+                                </div>
+
+                                @* Image upload *@
+                                <div class="form-block">
+                                    <label>Ảnh thực tế <small>(tuỳ chọn, tối đa 5)</small></label>
+                                    <input type="file" name="hinhAnh" id="upload-@order.Id-@ct.SanPhamId"
+                                           multiple accept="image/*" hidden
+                                           onchange="previewReviewImages(this, @order.Id, @ct.SanPhamId)" />
+                                    <label for="upload-@order.Id-@ct.SanPhamId" class="upload-btn">
+                                        <i class="fas fa-camera"></i> Chọn ảnh
+                                    </label>
+                                    <div class="review-preview" id="preview-@order.Id-@ct.SanPhamId"></div>
+                                </div>
+
+                                <button type="submit" class="btn-submit-review">
+                                    <i class="fas fa-paper-plane"></i> GỬI ĐÁNH GIÁ
+                                </button>
+                            </form>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}
+
+<style>
+    .orders-page {
+        background: var(--bg);
+        padding-bottom: 100px;
+        min-height: 80vh;
+    }
+
+    .orders-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 40px;
+    }
+
+    .orders-breadcrumb {
+        padding: 25px 0;
+        background: var(--gray-light);
+        margin-bottom: 50px;
+        font-size: 13px;
+    }
+
+        .orders-breadcrumb a {
+            color: var(--gray);
+            text-decoration: none;
+        }
+
+            .orders-breadcrumb a:hover {
+                color: var(--accent);
+            }
+
+        .orders-breadcrumb span {
+            margin: 0 10px;
+            color: var(--gray-mid);
+        }
+
+        .orders-breadcrumb .current {
+            color: var(--ink);
+            font-weight: 600;
+            margin-left: 0;
+        }
+
+    .orders-header {
+        margin-bottom: 40px;
+    }
+
+    .orders-title {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-size: clamp(40px, 6vw, 72px);
+        line-height: 1;
+        letter-spacing: -2px;
+        text-transform: uppercase;
+        margin: 12px 0 16px;
+    }
+
+    .orders-subtitle {
+        color: var(--gray);
+        font-size: 15px;
+    }
+
+    /* TOAST */
+    .toast-message {
+        background: #e8f5e9;
+        border-left: 4px solid #2e7d32;
+        padding: 14px 20px;
+        margin-bottom: 30px;
+        color: #2e7d32;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        animation: slideIn 0.3s;
+    }
+
+    @@keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    /* FILTER TABS */
+    .filter-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-bottom: 35px;
+        border-bottom: 2px solid var(--gray-mid);
+    }
+
+    .filter-tab {
+        padding: 14px 22px;
+        background: transparent;
+        color: var(--gray);
+        font-family: 'Archivo', sans-serif;
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        position: relative;
+        transition: all 0.2s;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -2px;
+    }
+
+        .filter-tab:hover {
+            color: var(--ink);
+        }
+
+        .filter-tab.active {
+            color: var(--ink);
+            border-bottom-color: var(--accent);
+        }
+
+    .tab-count {
+        background: var(--gray-light);
+        color: var(--ink);
+        padding: 2px 8px;
+        font-size: 11px;
+        font-weight: 900;
+        min-width: 22px;
+        text-align: center;
+    }
+
+    .filter-tab.active .tab-count {
+        background: var(--accent);
+        color: white;
+    }
+
+    .tab-count-completed {
+        background: #1b5e20 !important;
+        color: white !important;
+    }
+
+    /* EMPTY */
+    .empty-orders {
+        text-align: center;
+        padding: 100px 20px;
+        background: var(--gray-light);
+    }
+
+        .empty-orders i {
+            font-size: 80px;
+            color: var(--gray-mid);
+            margin-bottom: 25px;
+        }
+
+        .empty-orders h3 {
+            font-family: 'Archivo', sans-serif;
+            font-weight: 900;
+            font-size: 26px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .empty-orders p {
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+
+    .btn-shop-now {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 36px;
+        background: var(--ink);
+        color: white !important;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-decoration: none;
+        transition: all 0.3s;
+        text-transform: uppercase;
+    }
+
+        .btn-shop-now:hover {
+            background: var(--accent);
+            gap: 18px;
+        }
+
+    /* ORDERS LIST */
+    .orders-list {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .order-card {
+        background: white;
+        border: 1px solid var(--gray-mid);
+        transition: all 0.2s;
+    }
+
+        .order-card:hover {
+            border-color: var(--ink);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+        }
+
+    /* HEADER */
+    .order-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: 22px 28px;
+        border-bottom: 1px solid var(--gray-mid);
+        gap: 18px;
+        flex-wrap: wrap;
+    }
+
+    .order-info-left {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .order-code {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-size: 18px;
+        color: var(--ink);
+        letter-spacing: 1px;
+    }
+
+    .order-date, .order-payment {
+        font-size: 13px;
+        color: var(--gray);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .order-date i, .order-payment i {
+            color: var(--accent);
+            width: 14px;
+        }
+
+    .order-status {
+        padding: 8px 16px;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 800;
+        font-size: 11px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    .status-pending {
+        background: #fff8e1;
+        color: #b8761e;
+        border: 1px solid #f9a825;
+    }
+
+    .status-confirmed {
+        background: #e3f2fd;
+        color: #1565c0;
+        border: 1px solid #1976d2;
+    }
+
+    .status-shipping {
+        background: #f3e5f5;
+        color: #6a1b9a;
+        border: 1px solid #7b1fa2;
+    }
+
+    .status-delivered {
+        background: #e8f5e9;
+        color: #2e7d32;
+        border: 1px solid #2e7d32;
+    }
+
+    .status-completed {
+        background: #c8e6c9;
+        color: #1b5e20;
+        border: 1px solid #1b5e20;
+    }
+
+    .status-cancelled {
+        background: #ffebee;
+        color: #c62828;
+        border: 1px solid #d32f2f;
+    }
+
+    /* PRODUCTS */
+    .order-products {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 22px 28px;
+        gap: 24px;
+        flex-wrap: wrap;
+    }
+
+    .products-thumbs {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .product-thumb {
+        width: 64px;
+        height: 80px;
+        background: var(--gray-light);
+        flex-shrink: 0;
+        position: relative;
+        border: 1px solid var(--gray-mid);
+    }
+
+        .product-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .more-thumb {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--ink);
+        color: white;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-size: 16px;
+    }
+
+    .order-summary-info {
+        text-align: right;
+    }
+
+    .summary-items-count {
+        font-size: 12px;
+        color: var(--gray);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 4px;
+    }
+
+    .summary-total {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-style: italic;
+        font-size: 24px;
+        color: var(--accent);
+    }
+
+    /* FOOTER */
+    .order-card-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        padding: 18px 28px;
+        background: var(--gray-light);
+        border-top: 1px solid var(--gray-mid);
+        flex-wrap: wrap;
+    }
+
+    .cancel-form {
+        margin: 0;
+    }
+
+    .btn-cancel, .btn-detail, .btn-mua-lai, .btn-hoan-don, .btn-hoan-don-disabled,
+    .btn-review-order, .btn-reviewed-all {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 24px;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 800;
+        font-size: 12px;
+        letter-spacing: 1px;
+        text-decoration: none;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.2s;
+        border: 2px solid transparent;
+    }
+
+    .btn-cancel {
+        background: transparent;
+        color: #d63b1a;
+        border-color: #d63b1a;
+    }
+
+        .btn-cancel:hover {
+            background: #d63b1a;
+            color: white;
+        }
+
+    /* MUA LẠI - chính (cam) */
+    .btn-mua-lai {
+        background: var(--accent);
+        color: white;
+        border-color: var(--accent);
+    }
+
+        .btn-mua-lai:hover {
+            background: var(--ink);
+            border-color: var(--ink);
+            gap: 14px;
+        }
+
+    /* HOÀN ĐƠN - viền cam đỏ */
+    .btn-hoan-don {
+        background: white;
+        color: #e65100 !important;
+        border-color: #e65100;
+    }
+
+        .btn-hoan-don:hover {
+            background: #e65100;
+            color: white !important;
+            gap: 14px;
+        }
+
+    /* Đã có yêu cầu hoàn - disabled */
+    .btn-hoan-don-disabled {
+        background: var(--gray-light);
+        color: var(--gray) !important;
+        border-color: var(--gray-mid);
+    }
+
+        .btn-hoan-don-disabled:hover {
+            border-color: var(--gray);
+            color: var(--ink) !important;
+        }
+
+    .btn-detail {
+        background: var(--ink);
+        color: white !important;
+        border-color: var(--ink);
+    }
+    /* ĐÁNH GIÁ - vàng/cam */
+    .btn-review-order {
+        background: #ffc107;
+        color: var(--ink) !important;
+        border-color: #ffc107;
+        position: relative;
+    }
+
+        .btn-review-order:hover {
+            background: #ffb300;
+            border-color: #ffb300;
+            gap: 14px;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(255,193,7,0.4);
+        }
+
+    .review-badge {
+        background: var(--ink);
+        color: white;
+        padding: 1px 7px;
+        border-radius: 10px;
+        font-size: 10px;
+        font-weight: 900;
+        margin-left: 4px;
+    }
+
+    /* ĐÃ ĐÁNH GIÁ - xanh disabled */
+    .btn-reviewed-all {
+        background: #e8f5e9;
+        color: #2e7d32 !important;
+        border-color: #2e7d32;
+        cursor: default;
+    }
+
+        .btn-reviewed-all:hover {
+            box-shadow: none;
+        }
+
+        .btn-detail:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            gap: 16px;
+        }
+
+    @@media (max-width: 768px) {
+        .order-card-header {
+            flex-direction: column;
+        }
+
+        .order-products {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .order-summary-info {
+            text-align: left;
+        }
+
+        .filter-tabs {
+            overflow-x: auto;
+            flex-wrap: nowrap;
+        }
+
+        .orders-container {
+            padding: 0 20px;
+        }
+
+        .order-card-footer {
+            justify-content: center;
+        }
+
+        .btn-cancel, .btn-detail, .btn-mua-lai, .btn-hoan-don, .btn-hoan-don-disabled {
+            flex: 1;
+            justify-content: center;
+            min-width: 140px;
+        }
+    }
+    /* ═══ REVIEW MODAL ═══ */
+    .review-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+
+        .review-modal.active {
+            display: flex;
+            animation: fadeIn 0.2s;
+        }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    .review-modal-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0,0,0,0.7);
+        backdrop-filter: blur(4px);
+    }
+
+    .review-modal-content {
+        position: relative;
+        background: white;
+        width: 100%;
+        max-width: 720px;
+        max-height: 90vh;
+        overflow-y: auto;
+        padding: 40px;
+        animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @@keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .modal-close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: var(--gray-light);
+        border: none;
+        width: 40px;
+        height: 40px;
+        cursor: pointer;
+        font-size: 18px;
+        transition: all 0.2s;
+    }
+
+        .modal-close:hover {
+            background: var(--ink);
+            color: white;
+        }
+
+    .modal-header {
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid var(--ink);
+    }
+
+        .modal-header h2 {
+            font-family: 'Archivo', sans-serif;
+            font-weight: 900;
+            font-size: 32px;
+            line-height: 1.1;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            margin: 10px 0 8px;
+        }
+
+        .modal-header p {
+            color: var(--gray);
+            font-size: 14px;
+            margin: 0;
+        }
+
+    /* PRODUCT CARDS IN MODAL */
+    .review-products {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    .review-product-card {
+        background: var(--gray-light);
+        padding: 22px;
+        border-left: 4px solid #ffc107;
+    }
+
+        .review-product-card.reviewed {
+            border-left-color: #2e7d32;
+            opacity: 0.7;
+        }
+
+    .rp-header {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        margin-bottom: 18px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--gray-mid);
+    }
+
+        .rp-header img {
+            width: 70px;
+            height: 85px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+    .rp-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+        .rp-info h4 {
+            font-family: 'Archivo', sans-serif;
+            font-weight: 800;
+            font-size: 15px;
+            text-transform: uppercase;
+            margin: 0 0 5px;
+        }
+
+        .rp-info small {
+            color: var(--gray);
+        }
+
+    .rp-reviewed-badge {
+        background: #e8f5e9;
+        color: #2e7d32;
+        padding: 6px 12px;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 800;
+        font-size: 11px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    /* REVIEW FORM */
+    .review-form {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .form-block label {
+        display: block;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+    }
+
+    .form-block textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border: 2px solid var(--gray-mid);
+        font-family: 'Inter', sans-serif;
+        font-size: 14px;
+        outline: none;
+        resize: vertical;
+        background: white;
+    }
+
+        .form-block textarea:focus {
+            border-color: var(--ink);
+        }
+
+    .req {
+        color: #d63b1a;
+    }
+
+    /* STAR RATING */
+    .star-rating {
+        display: inline-flex;
+        flex-direction: row-reverse;
+        gap: 4px;
+    }
+
+        .star-rating input {
+            display: none;
+        }
+
+        .star-rating label {
+            cursor: pointer;
+            font-size: 32px;
+            color: var(--gray-mid);
+            transition: color 0.15s;
+            margin-bottom: 0 !important;
+            letter-spacing: 0 !important;
+            line-height: 1;
+        }
+
+            .star-rating label:hover,
+            .star-rating label:hover ~ label,
+            .star-rating input:checked ~ label {
+                color: #ffc107;
+            }
+
+    .rating-hint {
+        display: block;
+        color: var(--gray);
+        font-size: 12px;
+        margin-top: 4px;
+    }
+
+    /* UPLOAD */
+    .upload-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        background: white;
+        border: 2px dashed var(--gray-mid);
+        cursor: pointer;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        transition: all 0.2s;
+        margin-bottom: 0 !important;
+    }
+
+        .upload-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: #fff5f0;
+        }
+
+    .review-preview {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+        margin-top: 10px;
+    }
+
+    .review-preview-item {
+        position: relative;
+        aspect-ratio: 1;
+        background: var(--gray-mid);
+        overflow: hidden;
+    }
+
+        .review-preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .review-preview-item button {
+            position: absolute;
+            top: 3px;
+            right: 3px;
+            width: 20px;
+            height: 20px;
+            border: none;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            border-radius: 50%;
+            font-size: 10px;
+            cursor: pointer;
+        }
+
+    .btn-submit-review {
+        margin-top: 10px;
+        padding: 14px 26px;
+        background: var(--ink);
+        color: white;
+        border: 2px solid var(--ink);
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-size: 13px;
+        letter-spacing: 2px;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        text-transform: uppercase;
+    }
+
+        .btn-submit-review:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            gap: 14px;
+        }
+
+    @@media (max-width: 768px) {
+        .review-modal-content {
+            padding: 25px;
+        }
+
+        .modal-header h2 {
+            font-size: 24px;
+        }
+    }
+</style>

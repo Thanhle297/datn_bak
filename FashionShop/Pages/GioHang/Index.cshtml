@@ -1,0 +1,636 @@
+﻿@page
+@model FashionShop.Pages.GioHang.IndexModel
+@{
+    ViewData["Title"] = "Giỏ hàng";
+}
+
+<section class="cart-page">
+    <!-- BREADCRUMB -->
+    <div class="cart-breadcrumb">
+        <div class="cart-container">
+            <a href="/">Trang chủ</a>
+            <span>/</span>
+            <span class="current">Giỏ hàng</span>
+        </div>
+    </div>
+
+    <div class="cart-container">
+        <!-- HEADER -->
+        <div class="cart-header">
+            <span class="meta-label">— GIỎ HÀNG CỦA BẠN</span>
+            <h1 class="cart-title">
+                @if (Model.Items.Any())
+                {
+                    <span>@Model.Items.Count <span class="text-accent">SẢN PHẨM</span></span>
+                }
+                else
+                {
+                    <span>GIỎ HÀNG <span class="text-accent">TRỐNG</span></span>
+                }
+            </h1>
+        </div>
+
+        @if (!Model.Items.Any())
+        {
+            <!-- EMPTY -->
+            <div class="cart-empty">
+                <div class="cart-empty-icon">
+                    <i class="fas fa-bag-shopping"></i>
+                </div>
+                <h3>GIỎ HÀNG CỦA BẠN ĐANG TRỐNG</h3>
+                <p>Hãy khám phá những sản phẩm tuyệt vời của chúng tôi!</p>
+                <a href="/SanPham" class="btn-cart-empty">
+                    KHÁM PHÁ NGAY <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="cart-layout">
+                <!-- LEFT: CART ITEMS -->
+                <div class="cart-items">
+                    @foreach (var item in Model.Items)
+                    {
+                        <div class="cart-item">
+                            <div class="cart-item-img">
+                                @if (!string.IsNullOrEmpty(item.HinhAnh))
+                                {
+                                    <img src="@item.HinhAnh" alt="@item.TenSanPham" />
+                                }
+                                else
+                                {
+                                    <div class="cart-no-img"><i class="fas fa-image"></i></div>
+                                }
+                            </div>
+
+                            <div class="cart-item-info">
+                                <h4 class="cart-item-name">@item.TenSanPham</h4>
+                                <div class="cart-item-meta">
+                                    <span>Size: <strong>@item.Size</strong></span>
+                                    @{
+                                        var stockKey = $"{item.SanPhamId}-{item.Size}";
+                                        var currentStock = Model.StockMap.GetValueOrDefault(stockKey, 0);
+                                    }
+                                    @if (currentStock == 0)
+                                    {
+                                        <span class="stock-badge out-of-stock">
+                                            <i class="fas fa-circle-xmark"></i> HẾT HÀNG
+                                        </span>
+                                    }
+                                    else if (currentStock < item.SoLuong)
+                                    {
+                                        <span class="stock-badge low-stock">
+                                            <i class="fas fa-triangle-exclamation"></i> Chỉ còn @currentStock — giảm số lượng
+                                        </span>
+                                    }
+                                </div>
+
+                                <div class="cart-item-price">
+                                    @item.DonGia.ToString("N0")₫
+                                </div>
+                            </div>
+
+                            <div class="cart-item-qty">
+                                <form method="post" asp-page-handler="UpdateQty" class="qty-form">
+                                    <input type="hidden" name="sanPhamId" value="@item.SanPhamId" />
+                                    <input type="hidden" name="size" value="@item.Size" />
+                                    <button type="submit" name="soLuong" value="@(item.SoLuong - 1)" class="qty-mini-btn">−</button>
+                                    <span class="qty-display">@item.SoLuong</span>
+                                    <button type="submit" name="soLuong" value="@(item.SoLuong + 1)" class="qty-mini-btn">+</button>
+                                </form>
+                            </div>
+
+                            <div class="cart-item-total">
+                                @item.ThanhTien.ToString("N0")₫
+                            </div>
+
+                            <form method="post" asp-page-handler="Remove" class="cart-item-remove-form">
+                                <input type="hidden" name="sanPhamId" value="@item.SanPhamId" />
+                                <input type="hidden" name="size" value="@item.Size" />
+                                <button type="submit" class="cart-item-remove" title="Xoá">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </form>
+                        </div>
+                    }
+
+                    <div class="cart-actions-bar">
+                        <a href="/SanPham" class="btn-continue">
+                            <i class="fas fa-arrow-left"></i> Tiếp tục mua sắm
+                        </a>
+                        <form method="post" asp-page-handler="Clear" style="display:inline">
+                            <button type="submit" class="btn-clear-cart"
+                                    onclick="return confirm('Xóa toàn bộ giỏ hàng?')">
+                                <i class="fas fa-trash"></i> Xóa toàn bộ
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- RIGHT: SUMMARY -->
+                <div class="cart-summary">
+                    <div class="summary-box">
+                        <h3 class="summary-title">TÓM TẮT ĐƠN HÀNG</h3>
+
+                        <div class="summary-row">
+                            <span>Tạm tính</span>
+                            <span>@Model.TongTien.ToString("N0")₫</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Phí vận chuyển</span>
+                            <span class="text-accent">
+                                @(Model.TongTien >= 500000 ? "Miễn phí" : "30.000₫")
+                            </span>
+                        </div>
+
+                        @if (Model.TongTien < 500000 && Model.TongTien > 0)
+                        {
+                            <div class="freeship-notice">
+                                <i class="fas fa-truck-fast"></i>
+                                Mua thêm <strong>@((500000 - Model.TongTien).ToString("N0"))₫</strong> để được FREESHIP!
+                            </div>
+                        }
+
+                        <div class="summary-divider"></div>
+
+                        <div class="summary-total">
+                            <span>TỔNG CỘNG</span>
+                            <span class="total-price">
+                                @((Model.TongTien + (Model.TongTien >= 500000 ? 0 : 30000)).ToString("N0"))₫
+                            </span>
+                        </div>
+
+                        @if (Model.HasStockIssue)
+                        {
+                            <button class="btn-checkout" disabled style="opacity:0.4; cursor:not-allowed">
+                                ❌ KHÔNG THỂ THANH TOÁN
+                            </button>
+                            <small style="display:block; text-align:center; color:#d63b1a; margin-top:8px; font-size:12px">
+                                Vui lòng xử lý sản phẩm hết hàng / vượt tồn kho ở trên
+                            </small>
+                        }
+                        else
+                        {
+                            <a href="/DatHang" class="btn-checkout">
+                                THANH TOÁN <i class="fas fa-arrow-right"></i>
+                            </a>
+                        }
+
+                        <div class="summary-perks">
+                            <div class="perk-item">
+                                <i class="fas fa-shield-halved"></i>
+                                <span>Thanh toán bảo mật</span>
+                            </div>
+                            <div class="perk-item">
+                                <i class="fas fa-rotate-left"></i>
+                                <span>Đổi trả trong 7 ngày</span>
+                            </div>
+                            <div class="perk-item">
+                                <i class="fas fa-headset"></i>
+                                <span>Hỗ trợ 24/7</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<style>
+    .cart-page {
+        background: var(--bg);
+        min-height: 80vh;
+        padding-bottom: 100px;
+    }
+
+    .cart-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 40px;
+    }
+
+    /* BREADCRUMB */
+    .cart-breadcrumb {
+        padding: 25px 0;
+        background: var(--gray-light);
+        margin-bottom: 50px;
+        font-size: 13px;
+    }
+
+        .cart-breadcrumb a {
+            color: var(--gray);
+            text-decoration: none;
+        }
+
+            .cart-breadcrumb a:hover {
+                color: var(--accent);
+            }
+
+        .cart-breadcrumb span {
+            margin: 0 10px;
+            color: var(--gray-mid);
+        }
+
+        .cart-breadcrumb .current {
+            color: var(--ink);
+            font-weight: 600;
+            margin-left: 0;
+        }
+
+    /* HEADER */
+    .cart-header {
+        margin-bottom: 50px;
+    }
+
+    .cart-title {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-size: clamp(36px, 5vw, 60px);
+        line-height: 1;
+        letter-spacing: -2px;
+        margin-top: 12px;
+        text-transform: uppercase;
+    }
+
+    /* EMPTY */
+    .cart-empty {
+        text-align: center;
+        padding: 80px 20px;
+        background: var(--gray-light);
+    }
+
+    .cart-empty-icon {
+        font-size: 80px;
+        color: var(--gray-mid);
+        margin-bottom: 25px;
+    }
+
+    .cart-empty h3 {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-size: 26px;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+        letter-spacing: -0.5px;
+    }
+
+    .cart-empty p {
+        color: var(--gray);
+        margin-bottom: 30px;
+    }
+
+    .btn-cart-empty {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 36px;
+        background: var(--ink);
+        color: white !important;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 800;
+        font-size: 13px;
+        letter-spacing: 2px;
+        text-decoration: none;
+        transition: all 0.3s;
+    }
+
+        .btn-cart-empty:hover {
+            background: var(--accent);
+            gap: 18px;
+        }
+
+    /* LAYOUT */
+    .cart-layout {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 40px;
+    }
+
+    /* CART ITEMS */
+    .cart-item {
+        display: grid;
+        grid-template-columns: 100px 1fr 130px 130px 40px;
+        gap: 20px;
+        align-items: center;
+        padding: 20px;
+        background: white;
+        border: 1px solid var(--gray-mid);
+        margin-bottom: 12px;
+        transition: border-color 0.2s;
+    }
+
+        .cart-item:hover {
+            border-color: var(--ink);
+        }
+
+    .cart-item-img {
+        width: 100px;
+        height: 120px;
+        background: var(--gray-light);
+        overflow: hidden;
+    }
+
+        .cart-item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .cart-no-img {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        color: var(--gray-mid);
+    }
+
+    .cart-item-name {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 800;
+        font-size: 16px;
+        margin: 0 0 8px;
+        text-transform: uppercase;
+    }
+
+    .cart-item-meta {
+        font-size: 13px;
+        color: var(--gray);
+        margin-bottom: 8px;
+    }
+
+    .cart-item-price {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 800;
+        font-size: 16px;
+        color: var(--ink);
+    }
+
+    .cart-item-qty {
+        text-align: center;
+    }
+
+    .qty-form {
+        display: inline-flex;
+        align-items: center;
+        gap: 0;
+        border: 2px solid var(--ink);
+        background: white;
+    }
+
+    .qty-mini-btn {
+        width: 35px;
+        height: 40px;
+        background: transparent;
+        border: none;
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+        .qty-mini-btn:hover {
+            background: var(--gray-light);
+        }
+
+    .qty-display {
+        width: 40px;
+        text-align: center;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 800;
+        font-size: 15px;
+    }
+
+    .cart-item-total {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-size: 18px;
+        color: var(--accent);
+        text-align: right;
+    }
+
+    .cart-item-remove-form {
+        margin: 0;
+    }
+
+    .cart-item-remove {
+        width: 36px;
+        height: 36px;
+        background: transparent;
+        border: 1px solid var(--gray-mid);
+        cursor: pointer;
+        font-size: 14px;
+        color: var(--gray);
+        transition: all 0.2s;
+    }
+
+        .cart-item-remove:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+    .cart-actions-bar {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 30px;
+    }
+
+    .btn-continue {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--gray);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+        transition: color 0.2s;
+    }
+
+        .btn-continue:hover {
+            color: var(--accent);
+        }
+
+    .btn-clear-cart {
+        background: transparent;
+        border: 1px solid var(--gray-mid);
+        padding: 10px 20px;
+        color: var(--gray);
+        font-size: 13px;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+        .btn-clear-cart:hover {
+            background: #ffebee;
+            border-color: #d63b1a;
+            color: #d63b1a;
+        }
+
+    /* SUMMARY */
+    .cart-summary {
+        position: sticky;
+        top: 130px;
+        height: fit-content;
+    }
+
+    .summary-box {
+        background: var(--ink);
+        color: white;
+        padding: 35px 30px;
+    }
+
+    .summary-title {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-size: 18px;
+        letter-spacing: 2px;
+        margin-bottom: 25px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid rgba(255,255,255,0.15);
+        text-transform: uppercase;
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 14px;
+        font-size: 14px;
+        color: rgba(255,255,255,0.8);
+    }
+
+        .summary-row span:last-child {
+            color: white;
+            font-weight: 600;
+        }
+
+    .freeship-notice {
+        background: rgba(255,77,0,0.15);
+        border-left: 3px solid var(--accent);
+        padding: 12px;
+        margin: 16px 0;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+        .freeship-notice i {
+            color: var(--accent);
+            margin-right: 6px;
+        }
+
+    .summary-divider {
+        height: 1px;
+        background: rgba(255,255,255,0.15);
+        margin: 18px 0;
+    }
+
+    .summary-total {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 25px;
+    }
+
+        .summary-total > span:first-child {
+            font-family: 'Archivo', sans-serif;
+            font-weight: 800;
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+
+    .total-price {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-style: italic;
+        font-size: 28px;
+        color: var(--accent);
+    }
+
+    .btn-checkout {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        width: 100%;
+        padding: 18px;
+        background: var(--accent);
+        color: white !important;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-size: 14px;
+        letter-spacing: 2px;
+        text-decoration: none;
+        transition: all 0.3s;
+        text-transform: uppercase;
+        margin-bottom: 25px;
+    }
+
+        .btn-checkout:hover {
+            background: white;
+            color: var(--ink) !important;
+            gap: 18px;
+        }
+
+    .summary-perks {
+        padding-top: 20px;
+        border-top: 1px solid rgba(255,255,255,0.15);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .perk-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 12px;
+        color: rgba(255,255,255,0.7);
+    }
+
+        .perk-item i {
+            color: var(--accent);
+            width: 18px;
+        }
+
+    @@media (max-width: 992px) {
+        .cart-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .cart-item {
+            grid-template-columns: 80px 1fr;
+        }
+
+        .cart-item-qty, .cart-item-total, .cart-item-remove-form {
+            grid-column: span 2;
+            text-align: center;
+            margin-top: 10px;
+        }
+    }
+
+    .stock-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 8px;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 800;
+        font-size: 10px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        margin-top: 5px;
+    }
+
+        .stock-badge.out-of-stock {
+            background: #d63b1a;
+            color: white;
+        }
+
+        .stock-badge.low-stock {
+            background: #fff3e0;
+            color: #f57c00;
+            border: 1px solid #f57c00;
+        }
+</style>

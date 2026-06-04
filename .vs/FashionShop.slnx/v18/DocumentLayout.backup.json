@@ -1,0 +1,1899 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\donhang\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\donhang\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\donhang\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\donhang\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\donhang\\inhangloat.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\donhang\\inhangloat.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\donhang\\inhangloat.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\donhang\\inhangloat.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\donhang\\invandon.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\donhang\\invandon.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\donhang\\invandon.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\donhang\\invandon.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\dashboard.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\dashboard.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\sanpham\\chitiet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\sanpham\\chitiet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\dathang\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\dathang\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\sanpham\\chitiet.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\sanpham\\chitiet.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\sanpham\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\sanpham\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\sanpham\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\sanpham\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\dathang\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\dathang\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\services\\shippingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\services\\shippingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\models\\donhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\models\\donhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\taikhoan\\donhang.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\taikhoan\\donhang.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\taikhoan\\donhang.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\taikhoan\\donhang.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\_adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\_adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\dangnhap.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\dangnhap.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\taikhoan\\dangnhap.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\taikhoan\\dangnhap.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\taikhoan\\dangky.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\taikhoan\\dangky.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\dathang\\thanhcong.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\dathang\\thanhcong.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\shared\\_loginpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\shared\\_loginpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\services\\thongbaoservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\services\\thongbaoservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\taikhoan\\thongtin.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\taikhoan\\thongtin.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\services\\giohangservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\services\\giohangservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\khieunai\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\khieunai\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\hoandon\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\hoandon\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\taikhoan\\hoandon\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\taikhoan\\hoandon\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\taikhoan\\hoandon\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\taikhoan\\hoandon\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\hoandon\\chitiet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\hoandon\\chitiet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\hoandon\\chitiet.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\hoandon\\chitiet.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\hoandon\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\hoandon\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\taikhoan\\hoandon\\tao.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\taikhoan\\hoandon\\tao.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\taikhoan\\hoandon\\tao.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\taikhoan\\hoandon\\tao.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\services\\trangthaiservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\services\\trangthaiservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\data\\fashionshopcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\data\\fashionshopcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\models\\yeucauhoandon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\models\\yeucauhoandon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\khieunai\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\khieunai\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\khieunai\\chitiet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\khieunai\\chitiet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\khieunai\\chitiet.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\khieunai\\chitiet.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\taikhoan\\khieunai\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\taikhoan\\khieunai\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\taikhoan\\khieunai\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\taikhoan\\khieunai\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\taikhoan\\khieunai\\tao.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\taikhoan\\khieunai\\tao.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\taikhoan\\khieunai\\tao.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\taikhoan\\khieunai\\tao.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\taikhoan\\dangxuat.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\taikhoan\\dangxuat.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\dathang\\thanhcong.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\dathang\\thanhcong.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\models\\giohangdb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\models\\giohangdb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\models\\khieunai.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\models\\khieunai.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\taikhoan\\thongbao.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\taikhoan\\thongbao.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\taikhoan\\thongbao.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\taikhoan\\thongbao.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\migrations\\20260514095659_addgioitinhsanpham.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\migrations\\20260514095659_addgioitinhsanpham.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\models\\thongbao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\models\\thongbao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\donhang\\chitiet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\donhang\\chitiet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\donhang\\chitiet.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\donhang\\chitiet.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\models\\lichsutrangthai.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\models\\lichsutrangthai.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\models\\danhgia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\models\\danhgia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\taikhoan\\thongtin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\taikhoan\\thongtin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\xacnhanchuyenkhoan.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\xacnhanchuyenkhoan.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\xacnhanchuyenkhoan.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\xacnhanchuyenkhoan.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\giohang\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\giohang\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\giohang\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\giohang\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\taikhoan\\dangnhap.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\taikhoan\\dangnhap.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\dangnhap.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\dangnhap.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\taikhoan\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\taikhoan\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Migrations\\20260517033337_AddGioHangDB.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:FashionShop\\Migrations\\20260517033337_AddGioHangDB.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\middleware\\checklockedmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\middleware\\checklockedmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\models\\giohangitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\models\\giohangitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\taikhoan\\dangky.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\taikhoan\\dangky.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\dangxuat.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\dangxuat.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\dangxuat.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\dangxuat.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\taikhoan\\dangxuat.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\taikhoan\\dangxuat.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\_adminlayout.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\_adminlayout.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\taikhoancuatoi.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\taikhoancuatoi.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\taikhoancuatoi.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\taikhoancuatoi.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\taikhoan\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\taikhoan\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\taikhoan\\quenmatkhau.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\taikhoan\\quenmatkhau.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\taikhoan\\quenmatkhau.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\taikhoan\\quenmatkhau.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\sanpham\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\sanpham\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\sanpham\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\sanpham\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\sanpham\\edit.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\sanpham\\edit.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\sanpham\\create.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\sanpham\\create.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\models\\sanpham.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\models\\sanpham.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\models\\bienthesanpham.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\models\\bienthesanpham.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\danhmuc\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\danhmuc\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\danhmuc\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\danhmuc\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\models\\danhmuc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\models\\danhmuc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\banner\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\banner\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\banner\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\banner\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\models\\banner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\models\\banner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\magiamgia\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\magiamgia\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\magiamgia\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\magiamgia\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\models\\magiamgia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\models\\magiamgia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\sanpham\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\sanpham\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\pages\\admin\\sanpham\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\pages\\admin\\sanpham\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\migrations\\20260511080654_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\migrations\\20260511080654_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\models\\chitietdonhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\models\\chitietdonhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\migrations\\20260511132318_addbanner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\migrations\\20260511132318_addbanner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\migrations\\20260513142555_addhinhanhdanhmuc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\migrations\\20260513142555_addhinhanhdanhmuc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\migrations\\20260514103223_addbienthesanpham.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\migrations\\20260514103223_addbienthesanpham.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\migrations\\20260517033522_addgiohangdb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\migrations\\20260517033522_addgiohangdb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\migrations\\20260520153728_adddanhgia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\migrations\\20260520153728_adddanhgia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\migrations\\20260521031249_adddonhangidtodanhgia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\migrations\\20260521031249_adddonhangidtodanhgia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\migrations\\20260521025406_addhinhanhdanhgia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\migrations\\20260521025406_addhinhanhdanhgia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\migrations\\20260521143020_addthongbao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\migrations\\20260521143020_addthongbao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\migrations\\20260521141710_addlichsutrangthai.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\migrations\\20260521141710_addlichsutrangthai.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\migrations\\20260522071204_addyeucauhoandon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\migrations\\20260522071204_addyeucauhoandon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\migrations\\20260522063853_addkhieunaiandconfirmfields.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\migrations\\20260522063853_addkhieunaiandconfirmfields.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|c:\\do_an_tot_nghiep_2026\\fashionshop\\fashionshop\\migrations\\20260526160446_addaddressdetailstodonhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C9625AB-6699-6C71-5795-9C8EED659611}|FashionShop\\FashionShop.csproj|solutionrelative:fashionshop\\migrations\\20260526160446_addaddressdetailstodonhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "InHangLoat.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\DonHang\\InHangLoat.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\DonHang\\InHangLoat.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\DonHang\\InHangLoat.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\DonHang\\InHangLoat.cshtml",
+              "ViewState": "AgIAAL4BAAAAAAAAAADwv+gBAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-29T09:02:51.226Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "InVanDon.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\DonHang\\InVanDon.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\DonHang\\InVanDon.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\DonHang\\InVanDon.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\DonHang\\InVanDon.cshtml",
+              "ViewState": "AgIAAJ8BAAAAAAAAAADwv8kBAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-29T08:57:52.776Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Index.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\DatHang\\Index.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\DatHang\\Index.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\DatHang\\Index.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\DatHang\\Index.cshtml.cs",
+              "ViewState": "AgIAADQBAAAAAAAAAAAkwEQBAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-17T04:00:15.681Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Index.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\SanPham\\Index.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\SanPham\\Index.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\SanPham\\Index.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\SanPham\\Index.cshtml.cs",
+              "ViewState": "AgIAAIMAAAAAAAAAAAAkwJQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-14T10:06:05.554Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\SanPham\\Index.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\SanPham\\Index.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\SanPham\\Index.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\SanPham\\Index.cshtml",
+              "ViewState": "AgIAAI4CAAAAAAAAAAAAAI4CAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-14T10:04:47.027Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\DonHang\\Index.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\DonHang\\Index.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\DonHang\\Index.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\DonHang\\Index.cshtml",
+              "ViewState": "AgIAAKkBAAAAAAAAAADwv+sBAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-11T13:12:34.329Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Index.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\DonHang\\Index.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\DonHang\\Index.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\DonHang\\Index.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\DonHang\\Index.cshtml.cs",
+              "ViewState": "AgIAAEYAAAAAAAAAAADwv1QAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-11T13:13:18.623Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "InHangLoat.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\DonHang\\InHangLoat.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\DonHang\\InHangLoat.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\DonHang\\InHangLoat.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\DonHang\\InHangLoat.cshtml.cs",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAwwEkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-29T09:03:34.401Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "InVanDon.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\DonHang\\InVanDon.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\DonHang\\InVanDon.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\DonHang\\InVanDon.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\DonHang\\InVanDon.cshtml.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAAADUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-29T08:58:12.534Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "ChiTiet.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\SanPham\\ChiTiet.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\SanPham\\ChiTiet.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\SanPham\\ChiTiet.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\SanPham\\ChiTiet.cshtml.cs",
+              "ViewState": "AgIAAA4BAAAAAAAAAAAYwEEBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-14T10:47:20.405Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ChiTiet.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\SanPham\\ChiTiet.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\SanPham\\ChiTiet.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\SanPham\\ChiTiet.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\SanPham\\ChiTiet.cshtml",
+              "ViewState": "AgIAAAoEAAAAAAAAAAAYwDUEAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-14T10:47:06.283Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\Dashboard.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\Dashboard.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\Dashboard.cshtml",
+              "ViewState": "AgIAACECAAAAAAAAAAAAAEECAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-11T12:28:26.18Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Dashboard.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\Dashboard.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\Dashboard.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\Dashboard.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\Dashboard.cshtml.cs",
+              "ViewState": "AgIAAHcAAAAAAAAAAAAYwKEAAABAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-11T12:29:19.285Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Program.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Program.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Program.cs",
+              "RelativeToolTip": "FashionShop\\Program.cs",
+              "ViewState": "AgIAAF8AAAAAAAAAAAAvwGoAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-11T08:04:06.796Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\DatHang\\Index.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\DatHang\\Index.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\DatHang\\Index.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\DatHang\\Index.cshtml",
+              "ViewState": "AgIAAPQCAAAAAAAAAAAuwAkDAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-17T03:53:57.24Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAIAFAAAAAAAAAAAAAIwFAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-12T14:00:16.154Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "DonHang.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\DonHang.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\TaiKhoan\\DonHang.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\DonHang.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\TaiKhoan\\DonHang.cshtml.cs",
+              "ViewState": "AgIAAAEBAAAAAAAAAAAswAwBAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-20T15:11:42.957Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "ShippingService.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Services\\ShippingService.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Services\\ShippingService.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Services\\ShippingService.cs",
+              "RelativeToolTip": "FashionShop\\Services\\ShippingService.cs",
+              "ViewState": "AgIAAC8AAAAAAAAAAAAUwFUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-26T16:14:05.959Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "DonHang.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\DonHang.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\TaiKhoan\\DonHang.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\DonHang.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\TaiKhoan\\DonHang.cshtml",
+              "ViewState": "AgIAAPwAAAAAAAAAAAAiwBIBAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-20T15:11:36.562Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 116,
+              "Title": "20260526160446_AddAddressDetailsToDonHang.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Migrations\\20260526160446_AddAddressDetailsToDonHang.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Migrations\\20260526160446_AddAddressDetailsToDonHang.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Migrations\\20260526160446_AddAddressDetailsToDonHang.cs",
+              "RelativeToolTip": "FashionShop\\Migrations\\20260526160446_AddAddressDetailsToDonHang.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-26T16:04:46.297Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "DangNhap.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\DangNhap.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\DangNhap.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\DangNhap.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\DangNhap.cshtml",
+              "ViewState": "AgIAAPUAAAAAAAAAAAAvwAcBAABvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T13:26:37.073Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "DangNhap.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\DangNhap.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\TaiKhoan\\DangNhap.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\DangNhap.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\TaiKhoan\\DangNhap.cshtml",
+              "ViewState": "AgIAAEUAAAAAAAAAAAAAANABAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-14T10:53:45.3Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "DonHang.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Models\\DonHang.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Models\\DonHang.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Models\\DonHang.cs",
+              "RelativeToolTip": "FashionShop\\Models\\DonHang.cs",
+              "ViewState": "AgIAACMAAAAAAAAAAAAmwCsAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-11T08:00:49.543Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "DangKy.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\DangKy.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\TaiKhoan\\DangKy.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\DangKy.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\TaiKhoan\\DangKy.cshtml",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAvwBQAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-14T10:56:03.827Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "ThanhCong.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\DatHang\\ThanhCong.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\DatHang\\ThanhCong.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\DatHang\\ThanhCong.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\DatHang\\ThanhCong.cshtml",
+              "ViewState": "AgIAAEYAAAAAAAAAAAAvwG0AAACSAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-17T04:01:43.49Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "_AdminLayout.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\_AdminLayout.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\_AdminLayout.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\_AdminLayout.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\_AdminLayout.cshtml",
+              "ViewState": "AgIAAB8BAAAAAAAAAAAQwDYBAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-11T12:27:05.644Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "_ValidationScriptsPartial.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-24T14:43:18.717Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "_LoginPartial.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Shared\\_LoginPartial.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Shared\\_LoginPartial.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Shared\\_LoginPartial.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\Shared\\_LoginPartial.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-24T14:43:06.872Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Index.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Index.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Index.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\Index.cshtml",
+              "ViewState": "AgIAAHUFAAAAAAAAAAAswJgFAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-12T14:01:02.438Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "ThongBaoService.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Services\\ThongBaoService.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Services\\ThongBaoService.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Services\\ThongBaoService.cs",
+              "RelativeToolTip": "FashionShop\\Services\\ThongBaoService.cs",
+              "ViewState": "AgIAAKUAAAAAAAAAAAAkwMYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-21T14:30:48.466Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "ThongTin.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\ThongTin.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\TaiKhoan\\ThongTin.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\ThongTin.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\TaiKhoan\\ThongTin.cshtml.cs",
+              "ViewState": "AgIAAK4AAAAAAAAAAAAwwLoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-20T15:19:14.194Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "GioHangService.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Services\\GioHangService.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Services\\GioHangService.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Services\\GioHangService.cs",
+              "RelativeToolTip": "FashionShop\\Services\\GioHangService.cs",
+              "ViewState": "AgIAAKkAAAAAAAAAAAAYwMgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-16T14:20:28.069Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\KhieuNai\\Index.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\KhieuNai\\Index.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\KhieuNai\\Index.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\KhieuNai\\Index.cshtml",
+              "ViewState": "AgIAAL0AAAAAAAAAAAAiwNMAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-22T06:56:09.536Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\HoanDon\\Index.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\HoanDon\\Index.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\HoanDon\\Index.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\HoanDon\\Index.cshtml",
+              "ViewState": "AgIAAM0AAAAAAAAAAAAiwN0AAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-22T07:16:42.426Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "Index.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\HoanDon\\Index.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\TaiKhoan\\HoanDon\\Index.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\HoanDon\\Index.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\TaiKhoan\\HoanDon\\Index.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T07:15:55.584Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\HoanDon\\Index.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\TaiKhoan\\HoanDon\\Index.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\HoanDon\\Index.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\TaiKhoan\\HoanDon\\Index.cshtml",
+              "ViewState": "AgIAAIEAAAAAAAAAAAAAAAMAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-22T07:15:48.782Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "ChiTiet.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\HoanDon\\ChiTiet.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\HoanDon\\ChiTiet.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\HoanDon\\ChiTiet.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\HoanDon\\ChiTiet.cshtml",
+              "ViewState": "AgIAAJUBAAAAAAAAAAAswO8BAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-22T07:18:08.009Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "ChiTiet.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\HoanDon\\ChiTiet.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\HoanDon\\ChiTiet.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\HoanDon\\ChiTiet.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\HoanDon\\ChiTiet.cshtml.cs",
+              "ViewState": "AgIAAMsAAAAAAAAAAAAswO4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T07:18:14.002Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "Index.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\HoanDon\\Index.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\HoanDon\\Index.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\HoanDon\\Index.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\HoanDon\\Index.cshtml.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAswDIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T07:17:27.835Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "Tao.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\HoanDon\\Tao.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\TaiKhoan\\HoanDon\\Tao.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\HoanDon\\Tao.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\TaiKhoan\\HoanDon\\Tao.cshtml",
+              "ViewState": "AgIAAJICAAAAAAAAAAAAANcCAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-22T07:14:50.809Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "Tao.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\HoanDon\\Tao.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\TaiKhoan\\HoanDon\\Tao.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\HoanDon\\Tao.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\TaiKhoan\\HoanDon\\Tao.cshtml.cs",
+              "ViewState": "AgIAAMwAAAAAAAAAAAAAANUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T07:14:58.634Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 114,
+              "Title": "20260522071204_AddYeuCauHoanDon.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Migrations\\20260522071204_AddYeuCauHoanDon.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Migrations\\20260522071204_AddYeuCauHoanDon.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Migrations\\20260522071204_AddYeuCauHoanDon.cs",
+              "RelativeToolTip": "FashionShop\\Migrations\\20260522071204_AddYeuCauHoanDon.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T07:12:04.333Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "YeuCauHoanDon.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Models\\YeuCauHoanDon.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Models\\YeuCauHoanDon.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Models\\YeuCauHoanDon.cs",
+              "RelativeToolTip": "FashionShop\\Models\\YeuCauHoanDon.cs",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAwwDsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T07:10:23.471Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "Index.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\KhieuNai\\Index.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\KhieuNai\\Index.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\KhieuNai\\Index.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\KhieuNai\\Index.cshtml.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAswCwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T06:56:14.288Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\KhieuNai\\Index.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\TaiKhoan\\KhieuNai\\Index.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\KhieuNai\\Index.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\TaiKhoan\\KhieuNai\\Index.cshtml",
+              "ViewState": "AgIAACoBAAAAAAAAAAAswHMBAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-22T06:54:59.676Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "TrangThaiService.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Services\\TrangThaiService.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Services\\TrangThaiService.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Services\\TrangThaiService.cs",
+              "RelativeToolTip": "FashionShop\\Services\\TrangThaiService.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAkwFcAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-21T14:17:52.576Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "ChiTiet.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\KhieuNai\\ChiTiet.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\KhieuNai\\ChiTiet.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\KhieuNai\\ChiTiet.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\KhieuNai\\ChiTiet.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAO0AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-22T06:56:58.801Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "FashionShopContext.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Data\\FashionShopContext.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Data\\FashionShopContext.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Data\\FashionShopContext.cs",
+              "RelativeToolTip": "FashionShop\\Data\\FashionShopContext.cs",
+              "ViewState": "AgIAAEAAAAAAAAAAAAAqwEsAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-11T08:03:33.078Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "ChiTiet.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\KhieuNai\\ChiTiet.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\KhieuNai\\ChiTiet.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\KhieuNai\\ChiTiet.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\KhieuNai\\ChiTiet.cshtml.cs",
+              "ViewState": "AgIAAIUAAAAAAAAAAAAswKUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T06:57:07.825Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "Index.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\KhieuNai\\Index.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\TaiKhoan\\KhieuNai\\Index.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\KhieuNai\\Index.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\TaiKhoan\\KhieuNai\\Index.cshtml.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAwwCMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T06:55:13.426Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "Tao.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\KhieuNai\\Tao.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\TaiKhoan\\KhieuNai\\Tao.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\KhieuNai\\Tao.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\TaiKhoan\\KhieuNai\\Tao.cshtml",
+              "ViewState": "AgIAALUCAAAAAAAAAAAswM8CAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-22T06:50:55.34Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "Tao.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\KhieuNai\\Tao.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\TaiKhoan\\KhieuNai\\Tao.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\KhieuNai\\Tao.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\TaiKhoan\\KhieuNai\\Tao.cshtml.cs",
+              "ViewState": "AgIAAJ4AAAAAAAAAAAAswK8AAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T06:51:00.339Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "ThanhCong.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\DatHang\\ThanhCong.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\DatHang\\ThanhCong.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\DatHang\\ThanhCong.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\DatHang\\ThanhCong.cshtml.cs",
+              "ViewState": "AgIAAEoAAAAAAAAAAAAwwFMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-18T06:50:39.209Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "DangXuat.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\DangXuat.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\TaiKhoan\\DangXuat.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\DangXuat.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\TaiKhoan\\DangXuat.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T08:50:33.737Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 115,
+              "Title": "20260522063853_AddKhieuNaiAndConfirmFields.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Migrations\\20260522063853_AddKhieuNaiAndConfirmFields.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Migrations\\20260522063853_AddKhieuNaiAndConfirmFields.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Migrations\\20260522063853_AddKhieuNaiAndConfirmFields.cs",
+              "RelativeToolTip": "FashionShop\\Migrations\\20260522063853_AddKhieuNaiAndConfirmFields.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T06:38:53.26Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 52,
+              "Title": "GioHangDB.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Models\\GioHangDB.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Models\\GioHangDB.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Models\\GioHangDB.cs",
+              "RelativeToolTip": "FashionShop\\Models\\GioHangDB.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAgwBkAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-17T03:32:09.061Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 53,
+              "Title": "KhieuNai.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Models\\KhieuNai.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Models\\KhieuNai.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Models\\KhieuNai.cs",
+              "RelativeToolTip": "FashionShop\\Models\\KhieuNai.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAADwvysAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T06:36:33.767Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 54,
+              "Title": "ThongBao.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\ThongBao.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\TaiKhoan\\ThongBao.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\ThongBao.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\TaiKhoan\\ThongBao.cshtml",
+              "ViewState": "AgIAAL0BAAAAAAAAAAAswMgBAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-21T14:46:49.234Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 56,
+              "Title": "20260514095659_AddGioiTinhSanPham.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Migrations\\20260514095659_AddGioiTinhSanPham.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Migrations\\20260514095659_AddGioiTinhSanPham.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Migrations\\20260514095659_AddGioiTinhSanPham.cs",
+              "RelativeToolTip": "FashionShop\\Migrations\\20260514095659_AddGioiTinhSanPham.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-14T09:56:59.334Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 55,
+              "Title": "ThongBao.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\ThongBao.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\TaiKhoan\\ThongBao.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\ThongBao.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\TaiKhoan\\ThongBao.cshtml.cs",
+              "ViewState": "AgIAAFYAAAAAAAAAAAAywGAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-21T14:46:56.547Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 112,
+              "Title": "20260521143020_AddThongBao.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Migrations\\20260521143020_AddThongBao.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Migrations\\20260521143020_AddThongBao.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Migrations\\20260521143020_AddThongBao.cs",
+              "RelativeToolTip": "FashionShop\\Migrations\\20260521143020_AddThongBao.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-21T14:30:20.713Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 57,
+              "Title": "ThongBao.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Models\\ThongBao.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Models\\ThongBao.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Models\\ThongBao.cs",
+              "RelativeToolTip": "FashionShop\\Models\\ThongBao.cs",
+              "ViewState": "AgIAABcAAAAAAAAAAAAmwCUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-21T14:29:07.705Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 60,
+              "Title": "LichSuTrangThai.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Models\\LichSuTrangThai.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Models\\LichSuTrangThai.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Models\\LichSuTrangThai.cs",
+              "RelativeToolTip": "FashionShop\\Models\\LichSuTrangThai.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAAwB0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-21T14:16:02.364Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 113,
+              "Title": "20260521141710_AddLichSuTrangThai.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Migrations\\20260521141710_AddLichSuTrangThai.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Migrations\\20260521141710_AddLichSuTrangThai.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Migrations\\20260521141710_AddLichSuTrangThai.cs",
+              "RelativeToolTip": "FashionShop\\Migrations\\20260521141710_AddLichSuTrangThai.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-21T14:17:11.146Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 59,
+              "Title": "ChiTiet.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\DonHang\\ChiTiet.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\DonHang\\ChiTiet.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\DonHang\\ChiTiet.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\DonHang\\ChiTiet.cshtml.cs",
+              "ViewState": "AgIAAJQAAAAAAAAAAAAwwKkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-11T13:13:53.681Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 58,
+              "Title": "ChiTiet.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\DonHang\\ChiTiet.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\DonHang\\ChiTiet.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\DonHang\\ChiTiet.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\DonHang\\ChiTiet.cshtml",
+              "ViewState": "AgIAAJ8BAAAAAAAAAAAAAA8CAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-11T13:13:42.47Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 61,
+              "Title": "DanhGia.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Models\\DanhGia.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Models\\DanhGia.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Models\\DanhGia.cs",
+              "RelativeToolTip": "FashionShop\\Models\\DanhGia.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAAwBcAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-20T15:35:41.318Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 110,
+              "Title": "20260521031249_AddDonHangIdToDanhGia.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Migrations\\20260521031249_AddDonHangIdToDanhGia.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Migrations\\20260521031249_AddDonHangIdToDanhGia.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Migrations\\20260521031249_AddDonHangIdToDanhGia.cs",
+              "RelativeToolTip": "FashionShop\\Migrations\\20260521031249_AddDonHangIdToDanhGia.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-21T03:12:50.035Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 111,
+              "Title": "20260521025406_AddHinhAnhDanhGia.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Migrations\\20260521025406_AddHinhAnhDanhGia.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Migrations\\20260521025406_AddHinhAnhDanhGia.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Migrations\\20260521025406_AddHinhAnhDanhGia.cs",
+              "RelativeToolTip": "FashionShop\\Migrations\\20260521025406_AddHinhAnhDanhGia.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-21T02:54:06.73Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 109,
+              "Title": "20260520153728_AddDanhGia.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Migrations\\20260520153728_AddDanhGia.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Migrations\\20260520153728_AddDanhGia.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Migrations\\20260520153728_AddDanhGia.cs",
+              "RelativeToolTip": "FashionShop\\Migrations\\20260520153728_AddDanhGia.cs",
+              "ViewState": "AgIAABkAAAAAAAAAAAAQwCQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-20T15:37:28.697Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 62,
+              "Title": "ThongTin.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\ThongTin.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\TaiKhoan\\ThongTin.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\ThongTin.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\TaiKhoan\\ThongTin.cshtml",
+              "ViewState": "AgIAAM0BAAAAAAAAAAAowPEBAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-20T15:19:10.913Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 63,
+              "Title": "XacNhanChuyenKhoan.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\XacNhanChuyenKhoan.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\XacNhanChuyenKhoan.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\XacNhanChuyenKhoan.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\XacNhanChuyenKhoan.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAKIAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-20T15:22:22.132Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 64,
+              "Title": "XacNhanChuyenKhoan.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\XacNhanChuyenKhoan.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\XacNhanChuyenKhoan.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\XacNhanChuyenKhoan.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\XacNhanChuyenKhoan.cshtml.cs",
+              "ViewState": "AgIAAEAAAAAAAAAAAADwv0wAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-20T15:22:29.768Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 67,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\GioHang\\Index.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\GioHang\\Index.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\GioHang\\Index.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\GioHang\\Index.cshtml",
+              "ViewState": "AgIAADIAAAAAAAAAAAAlwFQAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T14:23:04.922Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 66,
+              "Title": "Index.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\GioHang\\Index.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\GioHang\\Index.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\GioHang\\Index.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\GioHang\\Index.cshtml.cs",
+              "ViewState": "AgIAABkAAAAAAAAAAAAqwCkAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-16T14:24:07.704Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 65,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Data\\ApplicationDbContext.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "FashionShop\\Data\\ApplicationDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAABCAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-11T08:03:36.061Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 71,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\TaiKhoan\\Index.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\TaiKhoan\\Index.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\TaiKhoan\\Index.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\TaiKhoan\\Index.cshtml",
+              "ViewState": "AgIAACUAAAAAAAAAAAAowGMAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-11T13:14:41.299Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 70,
+              "Title": "DangNhap.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\DangNhap.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\DangNhap.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\DangNhap.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\DangNhap.cshtml.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAmwF8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-16T13:26:57.828Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 68,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\appsettings.json",
+              "RelativeDocumentMoniker": "FashionShop\\appsettings.json",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\appsettings.json",
+              "RelativeToolTip": "FashionShop\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-05-11T07:58:39.522Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 69,
+              "Title": "DangNhap.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\DangNhap.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\TaiKhoan\\DangNhap.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\DangNhap.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\TaiKhoan\\DangNhap.cshtml.cs",
+              "ViewState": "AgIAACcAAAAAAAAAAAA8wD8AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-14T10:54:56.461Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 72,
+              "Title": "20260517033337_AddGioHangDB.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Migrations\\20260517033337_AddGioHangDB.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Migrations\\20260517033337_AddGioHangDB.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Migrations\\20260517033337_AddGioHangDB.cs",
+              "RelativeToolTip": "FashionShop\\Migrations\\20260517033337_AddGioHangDB.cs",
+              "ViewState": "AgIAACsAAAAAAAAAAAAQwCcAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-17T03:33:38.16Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 108,
+              "Title": "20260517033522_AddGioHangDB.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Migrations\\20260517033522_AddGioHangDB.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Migrations\\20260517033522_AddGioHangDB.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Migrations\\20260517033522_AddGioHangDB.cs",
+              "RelativeToolTip": "FashionShop\\Migrations\\20260517033522_AddGioHangDB.cs",
+              "ViewState": "AgIAACUAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-17T03:35:22.838Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 73,
+              "Title": "CheckLockedMiddleware.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Middleware\\CheckLockedMiddleware.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Middleware\\CheckLockedMiddleware.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Middleware\\CheckLockedMiddleware.cs",
+              "RelativeToolTip": "FashionShop\\Middleware\\CheckLockedMiddleware.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAQwCkAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-16T09:08:54.662Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 74,
+              "Title": "GioHangItem.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Models\\GioHangItem.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Models\\GioHangItem.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Models\\GioHangItem.cs",
+              "RelativeToolTip": "FashionShop\\Models\\GioHangItem.cs",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAAwA4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-16T14:21:49.683Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 75,
+              "Title": "DangKy.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\DangKy.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\TaiKhoan\\DangKy.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\DangKy.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\TaiKhoan\\DangKy.cshtml.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAmwBgAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-14T10:57:23.676Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 77,
+              "Title": "DangXuat.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\DangXuat.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\DangXuat.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\DangXuat.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\DangXuat.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T14:01:40.735Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 76,
+              "Title": "DangXuat.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\DangXuat.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\DangXuat.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\DangXuat.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\DangXuat.cshtml.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAAwBkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-16T14:02:05.144Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 78,
+              "Title": "DangXuat.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\DangXuat.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\TaiKhoan\\DangXuat.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\DangXuat.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\TaiKhoan\\DangXuat.cshtml.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-16T08:51:11.464Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 80,
+              "Title": "TaiKhoanCuaToi.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\TaiKhoanCuaToi.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\TaiKhoanCuaToi.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\TaiKhoanCuaToi.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\TaiKhoanCuaToi.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T09:25:40.558Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 79,
+              "Title": "_AdminLayout.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\_AdminLayout.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\_AdminLayout.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\_AdminLayout.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\_AdminLayout.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-16T13:44:25.796Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 82,
+              "Title": "Index.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\TaiKhoan\\Index.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\TaiKhoan\\Index.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\TaiKhoan\\Index.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\TaiKhoan\\Index.cshtml.cs",
+              "ViewState": "AgIAACAAAAAAAAAAAAArwC8AAABCAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-11T13:15:19.416Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 81,
+              "Title": "TaiKhoanCuaToi.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\TaiKhoanCuaToi.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\TaiKhoanCuaToi.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\TaiKhoanCuaToi.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\TaiKhoanCuaToi.cshtml.cs",
+              "ViewState": "AgIAAEkAAAAAAAAAAAAkwJsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-16T09:26:17.929Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 83,
+              "Title": "QuenMatKhau.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\QuenMatKhau.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\TaiKhoan\\QuenMatKhau.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\QuenMatKhau.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\TaiKhoan\\QuenMatKhau.cshtml",
+              "ViewState": "AgIAACIAAAAAAAAAAAAowDAAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T09:01:58.9Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 84,
+              "Title": "QuenMatKhau.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\QuenMatKhau.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\TaiKhoan\\QuenMatKhau.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\TaiKhoan\\QuenMatKhau.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\TaiKhoan\\QuenMatKhau.cshtml.cs",
+              "ViewState": "AgIAACIAAAAAAAAAAAAYwEgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-16T09:02:46.126Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 85,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\SanPham\\Create.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\SanPham\\Create.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\SanPham\\Create.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\SanPham\\Create.cshtml",
+              "ViewState": "AgIAAGMAAAAAAAAAAAAowI8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-11T13:02:48.32Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 88,
+              "Title": "Create.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\SanPham\\Create.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\SanPham\\Create.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\SanPham\\Create.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\SanPham\\Create.cshtml.cs",
+              "ViewState": "AgIAAC8AAAAAAAAAAAAqwGIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-11T13:03:11.889Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 86,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\SanPham\\Edit.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\SanPham\\Edit.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\SanPham\\Edit.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\SanPham\\Edit.cshtml",
+              "ViewState": "AgIAAK4AAAAAAAAAAAAAAK4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-11T13:03:55.459Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 87,
+              "Title": "Edit.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\SanPham\\Edit.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\SanPham\\Edit.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\SanPham\\Edit.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\SanPham\\Edit.cshtml.cs",
+              "ViewState": "AgIAAFsAAAAAAAAAAAAowHUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-11T13:04:13.73Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 90,
+              "Title": "BienTheSanPham.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Models\\BienTheSanPham.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Models\\BienTheSanPham.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Models\\BienTheSanPham.cs",
+              "RelativeToolTip": "FashionShop\\Models\\BienTheSanPham.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-14T10:30:38.422Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 107,
+              "Title": "20260514103223_AddBienTheSanPham.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Migrations\\20260514103223_AddBienTheSanPham.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Migrations\\20260514103223_AddBienTheSanPham.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Migrations\\20260514103223_AddBienTheSanPham.cs",
+              "RelativeToolTip": "FashionShop\\Migrations\\20260514103223_AddBienTheSanPham.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-14T10:32:23.332Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 91,
+              "Title": "Index.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Index.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Index.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Index.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\Index.cshtml.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAawBEAAABIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-12T14:02:55.126Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 89,
+              "Title": "SanPham.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Models\\SanPham.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Models\\SanPham.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Models\\SanPham.cs",
+              "RelativeToolTip": "FashionShop\\Models\\SanPham.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAAzwCcAAABfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-11T08:00:41.194Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 92,
+              "Title": "Index.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\DanhMuc\\Index.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\DanhMuc\\Index.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\DanhMuc\\Index.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\DanhMuc\\Index.cshtml.cs",
+              "ViewState": "AgIAAEcAAAAAAAAAAAAowGEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-11T12:31:17.458Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 93,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\DanhMuc\\Index.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\DanhMuc\\Index.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\DanhMuc\\Index.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\DanhMuc\\Index.cshtml",
+              "ViewState": "AgIAAEMAAAAAAAAAAAAowFEAAAA/AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-11T12:30:30.251Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 97,
+              "Title": "Banner.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Models\\Banner.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Models\\Banner.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Models\\Banner.cs",
+              "RelativeToolTip": "FashionShop\\Models\\Banner.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-11T13:21:59.683Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 105,
+              "Title": "20260511132318_AddBanner.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Migrations\\20260511132318_AddBanner.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Migrations\\20260511132318_AddBanner.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Migrations\\20260511132318_AddBanner.cs",
+              "RelativeToolTip": "FashionShop\\Migrations\\20260511132318_AddBanner.cs",
+              "ViewState": "AgIAACMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-11T13:23:18.092Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 95,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\Banner\\Index.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\Banner\\Index.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\Banner\\Index.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\Banner\\Index.cshtml",
+              "ViewState": "AgIAAFYAAAAAAAAAAAAYwG8AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-11T13:24:24.105Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 106,
+              "Title": "20260513142555_AddHinhAnhDanhMuc.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Migrations\\20260513142555_AddHinhAnhDanhMuc.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Migrations\\20260513142555_AddHinhAnhDanhMuc.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Migrations\\20260513142555_AddHinhAnhDanhMuc.cs",
+              "RelativeToolTip": "FashionShop\\Migrations\\20260513142555_AddHinhAnhDanhMuc.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-13T14:25:55.182Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 96,
+              "Title": "Index.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\Banner\\Index.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\Banner\\Index.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\Banner\\Index.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\Banner\\Index.cshtml.cs",
+              "ViewState": "AgIAAEAAAAAAAAAAAAAgwFgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-11T13:25:30.982Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 94,
+              "Title": "DanhMuc.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Models\\DanhMuc.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Models\\DanhMuc.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Models\\DanhMuc.cs",
+              "RelativeToolTip": "FashionShop\\Models\\DanhMuc.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAAwBIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-11T08:00:34.021Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 98,
+              "Title": "Index.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\MaGiamGia\\Index.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\MaGiamGia\\Index.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\MaGiamGia\\Index.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\MaGiamGia\\Index.cshtml.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAAAowDsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-11T13:20:54.539Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 99,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\MaGiamGia\\Index.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\MaGiamGia\\Index.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\MaGiamGia\\Index.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\MaGiamGia\\Index.cshtml",
+              "ViewState": "AgIAAGEAAAAAAAAAAAAowHsAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-11T13:19:47.302Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 100,
+              "Title": "MaGiamGia.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Models\\MaGiamGia.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Models\\MaGiamGia.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Models\\MaGiamGia.cs",
+              "RelativeToolTip": "FashionShop\\Models\\MaGiamGia.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAIwCIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-11T13:16:05.713Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 101,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\SanPham\\Index.cshtml",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\SanPham\\Index.cshtml",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\SanPham\\Index.cshtml",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\SanPham\\Index.cshtml",
+              "ViewState": "AgIAAGcAAAAAAAAAAAAowHgAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-11T13:00:57.143Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 102,
+              "Title": "Index.cshtml.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\SanPham\\Index.cshtml.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Pages\\Admin\\SanPham\\Index.cshtml.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Pages\\Admin\\SanPham\\Index.cshtml.cs",
+              "RelativeToolTip": "FashionShop\\Pages\\Admin\\SanPham\\Index.cshtml.cs",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAowDcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-11T13:01:54.479Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 103,
+              "Title": "20260511080654_InitialCreate.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Migrations\\20260511080654_InitialCreate.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Migrations\\20260511080654_InitialCreate.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Migrations\\20260511080654_InitialCreate.cs",
+              "RelativeToolTip": "FashionShop\\Migrations\\20260511080654_InitialCreate.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-11T08:06:54.759Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 104,
+              "Title": "ChiTietDonHang.cs",
+              "DocumentMoniker": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Models\\ChiTietDonHang.cs",
+              "RelativeDocumentMoniker": "FashionShop\\Models\\ChiTietDonHang.cs",
+              "ToolTip": "C:\\Do_An_Tot_Nghiep_2026\\FashionShop\\FashionShop\\Models\\ChiTietDonHang.cs",
+              "RelativeToolTip": "FashionShop\\Models\\ChiTietDonHang.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAqwA4AAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-11T08:00:56.881Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

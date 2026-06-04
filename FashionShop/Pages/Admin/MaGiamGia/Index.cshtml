@@ -1,0 +1,124 @@
+﻿@page
+@model FashionShop.Pages.Admin.MaGiamGia.IndexModel
+@{
+    ViewData["Title"] = "Quản lý mã giảm giá";
+    Layout = "/Pages/Admin/_AdminLayout.cshtml";
+}
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0 fw-bold"><i class="fas fa-percent text-danger me-2"></i>Danh sách mã giảm giá</h5>
+        <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#modalThem">
+            <i class="fas fa-plus me-1"></i>Tạo mã giảm giá
+        </button>
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0 align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Mã</th>
+                    <th>Mô tả</th>
+                    <th>% Giảm</th>
+                    <th>Đơn tối thiểu</th>
+                    <th>Đã dùng</th>
+                    <th>Hiệu lực</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var mg in Model.MaGiamGias)
+                {
+                    var conHan = mg.NgayKetThuc >= DateTime.Now;
+                    <tr>
+                        <td><span class="badge bg-dark fs-6">@mg.Code</span></td>
+                        <td>@mg.MoTa</td>
+                        <td class="fw-bold text-danger">@mg.PhanTramGiam%</td>
+                        <td>@mg.DonHangToiThieu.ToString("N0")đ</td>
+                        <td>@mg.DaSuDung / @mg.SoLuong</td>
+                        <td>
+                            @mg.NgayBatDau.ToString("dd/MM/yyyy") <br />
+                            <small class="text-muted">đến @mg.NgayKetThuc.ToString("dd/MM/yyyy")</small>
+                        </td>
+                        <td>
+                            @if (mg.IsActive && conHan)
+                            {
+                                <span class="badge bg-success">Hoạt động</span>
+                            }
+                            else if (!conHan)
+                            {
+                                <span class="badge bg-secondary">Hết hạn</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning">Tạm ngưng</span>
+                            }
+                        </td>
+                        <td>
+                            <form method="post" asp-page-handler="Xoa" asp-route-id="@mg.Id" class="d-inline"
+                                  onsubmit="return confirm('Xác nhận xóa mã giảm giá này?')">
+                                <button type="submit" class="btn btn-danger btn-sm">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.MaGiamGias.Any())
+                {
+                    <tr><td colspan="8" class="text-center text-muted py-4">Chưa có mã giảm giá nào</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@* Modal Thêm *@
+<div class="modal fade" id="modalThem" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold">Tạo mã giảm giá</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" asp-page-handler="Them">
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Mã code <span class="text-danger">*</span></label>
+                            <input type="text" name="code" class="form-control" placeholder="VD: SALE10" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">% Giảm giá <span class="text-danger">*</span></label>
+                            <input type="number" name="phanTramGiam" class="form-control" min="1" max="100" required />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Mô tả</label>
+                            <input type="text" name="moTa" class="form-control" placeholder="VD: Giảm 10% cho đơn từ 500k" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Đơn hàng tối thiểu (VNĐ)</label>
+                            <input type="number" name="donHangToiThieu" class="form-control" value="0" step="10000" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Số lượng mã <span class="text-danger">*</span></label>
+                            <input type="number" name="soLuong" class="form-control" value="100" min="1" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Ngày bắt đầu</label>
+                            <input type="date" name="ngayBatDau" class="form-control" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Ngày kết thúc</label>
+                            <input type="date" name="ngayKetThuc" class="form-control" value="@DateTime.Now.AddMonths(1).ToString("yyyy-MM-dd")" />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-danger">Tạo mã</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

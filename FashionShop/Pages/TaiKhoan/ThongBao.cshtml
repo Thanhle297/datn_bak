@@ -1,0 +1,457 @@
+﻿@page
+@model FashionShop.Pages.TaiKhoan.ThongBaoModel
+@{
+    ViewData["Title"] = "Thông báo";
+}
+
+<section class="notif-page">
+    <div class="notif-breadcrumb">
+        <div class="notif-container">
+            <a href="/">Trang chủ</a>
+            <span>/</span>
+            <span class="current">Thông báo</span>
+        </div>
+    </div>
+
+    <div class="notif-container">
+        <div class="notif-header-wrap">
+            <span class="meta-label">— TÀI KHOẢN</span>
+            <h1 class="notif-page-title">THÔNG <span class="text-accent">BÁO</span></h1>
+            <p class="notif-subtitle">Tất cả cập nhật về đơn hàng và hoạt động tài khoản của bạn</p>
+        </div>
+
+        @if (TempData["Message"] != null)
+        {
+            <div class="notif-toast">
+                <i class="fas fa-circle-check"></i> @TempData["Message"]
+            </div>
+        }
+
+        <!-- TOOLBAR -->
+        <div class="notif-toolbar">
+            <div class="filter-tabs">
+                <a asp-route-filter="All" class="filter-tab @(Model.CurrentFilter == "All" ? "active" : "")">
+                    Tất cả
+                </a>
+                <a asp-route-filter="Unread" class="filter-tab @(Model.CurrentFilter == "Unread" ? "active" : "")">
+                    Chưa đọc
+                    @if (Model.UnreadCount > 0)
+                    {
+                        <span class="tab-count">@Model.UnreadCount</span>
+                    }
+                </a>
+                <a asp-route-filter="Order" class="filter-tab @(Model.CurrentFilter == "Order" ? "active" : "")">
+                    Đơn hàng
+                </a>
+            </div>
+
+            @if (Model.UnreadCount > 0)
+            {
+                <form method="post" asp-page-handler="MarkAllRead" style="margin:0">
+                    <button type="submit" class="btn-mark-all">
+                        <i class="fas fa-check-double"></i> Đánh dấu tất cả đã đọc
+                    </button>
+                </form>
+            }
+        </div>
+
+        <!-- LIST -->
+        @if (!Model.Notifications.Any())
+        {
+            <div class="notif-empty-state">
+                <i class="far fa-bell-slash"></i>
+                <h3>KHÔNG CÓ THÔNG BÁO</h3>
+                <p>Bạn không có thông báo nào trong danh mục này</p>
+                <a href="/SanPham" class="btn-empty-shop">TIẾP TỤC MUA SẮM <i class="fas fa-arrow-right"></i></a>
+            </div>
+        }
+        else
+        {
+            <div class="notif-full-list">
+                @foreach (var tb in Model.Notifications)
+                {
+                    <div class="notif-full-item @(tb.DaDoc ? "" : "unread")">
+                        <div class="notif-full-icon" style="background:@(tb.Color ?? "#ff4d00")15; color:@(tb.Color ?? "#ff4d00");">
+                            <i class="fas @(tb.Icon ?? "fa-bell")"></i>
+                        </div>
+
+                        <div class="notif-full-content">
+                            <div class="notif-full-title-row">
+                                <h4 class="notif-full-title">@tb.TieuDe</h4>
+                                @if (!tb.DaDoc)
+                                {
+                                    <span class="notif-new-badge">MỚI</span>
+                                }
+                            </div>
+
+                            @if (!string.IsNullOrEmpty(tb.NoiDung))
+                            {
+                                <p class="notif-full-desc">@tb.NoiDung</p>
+                            }
+
+                            <div class="notif-full-meta">
+                                <span><i class="far fa-clock"></i> @Model.GetTimeAgo(tb.NgayTao)</span>
+                                @if (tb.DonHangId.HasValue)
+                                {
+                                    <span>· Đơn #FS@(tb.DonHangId.Value.ToString("D6"))</span>
+                                }
+                            </div>
+
+                            <div class="notif-full-actions">
+                                @if (!string.IsNullOrEmpty(tb.Link))
+                                {
+                                    <form method="post" asp-page-handler="MarkRead" asp-route-id="@tb.Id" style="margin:0; display:inline">
+                                        <button type="submit" class="btn-notif-action primary">
+                                            <i class="fas fa-arrow-right"></i> Xem chi tiết
+                                        </button>
+                                    </form>
+                                }
+
+                                <form method="post" asp-page-handler="Delete" asp-route-id="@tb.Id"
+                                      onsubmit="return confirm('Xóa thông báo này?');"
+                                      style="margin:0; display:inline">
+                                    <button type="submit" class="btn-notif-action delete">
+                                        <i class="fas fa-trash"></i> Xóa
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>
+
+<style>
+    .notif-page {
+        background: var(--bg);
+        padding-bottom: 100px;
+        min-height: 80vh;
+    }
+
+    .notif-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 40px;
+    }
+
+    .notif-breadcrumb {
+        padding: 25px 0;
+        background: var(--gray-light);
+        margin-bottom: 50px;
+        font-size: 13px;
+    }
+
+        .notif-breadcrumb a {
+            color: var(--gray);
+            text-decoration: none;
+        }
+
+            .notif-breadcrumb a:hover {
+                color: var(--accent);
+            }
+
+        .notif-breadcrumb span {
+            margin: 0 10px;
+            color: var(--gray-mid);
+        }
+
+        .notif-breadcrumb .current {
+            color: var(--ink);
+            font-weight: 600;
+            margin-left: 0;
+        }
+
+    .notif-header-wrap {
+        margin-bottom: 40px;
+    }
+
+    .notif-page-title {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-size: clamp(40px, 6vw, 72px);
+        line-height: 1;
+        letter-spacing: -2px;
+        text-transform: uppercase;
+        margin: 12px 0 12px;
+    }
+
+    .notif-subtitle {
+        color: var(--gray);
+        font-size: 15px;
+        margin: 0;
+    }
+
+    /* TOAST */
+    .notif-toast {
+        background: #e8f5e9;
+        border-left: 4px solid #2e7d32;
+        padding: 14px 22px;
+        margin-bottom: 25px;
+        color: #2e7d32;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    /* TOOLBAR */
+    .notif-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        gap: 20px;
+        flex-wrap: wrap;
+        padding-bottom: 16px;
+        border-bottom: 2px solid var(--gray-mid);
+    }
+
+    .filter-tabs {
+        display: flex;
+        gap: 4px;
+        flex-wrap: wrap;
+    }
+
+    .filter-tab {
+        padding: 12px 20px;
+        color: var(--gray);
+        font-family: 'Archivo', sans-serif;
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -18px;
+    }
+
+        .filter-tab:hover {
+            color: var(--ink);
+        }
+
+        .filter-tab.active {
+            color: var(--ink);
+            border-bottom-color: var(--accent);
+        }
+
+    .tab-count {
+        background: var(--accent);
+        color: white;
+        padding: 2px 8px;
+        font-size: 11px;
+        font-weight: 900;
+        min-width: 22px;
+        text-align: center;
+    }
+
+    .btn-mark-all {
+        background: transparent;
+        border: 2px solid var(--ink);
+        color: var(--ink);
+        padding: 10px 18px;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 800;
+        font-size: 12px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .btn-mark-all:hover {
+            background: var(--ink);
+            color: white;
+        }
+
+    /* EMPTY */
+    .notif-empty-state {
+        text-align: center;
+        padding: 100px 20px;
+        background: var(--gray-light);
+    }
+
+        .notif-empty-state i {
+            font-size: 80px;
+            color: var(--gray-mid);
+            margin-bottom: 25px;
+        }
+
+        .notif-empty-state h3 {
+            font-family: 'Archivo', sans-serif;
+            font-weight: 900;
+            font-size: 26px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .notif-empty-state p {
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+
+    .btn-empty-shop {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 36px;
+        background: var(--ink);
+        color: white !important;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-decoration: none;
+        transition: all 0.3s;
+        text-transform: uppercase;
+    }
+
+        .btn-empty-shop:hover {
+            background: var(--accent);
+            gap: 18px;
+        }
+
+    /* LIST */
+    .notif-full-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .notif-full-item {
+        display: flex;
+        gap: 18px;
+        background: white;
+        padding: 22px 24px;
+        border: 1px solid var(--gray-mid);
+        transition: all 0.2s;
+    }
+
+        .notif-full-item:hover {
+            border-color: var(--ink);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+        }
+
+        .notif-full-item.unread {
+            background: #fff5f0;
+            border-left: 4px solid var(--accent);
+        }
+
+    .notif-full-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 20px;
+    }
+
+    .notif-full-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .notif-full-title-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 6px;
+        flex-wrap: wrap;
+    }
+
+    .notif-full-title {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 800;
+        font-size: 16px;
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .notif-new-badge {
+        background: var(--accent);
+        color: white;
+        padding: 2px 8px;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 900;
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .notif-full-desc {
+        color: var(--gray);
+        font-size: 14px;
+        line-height: 1.6;
+        margin: 0 0 10px;
+    }
+
+    .notif-full-meta {
+        font-size: 12px;
+        color: var(--gray);
+        margin-bottom: 14px;
+    }
+
+        .notif-full-meta i {
+            color: var(--accent);
+            margin-right: 4px;
+        }
+
+    .notif-full-actions {
+        display: flex;
+        gap: 8px;
+    }
+
+    .btn-notif-action {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        border: 1px solid var(--gray-mid);
+        background: transparent;
+        color: var(--gray);
+        font-family: 'Archivo', sans-serif;
+        font-weight: 700;
+        font-size: 11px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+        .btn-notif-action.primary {
+            background: var(--ink);
+            color: white;
+            border-color: var(--ink);
+        }
+
+            .btn-notif-action.primary:hover {
+                background: var(--accent);
+                border-color: var(--accent);
+            }
+
+        .btn-notif-action.delete:hover {
+            background: #d63b1a;
+            color: white;
+            border-color: #d63b1a;
+        }
+
+    @@media (max-width: 768px) {
+        .notif-container {
+            padding: 0 20px;
+        }
+
+        .notif-toolbar {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+</style>
